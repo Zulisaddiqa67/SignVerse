@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/alerts/alerts_screen.dart';
+import '../../features/auth/auth_screens.dart';
+import '../../features/avatar/avatar_screens.dart';
+import '../../features/chat/chat_screen.dart';
+import '../../features/communication/communication_screens.dart';
+import '../../features/emergency/emergency_screens.dart';
+import '../../features/home/home_screen.dart';
+import '../../features/notifications/notification_screens.dart';
+import '../../features/onboarding/onboarding_screens.dart';
+import '../../features/phrases/custom_phrase_screens.dart';
+import '../../features/profile/profile_screens.dart';
+import '../../features/quick_phrases/quick_phrases_screen.dart';
+import '../../features/safety/safety_screens.dart';
+import '../../features/settings/settings_screens.dart';
+import '../../features/shell/main_shell.dart';
+import '../../features/sign_recognition/sign_screens.dart';
+import '../../features/smartwatch/smartwatch_screens.dart';
+import '../../features/translation/translation_screens.dart';
+import '../constants/route_names.dart';
+
+GoRouter createAppRouter() {
+  return GoRouter(
+    initialLocation: RouteNames.splash,
+    routes: [
+      GoRoute(path: RouteNames.splash, builder: (_, __) => const SplashScreen()),
+      GoRoute(path: RouteNames.welcome, builder: (_, __) => const WelcomeScreen()),
+      GoRoute(path: RouteNames.login, builder: (_, __) => const LoginScreen()),
+      GoRoute(path: RouteNames.signUp, builder: (_, __) => const SignUpScreen()),
+      GoRoute(path: RouteNames.forgotPassword, builder: (_, __) => const ForgotPasswordScreen()),
+      GoRoute(path: RouteNames.profileSelection, builder: (_, __) => const ProfileSelectionScreen()),
+      GoRoute(path: RouteNames.permissionsIntro, builder: (_, __) => const PermissionsIntroScreen()),
+      GoRoute(path: RouteNames.setupComplete, builder: (_, __) => const SetupCompleteScreen()),
+
+      ShellRoute(
+        builder: (_, __, child) => MainShell(child: child),
+        routes: [
+          GoRoute(path: RouteNames.home, builder: (_, __) => const HomeScreen()),
+          GoRoute(path: RouteNames.chat, builder: (_, __) => const ChatScreen()),
+          GoRoute(path: RouteNames.phrases, builder: (_, __) => const QuickPhrasesScreen()),
+          GoRoute(path: RouteNames.alerts, builder: (_, __) => const AlertsScreen()),
+        ],
+      ),
+
+      _simple(RouteNames.emergencyCenter, const EmergencyCenterScreen()),
+      _simple(RouteNames.profile, const ProfileScreen()),
+      _simple(RouteNames.settings, const SettingsScreen()),
+      _simple(RouteNames.accessibilitySettings, const AccessibilitySettingsScreen()),
+      _simple(RouteNames.languageSettings, const LanguageSettingsScreen()),
+      _simple(RouteNames.privacyPermissions, const PrivacyPermissionsScreen()),
+      _simple(RouteNames.about, const AboutScreen()),
+      _simple(RouteNames.help, const HelpScreen()),
+
+      _simple(RouteNames.speechToText, const SpeechToTextScreen()),
+      _simple(RouteNames.speechToTextLive, const SpeechToTextLiveScreen()),
+      _simple(RouteNames.speechToAvatar, const SpeechToAvatarScreen()),
+      _simple(RouteNames.typeToSpeech, const TypeToSpeechScreen()),
+      GoRoute(
+        path: RouteNames.typeToSpeechResult,
+        builder: (_, state) => TypeToSpeechResultScreen(message: state.extra as String? ?? ''),
+      ),
+      _simple(RouteNames.communicationSession, const CommunicationSessionScreen()),
+      _simple(RouteNames.communicationHistory, const CommunicationHistoryScreen()),
+      _simple(RouteNames.messageDetails, const MessageDetailsScreen()),
+
+      _simple(RouteNames.signRecognitionCamera, const SignRecognitionCameraScreen()),
+      _simple(RouteNames.cameraPermission, const CameraPermissionScreen()),
+      _simple(RouteNames.recognitionProgress, const RecognitionProgressScreen()),
+      _simple(RouteNames.recognitionResult, const RecognitionResultScreen()),
+      GoRoute(
+        path: RouteNames.signToSpeech,
+        builder: (_, state) => SignToSpeechResultScreen(phrase: state.extra as String? ?? ''),
+      ),
+      _simple(RouteNames.supportedSigns, const SupportedSignsLibraryScreen()),
+      GoRoute(
+        path: RouteNames.signDetails,
+        builder: (_, state) => SignDetailsScreen(sign: state.extra as String? ?? 'Sign'),
+      ),
+      _simple(RouteNames.recognitionHistory, const RecognitionHistoryScreen()),
+
+      _simple(RouteNames.avatar, const AvatarScreen()),
+      _simple(RouteNames.avatarPhraseSelection, const AvatarPhraseSelectionScreen()),
+      GoRoute(
+        path: RouteNames.avatarPlayback,
+        builder: (_, state) => AvatarPlaybackScreen(phrase: state.extra as String? ?? 'Hello'),
+      ),
+      _simple(RouteNames.avatarSettings, const AvatarSettingsScreen()),
+
+      _simple(RouteNames.typeToSpeakEditor, const TypeToSpeakEditorScreen()),
+      _simple(RouteNames.quickCommunication, const QuickCommunicationScreen()),
+      _simple(RouteNames.customPhrases, const CustomPhrasesScreen()),
+      _simple(RouteNames.savedPhrases, const SavedPhrasesScreen()),
+      _simple(RouteNames.phraseCategories, const PhraseCategoriesScreen()),
+
+      _simple(RouteNames.translationHome, const TranslationHomeScreen()),
+      _simple(RouteNames.languageSelection, const LanguageSelectionScreen()),
+      GoRoute(
+        path: RouteNames.translationResults,
+        builder: (_, state) => TranslationResultsScreen(sourceText: state.extra as String? ?? ''),
+      ),
+      _simple(RouteNames.translationHistory, const TranslationHistoryScreen()),
+
+      _simple(RouteNames.smartwatchDashboard, const SmartwatchDashboardScreen()),
+      _simple(RouteNames.pairSmartwatch, const PairSmartwatchScreen()),
+      _simple(RouteNames.connectedDevice, const ConnectedDeviceScreen()),
+      _simple(RouteNames.smartwatchNotifications, const SmartwatchNotificationSettingsScreen()),
+      _simple(RouteNames.hapticAlerts, const HapticAlertSettingsScreen()),
+
+      _simple(RouteNames.safetyMode, const SafetyModeScreen()),
+      _simple(RouteNames.hazardDetection, const HazardDetectionScreen()),
+      _simple(RouteNames.hazardAlert, const HazardAlertScreen()),
+      _simple(RouteNames.cameraSafetyStatus, const CameraSafetyStatusScreen()),
+      _simple(RouteNames.soundAlertSettings, const SoundAlertSettingsScreen()),
+
+      _simple(RouteNames.sosConfirmation, const EmergencyCenterScreen()),
+      _simple(RouteNames.sosActive, const SosActiveScreen()),
+      _simple(RouteNames.emergencyContacts, const EmergencyContactsScreen()),
+      _simple(RouteNames.locationSharing, const LocationSharingScreen()),
+      _simple(RouteNames.emergencyHistory, const EmergencyHistoryScreen()),
+
+      _simple(RouteNames.notificationsCenter, const NotificationsCenterScreen()),
+      _simple(RouteNames.incomingCallAlert, const IncomingCallAlertScreen()),
+      _simple(RouteNames.reminderDetails, const ReminderDetailsScreen()),
+      _simple(RouteNames.addEditReminder, const AddEditReminderScreen()),
+      _simple(RouteNames.alertPreferences, const AlertPreferencesScreen()),
+
+      _simple(RouteNames.profileDetails, const ProfileDetailsScreen()),
+      _simple(RouteNames.editProfile, const EditProfileScreen()),
+      _simple(RouteNames.communicationPreferences, const CommunicationPreferencesScreen()),
+      _simple(RouteNames.textSize, const TextSizeScreen()),
+      _simple(RouteNames.highContrast, const HighContrastScreen()),
+      _simple(RouteNames.notificationSettings, const NotificationSettingsScreen()),
+      _simple(RouteNames.cameraMicPermissions, const CameraMicPermissionsScreen()),
+      _simple(RouteNames.locationSettings, const LocationSettingsScreen()),
+      _simple(RouteNames.smartwatchPreferences, const SmartwatchPreferencesScreen()),
+      _simple(RouteNames.emergencyPreferences, const EmergencyPreferencesScreen()),
+      _simple(RouteNames.privacySettings, const PrivacySettingsScreen()),
+      _simple(RouteNames.helpSupport, const HelpSupportScreen()),
+    ],
+  );
+}
+
+GoRoute _simple(String path, Widget child) {
+  return GoRoute(path: path, builder: (_, __) => child);
+}
