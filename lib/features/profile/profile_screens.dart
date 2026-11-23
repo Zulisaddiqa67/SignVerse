@@ -136,7 +136,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         const SizedBox(height: 16),
         ElevatedButton(
           onPressed: () async {
-            await context.read<AppState>().login(email: 'local', name: _name.text.trim());
+            await context.read<AppState>().updateUserName(_name.text);
             if (context.mounted) context.pop();
           },
           child: const Text('Save'),

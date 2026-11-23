@@ -4,6 +4,7 @@ abstract final class RouteNames {
   static const login = '/login';
   static const signUp = '/sign-up';
   static const forgotPassword = '/forgot-password';
+  static const emailVerification = '/verify-email';
   static const profileSelection = '/profile-selection';
   static const permissionsIntro = '/permissions-intro';
   static const setupComplete = '/setup-complete';

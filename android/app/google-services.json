@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "595142320065",
+    "project_id": "signverse-f3635",
+    "storage_bucket": "signverse-f3635.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:595142320065:android:a026f83a29499de65e9940",
+        "android_client_info": {
+          "package_name": "com.comsats.signverse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAayb-2cUnwmlXBBXvcbNLnHDOgPk4Xius"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

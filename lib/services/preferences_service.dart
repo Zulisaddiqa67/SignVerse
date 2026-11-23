@@ -10,6 +10,8 @@ class PreferencesService {
   static const _customPhrases = 'custom_phrases';
   static const _emergencyContacts = 'emergency_contacts';
   static const _userName = 'user_name';
+  static const _rememberedEmail = 'remembered_email';
+  static const _verificationEmailSentAt = 'verification_email_sent_at';
 
   Future<bool> isOnboardingComplete() async {
     final prefs = await SharedPreferences.getInstance();
@@ -85,6 +87,37 @@ class PreferencesService {
   Future<void> setUserName(String name) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_userName, name);
+  }
+
+  Future<String?> getRememberedEmail() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_rememberedEmail);
+  }
+
+  Future<void> setRememberedEmail(String? email) async {
+    final prefs = await SharedPreferences.getInstance();
+    final trimmedEmail = email?.trim();
+    if (trimmedEmail == null || trimmedEmail.isEmpty) {
+      await prefs.remove(_rememberedEmail);
+    } else {
+      await prefs.setString(_rememberedEmail, trimmedEmail);
+    }
+  }
+
+  Future<DateTime?> getVerificationEmailSentAt() async {
+    final prefs = await SharedPreferences.getInstance();
+    final timestamp = prefs.getInt(_verificationEmailSentAt);
+    return timestamp == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(timestamp);
+  }
+
+  Future<void> setVerificationEmailSentAt(DateTime timestamp) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(
+      _verificationEmailSentAt,
+      timestamp.millisecondsSinceEpoch,
+    );
   }
 
   Future<void> clearSession() async {

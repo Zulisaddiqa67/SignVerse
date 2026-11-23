@@ -96,15 +96,22 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _navigateNext() async {
-    await Future<void>.delayed(const Duration(milliseconds: 1800));
-    if (!mounted) return;
     final appState = context.read<AppState>();
-    if (!appState.onboardingComplete) {
-      context.go(RouteNames.welcome);
-    } else if (!appState.loggedIn) {
+    await Future<void>.delayed(const Duration(milliseconds: 1800));
+    await appState.ready;
+    if (!mounted) return;
+    if (appState.loggedIn && !appState.canAccessApp) {
+      context.go(RouteNames.emailVerification);
+    } else if (appState.loggedIn) {
+      if (!appState.onboardingComplete) {
+        context.go(RouteNames.profileSelection);
+      } else {
+        context.go(RouteNames.home);
+      }
+    } else if (appState.onboardingComplete) {
       context.go(RouteNames.login);
     } else {
-      context.go(RouteNames.home);
+      context.go(RouteNames.welcome);
     }
   }
 

@@ -5,10 +5,13 @@ import 'package:provider/provider.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'services/app_state.dart';
+import 'services/auth_service.dart';
 import 'services/preferences_service.dart';
 
 class SignVerseApp extends StatefulWidget {
-  const SignVerseApp({super.key});
+  const SignVerseApp({super.key, this.authService});
+
+  final AuthService? authService;
 
   @override
   State<SignVerseApp> createState() => _SignVerseAppState();
@@ -21,8 +24,16 @@ class _SignVerseAppState extends State<SignVerseApp> {
   @override
   void initState() {
     super.initState();
-    _appState = AppState(PreferencesService())..initialize();
-    _router = createAppRouter();
+    _appState = AppState(PreferencesService(), authService: widget.authService)
+      ..initialize();
+    _router = createAppRouter(_appState);
+  }
+
+  @override
+  void dispose() {
+    _router.dispose();
+    _appState.dispose();
+    super.dispose();
   }
 
   @override

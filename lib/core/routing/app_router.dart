@@ -19,17 +19,87 @@ import '../../features/shell/main_shell.dart';
 import '../../features/sign_recognition/sign_screens.dart';
 import '../../features/smartwatch/smartwatch_screens.dart';
 import '../../features/translation/translation_screens.dart';
+import '../../services/app_state.dart';
 import '../constants/route_names.dart';
 
-GoRouter createAppRouter() {
+GoRouter createAppRouter(AppState appState) {
   return GoRouter(
     initialLocation: RouteNames.splash,
+    refreshListenable: appState,
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+      const publicRoutes = {
+        RouteNames.splash,
+        RouteNames.welcome,
+        RouteNames.login,
+        RouteNames.signUp,
+        RouteNames.forgotPassword,
+      };
+      const onboardingRoutes = {
+        RouteNames.profileSelection,
+        RouteNames.permissionsIntro,
+        RouteNames.setupComplete,
+      };
+
+      if (!appState.initialized) {
+        return location == RouteNames.splash ? null : RouteNames.splash;
+      }
+      if (location == RouteNames.splash) return null;
+
+      if (appState.loggedIn &&
+          !appState.emailVerificationChecked &&
+          appState.emailVerificationErrorCode == null) {
+        if (appState.registrationInProgress &&
+            location == RouteNames.signUp) {
+          return null;
+        }
+        return location == RouteNames.login ? null : RouteNames.login;
+      }
+
+      if (appState.loggedIn && !appState.canAccessApp) {
+        if (appState.registrationInProgress &&
+            location == RouteNames.signUp) {
+          return null;
+        }
+        return location == RouteNames.emailVerification
+            ? null
+            : RouteNames.emailVerification;
+      }
+
+      if (!appState.loggedIn) {
+        if (publicRoutes.contains(location)) return null;
+        return appState.onboardingComplete
+            ? RouteNames.login
+            : RouteNames.welcome;
+      }
+
+      if (location == RouteNames.emailVerification) {
+        return appState.onboardingComplete
+            ? RouteNames.home
+            : RouteNames.profileSelection;
+      }
+
+      if (publicRoutes.contains(location)) {
+        return appState.onboardingComplete
+            ? RouteNames.home
+            : RouteNames.profileSelection;
+      }
+      if (!appState.onboardingComplete &&
+          !onboardingRoutes.contains(location)) {
+        return RouteNames.profileSelection;
+      }
+      return null;
+    },
     routes: [
       GoRoute(path: RouteNames.splash, builder: (_, __) => const SplashScreen()),
       GoRoute(path: RouteNames.welcome, builder: (_, __) => const WelcomeScreen()),
       GoRoute(path: RouteNames.login, builder: (_, __) => const LoginScreen()),
       GoRoute(path: RouteNames.signUp, builder: (_, __) => const SignUpScreen()),
       GoRoute(path: RouteNames.forgotPassword, builder: (_, __) => const ForgotPasswordScreen()),
+      GoRoute(
+        path: RouteNames.emailVerification,
+        builder: (_, __) => const EmailVerificationScreen(),
+      ),
       GoRoute(path: RouteNames.profileSelection, builder: (_, __) => const ProfileSelectionScreen()),
       GoRoute(path: RouteNames.permissionsIntro, builder: (_, __) => const PermissionsIntroScreen()),
       GoRoute(path: RouteNames.setupComplete, builder: (_, __) => const SetupCompleteScreen()),

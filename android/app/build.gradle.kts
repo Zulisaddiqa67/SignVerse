@@ -1,9 +1,12 @@
 plugins {
     id("com.android.application")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+
+    // Firebase Google Services Plugin
+    id("com.google.gms.google-services")
+
+    // Flutter Gradle Plugin
     id("dev.flutter.flutter-gradle-plugin")
 }
-
 android {
     namespace = "com.comsats.signverse"
     compileSdk = flutter.compileSdkVersion
