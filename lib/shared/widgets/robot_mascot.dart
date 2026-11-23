@@ -22,7 +22,7 @@ class RobotMascot extends StatelessWidget {
     super.key,
     this.size = 96,
     this.mood = RobotMood.waving,
-    this.accentColor = AppColors.primaryBlue,
+    this.accentColor = AppColors.primaryLavender,
     this.animate = true,
     this.showAura = true,
   });
@@ -53,7 +53,7 @@ class RobotMascot extends StatelessWidget {
                 gradient: RadialGradient(
                   colors: [
                     accentColor.withValues(alpha: 0.26),
-                    AppColors.electricCyan.withValues(alpha: 0.12),
+                    AppColors.accentCyan.withValues(alpha: 0.12),
                     Colors.transparent,
                   ],
                 ),
@@ -146,7 +146,7 @@ class _Robot3DPainter extends CustomPainter {
     final coreGlow = Paint()
       ..shader = RadialGradient(
         colors: [
-          AppColors.electricCyan,
+          AppColors.accentCyan,
           accentColor,
           accentColor.withValues(alpha: 0.0),
         ],
@@ -168,12 +168,12 @@ class _Robot3DPainter extends CustomPainter {
       ..shader = RadialGradient(
         colors: [
           Colors.white,
-          AppColors.electricCyan,
+          AppColors.accentCyan,
           accentColor.withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromCircle(center: antennaTop, radius: w * 0.09));
     canvas.drawCircle(antennaTop, w * 0.08, bulbGlow);
-    canvas.drawCircle(antennaTop, w * 0.038, Paint()..color = AppColors.electricCyan);
+    canvas.drawCircle(antennaTop, w * 0.038, Paint()..color = AppColors.accentCyan);
     canvas.drawCircle(
       antennaTop.translate(-w * 0.01, -w * 0.01),
       w * 0.014,
@@ -243,7 +243,7 @@ class _Robot3DPainter extends CustomPainter {
     final visorBorder = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2
-      ..color = AppColors.electricCyan.withValues(alpha: 0.45);
+      ..color = AppColors.accentCyan.withValues(alpha: 0.45);
     canvas.drawRRect(visorRect, visorBorder);
 
     _drawVisorExpression(canvas, size, accentColor);

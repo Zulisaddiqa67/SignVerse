@@ -11,7 +11,7 @@ class FeatureCard extends StatefulWidget {
     required this.subtitle,
     required this.icon,
     required this.onTap,
-    this.accentColor = AppColors.primaryBlue,
+    this.accentColor = AppColors.primaryLavender,
     this.animationDelay = Duration.zero,
     this.trailingIcon = Icons.arrow_forward_ios_rounded,
   });
@@ -34,14 +34,13 @@ class _FeatureCardState extends State<FeatureCard> {
   @override
   Widget build(BuildContext context) {
     final card = AnimatedScale(
-      scale: _pressed ? 0.98 : 1,
+      scale: _pressed ? 0.975 : 1,
       duration: const Duration(milliseconds: 120),
       curve: Curves.easeOut,
       child: Material(
-        color: AppColors.white.withValues(alpha: 0.92),
+        color: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(26),
-          side: BorderSide(color: widget.accentColor.withValues(alpha: 0.12)),
         ),
         child: InkWell(
           onTap: widget.onTap,
@@ -55,15 +54,24 @@ class _FeatureCardState extends State<FeatureCard> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  AppColors.white,
-                  widget.accentColor.withValues(alpha: 0.04),
+                  AppColors.white.withValues(alpha: 0.92),
+                  widget.accentColor.withValues(alpha: 0.05),
                 ],
+              ),
+              border: Border.all(
+                color: widget.accentColor.withValues(alpha: 0.18),
+                width: 1.2,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.darkNavy.withValues(alpha: 0.06),
+                  color: widget.accentColor.withValues(alpha: 0.10),
                   blurRadius: 20,
-                  offset: const Offset(0, 10),
+                  offset: const Offset(0, 8),
+                ),
+                BoxShadow(
+                  color: AppColors.blushPink.withValues(alpha: 0.06),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
@@ -75,7 +83,7 @@ class _FeatureCardState extends State<FeatureCard> {
                     icon: widget.icon,
                     animate: false,
                     colors: [
-                      Color.lerp(widget.accentColor, Colors.white, 0.25)!,
+                      Color.lerp(widget.accentColor, Colors.white, 0.30)!,
                       widget.accentColor,
                     ],
                   ),
@@ -86,17 +94,20 @@ class _FeatureCardState extends State<FeatureCard> {
                       children: [
                         Text(
                           widget.title,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.darkText,
+                                  ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           widget.subtitle,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: AppColors.secondaryText,
-                                height: 1.35,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: AppColors.secondaryText,
+                                    height: 1.35,
+                                  ),
                         ),
                       ],
                     ),
@@ -104,10 +115,14 @@ class _FeatureCardState extends State<FeatureCard> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.paleBlue.withValues(alpha: 0.7),
+                      color: widget.accentColor.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(widget.trailingIcon, color: widget.accentColor, size: 16),
+                    child: Icon(
+                      widget.trailingIcon,
+                      color: widget.accentColor,
+                      size: 16,
+                    ),
                   ),
                 ],
               ),
@@ -120,6 +135,11 @@ class _FeatureCardState extends State<FeatureCard> {
     return card
         .animate(delay: widget.animationDelay)
         .fadeIn(duration: 420.ms, curve: Curves.easeOut)
-        .slideY(begin: 0.12, end: 0, duration: 480.ms, curve: Curves.easeOutCubic);
+        .slideY(
+          begin: 0.12,
+          end: 0,
+          duration: 480.ms,
+          curve: Curves.easeOutCubic,
+        );
   }
 }

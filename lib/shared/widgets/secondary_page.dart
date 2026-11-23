@@ -23,9 +23,14 @@ class SecondaryPage extends StatelessWidget {
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFF4F8FF), Color(0xFFEAF6FF)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          stops: [0.0, 0.5, 1.0],
+          colors: [
+            Color(0xFFEDE9FF), // lavender top
+            Color(0xFFFCEAF2), // pink center
+            Color(0xFFE8EEFF), // cool blue bottom
+          ],
         ),
       ),
       child: Scaffold(
@@ -38,7 +43,7 @@ class SecondaryPage extends StatelessWidget {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: AppColors.primaryBlue,
+                    color: AppColors.deepPurple,
                   ),
                   onPressed: () => context.pop(),
                 )
@@ -47,25 +52,40 @@ class SecondaryPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 28,
-                height: 28,
+                width: 30,
+                height: 30,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryBlue.withValues(alpha: 0.12),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColors.softPurple, AppColors.primaryLavender],
+                  ),
                   shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primaryLavender.withValues(alpha: 0.3),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
                 child: const Icon(
                   Icons.smart_toy_rounded,
                   size: 16,
-                  color: AppColors.primaryBlue,
+                  color: AppColors.white,
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
-                title,
-                style: const TextStyle(
-                  color: AppColors.darkNavy,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 20,
+              Flexible(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.darkText,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                  ),
                 ),
               ),
             ],
@@ -75,15 +95,30 @@ class SecondaryPage extends StatelessWidget {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
+            // Assistant banner
             Container(
               margin: const EdgeInsets.only(bottom: 18),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.58),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.white.withValues(alpha: 0.72),
+                    AppColors.softPurple.withValues(alpha: 0.14),
+                  ],
+                ),
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: AppColors.primaryBlue.withValues(alpha: 0.12),
+                  color: AppColors.primaryLavender.withValues(alpha: 0.22),
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primaryLavender.withValues(alpha: 0.08),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
               child: const Row(
                 children: [
@@ -98,14 +133,14 @@ class SecondaryPage extends StatelessWidget {
                     child: Text(
                       'Your SignVerse assistant is here to help.',
                       style: TextStyle(
-                        color: AppColors.darkNavy,
+                        color: AppColors.darkText,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                   Icon(
                     Icons.auto_awesome_rounded,
-                    color: AppColors.primaryBlue,
+                    color: AppColors.primaryLavender,
                     size: 20,
                   ),
                 ],
@@ -176,20 +211,26 @@ class OutputPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: Theme.of(context).textTheme.labelLarge),
+        Text(
+          label,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: AppColors.deepPurple,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         const SizedBox(height: 8),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppColors.white.withValues(alpha: 0.78),
+            color: AppColors.white.withValues(alpha: 0.80),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: AppColors.primaryBlue.withValues(alpha: 0.14),
+              color: AppColors.primaryLavender.withValues(alpha: 0.18),
             ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primaryBlue.withValues(alpha: 0.06),
+                color: AppColors.primaryLavender.withValues(alpha: 0.08),
                 blurRadius: 16,
                 offset: const Offset(0, 7),
               ),
@@ -225,14 +266,22 @@ class CameraPlaceholder extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppColors.white.withValues(alpha: 0.86),
-            AppColors.paleBlue.withValues(alpha: 0.9),
+            AppColors.white.withValues(alpha: 0.90),
+            AppColors.softPurple.withValues(alpha: 0.15),
+            AppColors.accentBlue.withValues(alpha: 0.12),
           ],
         ),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: AppColors.primaryBlue.withValues(alpha: 0.18),
+          color: AppColors.primaryLavender.withValues(alpha: 0.22),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryLavender.withValues(alpha: 0.10),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -241,13 +290,20 @@ class CameraPlaceholder extends StatelessWidget {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: AppColors.primaryBlue.withValues(alpha: 0.1),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  AppColors.softPurple.withValues(alpha: 0.30),
+                  AppColors.primaryLavender.withValues(alpha: 0.15),
+                ],
+              ),
               borderRadius: BorderRadius.circular(24),
             ),
             child: const Icon(
               Icons.videocam_outlined,
               size: 36,
-              color: AppColors.primaryBlue,
+              color: AppColors.deepPurple,
             ),
           ),
           const SizedBox(height: 12),
@@ -279,16 +335,18 @@ class AvatarPlaceholder extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [
             AppColors.white.withValues(alpha: 0.95),
-            AppColors.paleBlue,
-            AppColors.lightLavender.withValues(alpha: 0.72),
+            AppColors.softPurple.withValues(alpha: 0.14),
+            AppColors.accentBlue.withValues(alpha: 0.12),
           ],
         ),
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.primaryBlue.withValues(alpha: 0.2)),
+        border: Border.all(
+          color: AppColors.primaryLavender.withValues(alpha: 0.24),
+        ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: 0.1),
-            blurRadius: 24,
+            color: AppColors.primaryLavender.withValues(alpha: 0.12),
+            blurRadius: 28,
             offset: const Offset(0, 12),
           ),
         ],
@@ -302,29 +360,42 @@ class AvatarPlaceholder extends StatelessWidget {
               width: 104,
               height: 104,
               decoration: BoxDecoration(
-                color: AppColors.white.withValues(alpha: 0.82),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppColors.white, Color(0xFFF0ECFF)],
+                ),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.primaryBlue.withValues(alpha: 0.15),
+                  color: AppColors.primaryLavender.withValues(alpha: 0.22),
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primaryLavender.withValues(alpha: 0.14),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
               child: const Icon(
                 Icons.view_in_ar_rounded,
                 size: 56,
-                color: AppColors.primaryBlue,
+                color: AppColors.deepPurple,
               ),
             ),
             const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: AppColors.primaryBlue.withValues(alpha: 0.1),
+                gradient: const LinearGradient(
+                  colors: [AppColors.softPurple, AppColors.primaryLavender],
+                ),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 'IN DEVELOPMENT',
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.primaryBlue,
+                  color: AppColors.white,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1,
                 ),
@@ -336,7 +407,7 @@ class AvatarPlaceholder extends StatelessWidget {
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: AppColors.darkNavy,
+                color: AppColors.darkText,
               ),
             ),
             const SizedBox(height: 8),
@@ -350,8 +421,11 @@ class AvatarPlaceholder extends StatelessWidget {
               const SizedBox(height: 16),
               DecoratedBox(
                 decoration: BoxDecoration(
-                  color: AppColors.white.withValues(alpha: 0.76),
+                  color: AppColors.white.withValues(alpha: 0.80),
                   borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: AppColors.primaryLavender.withValues(alpha: 0.2),
+                  ),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -362,7 +436,7 @@ class AvatarPlaceholder extends StatelessWidget {
                     'Selected phrase: $phrase',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.darkNavy,
+                      color: AppColors.darkText,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

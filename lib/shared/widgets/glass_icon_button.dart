@@ -19,19 +19,31 @@ class GlassIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final button = Material(
-      color: highlight ? AppColors.paleBlue : AppColors.white.withValues(alpha: 0.85),
+      color: highlight
+          ? AppColors.softPurple.withValues(alpha: 0.22)
+          : AppColors.white.withValues(alpha: 0.80),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: highlight ? AppColors.primaryBlue.withValues(alpha: 0.3) : AppColors.cardBorder),
+        side: BorderSide(
+          color: highlight
+              ? AppColors.primaryLavender.withValues(alpha: 0.40)
+              : AppColors.cardBorder,
+          width: 1.2,
+        ),
       ),
       elevation: 0,
-      shadowColor: AppColors.darkNavy.withValues(alpha: 0.08),
+      shadowColor: AppColors.primaryLavender.withValues(alpha: 0.12),
       child: InkWell(
         onTap: onPressed,
         borderRadius: BorderRadius.circular(16),
+        splashColor: AppColors.primaryLavender.withValues(alpha: 0.1),
         child: Padding(
           padding: const EdgeInsets.all(10),
-          child: Icon(icon, color: highlight ? AppColors.primaryBlue : AppColors.darkNavy, size: 22),
+          child: Icon(
+            icon,
+            color: highlight ? AppColors.deepPurple : AppColors.darkText,
+            size: 22,
+          ),
         ),
       ),
     );

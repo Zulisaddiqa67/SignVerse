@@ -19,7 +19,7 @@ class SignVerseLogo extends StatelessWidget {
           const RobotMascot(
             size: 220,
             mood: RobotMood.waving,
-            accentColor: AppColors.primaryBlue,
+            accentColor: AppColors.primaryLavender,
             animate: true,
             showAura: true,
           ),
@@ -31,11 +31,11 @@ class SignVerseLogo extends StatelessWidget {
               children: const [
                 TextSpan(
                   text: 'Sign',
-                  style: TextStyle(color: AppColors.primaryBlue),
+                  style: TextStyle(color: AppColors.primaryLavender),
                 ),
                 TextSpan(
                   text: 'Verse',
-                  style: TextStyle(color: AppColors.darkNavy),
+                  style: TextStyle(color: AppColors.darkText),
                 ),
               ],
             ),
@@ -69,19 +69,23 @@ class SignVerseLogo extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        RichText(
-          text: TextSpan(
-            style: textStyle,
-            children: const [
-              TextSpan(
-                text: 'Sign',
-                style: TextStyle(color: AppColors.primaryBlue),
-              ),
-              TextSpan(
-                text: 'Verse',
-                style: TextStyle(color: AppColors.darkNavy),
-              ),
-            ],
+        Flexible(
+          child: RichText(
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            text: TextSpan(
+              style: textStyle,
+              children: const [
+                TextSpan(
+                  text: 'Sign',
+                  style: TextStyle(color: AppColors.primaryLavender),
+                ),
+                TextSpan(
+                  text: 'Verse',
+                  style: TextStyle(color: AppColors.darkText),
+                ),
+              ],
+            ),
           ),
         ),
       ],

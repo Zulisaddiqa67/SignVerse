@@ -10,8 +10,8 @@ class MainShell extends StatelessWidget {
 
   int _indexForLocation(String location) {
     if (location.startsWith('/chat')) return 1;
-    if (location.startsWith('/phrases')) return 2;
-    if (location.startsWith('/alerts')) return 3;
+    if (location.startsWith('/phrases')) return 3;
+    if (location.startsWith('/alerts')) return 4;
     return 0;
   }
 

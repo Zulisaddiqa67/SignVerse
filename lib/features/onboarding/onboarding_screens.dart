@@ -11,6 +11,76 @@ import '../../shared/widgets/animated_background.dart';
 import '../../shared/widgets/robot_mascot.dart';
 import '../../shared/widgets/signverse_logo.dart';
 
+const _onboardingBackground = BoxDecoration(
+  gradient: LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: [0.0, 0.5, 1.0],
+    colors: [
+      Color(0xFFE9DEFF),
+      Color(0xFFFCEAF2),
+      Color(0xFFE5EEFF),
+    ],
+  ),
+);
+
+Widget _gradientBtn({
+  required String label,
+  required VoidCallback? onPressed,
+  double height = 60,
+}) {
+  return Container(
+    width: double.infinity,
+    height: height,
+    decoration: BoxDecoration(
+      gradient: onPressed == null
+          ? null
+          : const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color(0xFF8B6CF7),
+                Color(0xFFA78BFA),
+                Color(0xFFC4B5FD),
+              ],
+            ),
+      color: onPressed == null ? AppColors.softPurple.withValues(alpha: 0.4) : null,
+      borderRadius: BorderRadius.circular(20),
+      boxShadow: onPressed == null
+          ? null
+          : [
+              BoxShadow(
+                color: AppColors.deepPurple.withValues(alpha: 0.36),
+                blurRadius: 20,
+                offset: const Offset(0, 8),
+              ),
+            ],
+    ),
+    child: Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(20),
+        splashColor: Colors.white.withValues(alpha: 0.2),
+        child: Center(
+          child: Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.3,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+// ─── SplashScreen ────────────────────────────────────────────────────────────
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -51,7 +121,9 @@ class _SplashScreenState extends State<SplashScreen> {
               const SizedBox(height: 24),
               Text(
                 'Assistive communication for everyone',
-                style: Theme.of(context).textTheme.bodyLarge
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyLarge
                     ?.copyWith(color: AppColors.secondaryText),
               ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.1, end: 0),
               const SizedBox(height: 32),
@@ -60,7 +132,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 height: 36,
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  color: AppColors.primaryBlue,
+                  color: AppColors.primaryLavender,
                 ),
               ),
             ],
@@ -71,19 +143,15 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 }
 
+// ─── WelcomeScreen ───────────────────────────────────────────────────────────
+
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFF4F8FF), Color(0xFFEAF7FF)],
-        ),
-      ),
+      decoration: _onboardingBackground,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
@@ -97,67 +165,63 @@ class WelcomeScreen extends StatelessWidget {
                   const RobotMascot(
                     size: 230,
                     mood: RobotMood.waving,
-                    accentColor: AppColors.primaryBlue,
+                    accentColor: AppColors.primaryLavender,
                   ),
                   const SizedBox(height: 24),
                   Text(
                     'Welcome to SignVerse',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.darkNavy,
-                    ),
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.darkText,
+                        ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     'A calm, accessible space for Deaf and non-speaking users to communicate with confidence.',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyLarge
-                        ?.copyWith(color: AppColors.secondaryText, height: 1.5),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: AppColors.secondaryText,
+                          height: 1.5,
+                        ),
                   ),
                   const SizedBox(height: 28),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () => context.push(RouteNames.signUp),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryBlue,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size.fromHeight(58),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                      ),
-                      child: const Text(
-                        'Create account',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
+                  _gradientBtn(
+                    label: 'Create Account',
+                    onPressed: () => context.push(RouteNames.signUp),
                   ),
                   const SizedBox(height: 12),
-                  SizedBox(
+                  Container(
                     width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: () => context.push(RouteNames.login),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.primaryBlue,
-                        side: const BorderSide(
-                          color: AppColors.primaryBlue,
-                          width: 1.5,
-                        ),
-                        minimumSize: const Size.fromHeight(58),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
-                        ),
+                    height: 58,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.65),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: AppColors.primaryLavender.withValues(alpha: 0.45),
+                        width: 1.5,
                       ),
-                      child: const Text(
-                        'I already have an account',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
+                    ),
+                    child: Material(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(18),
+                      child: InkWell(
+                        onTap: () => context.push(RouteNames.login),
+                        borderRadius: BorderRadius.circular(18),
+                        splashColor:
+                            AppColors.primaryLavender.withValues(alpha: 0.08),
+                        child: Center(
+                          child: Text(
+                            'I already have an account',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(
+                                  color: AppColors.deepPurple,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 16,
+                                ),
+                          ),
                         ),
                       ),
                     ),
@@ -172,6 +236,8 @@ class WelcomeScreen extends StatelessWidget {
   }
 }
 
+// ─── ProfileSelectionScreen ───────────────────────────────────────────────────
+
 class ProfileSelectionScreen extends StatefulWidget {
   const ProfileSelectionScreen({super.key});
 
@@ -185,13 +251,7 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFF4F8FF), Color(0xFFEAF7FF)],
-        ),
-      ),
+      decoration: _onboardingBackground,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
@@ -205,17 +265,17 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                   const RobotMascot(
                     size: 160,
                     mood: RobotMood.waving,
-                    accentColor: AppColors.primaryBlue,
+                    accentColor: AppColors.primaryLavender,
                   ),
                   const SizedBox(height: 18),
                   Text(
                     'How do you prefer to communicate?',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.darkNavy,
-                      height: 1.1,
-                    ),
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.darkText,
+                          height: 1.1,
+                        ),
                   ),
                   const SizedBox(height: 24),
                   ...CommunicationProfile.values.asMap().entries.map((entry) {
@@ -236,22 +296,21 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                         duration: const Duration(milliseconds: 220),
                         decoration: BoxDecoration(
                           color: selected
-                              ? AppColors.primaryBlue.withValues(alpha: 0.08)
-                              : Colors.white.withValues(alpha: 0.56),
+                              ? AppColors.softPurple.withValues(alpha: 0.18)
+                              : Colors.white.withValues(alpha: 0.58),
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(
                             color: selected
-                                ? AppColors.primaryBlue
+                                ? AppColors.primaryLavender
                                 : AppColors.cardBorder,
                             width: selected ? 2 : 1,
                           ),
                           boxShadow: selected
                               ? [
                                   BoxShadow(
-                                    color: AppColors.primaryBlue.withValues(
-                                      alpha: 0.16,
-                                    ),
-                                    blurRadius: 22,
+                                    color: AppColors.primaryLavender
+                                        .withValues(alpha: 0.18),
+                                    blurRadius: 24,
                                     offset: const Offset(0, 10),
                                   ),
                                 ]
@@ -260,8 +319,11 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                         child: Material(
                           color: Colors.transparent,
                           child: InkWell(
-                            onTap: () => setState(() => _selected = profile),
+                            onTap: () =>
+                                setState(() => _selected = profile),
                             borderRadius: BorderRadius.circular(24),
+                            splashColor: AppColors.primaryLavender
+                                .withValues(alpha: 0.08),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 18,
@@ -273,15 +335,29 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                                     width: 58,
                                     height: 58,
                                     decoration: BoxDecoration(
-                                      color: AppColors.primaryBlue.withValues(
-                                        alpha: selected ? 0.15 : 0.08,
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                        colors: selected
+                                            ? [
+                                                AppColors.softPurple,
+                                                AppColors.primaryLavender,
+                                              ]
+                                            : [
+                                                AppColors.softPurple
+                                                    .withValues(alpha: 0.22),
+                                                AppColors.lightLavender,
+                                              ],
                                       ),
-                                      borderRadius: BorderRadius.circular(18),
+                                      borderRadius:
+                                          BorderRadius.circular(18),
                                     ),
                                     child: Icon(
                                       icon,
                                       size: 30,
-                                      color: AppColors.primaryBlue,
+                                      color: selected
+                                          ? AppColors.white
+                                          : AppColors.deepPurple,
                                     ),
                                   ),
                                   const SizedBox(width: 18),
@@ -301,7 +377,7 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                                           .titleLarge
                                           ?.copyWith(
                                             fontWeight: FontWeight.w600,
-                                            color: AppColors.darkNavy,
+                                            color: AppColors.darkText,
                                           ),
                                     ),
                                   ),
@@ -310,7 +386,12 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                                       width: 34,
                                       height: 34,
                                       decoration: const BoxDecoration(
-                                        color: AppColors.primaryBlue,
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            AppColors.softPurple,
+                                            AppColors.primaryLavender,
+                                          ],
+                                        ),
                                         shape: BoxShape.circle,
                                       ),
                                       child: const Icon(
@@ -333,36 +414,19 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                   const RobotMascot(
                     size: 120,
                     mood: RobotMood.celebrating,
-                    accentColor: AppColors.primaryBlue,
+                    accentColor: AppColors.primaryLavender,
                   ),
                   const SizedBox(height: 14),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        await context.read<AppState>().completeOnboarding(
-                          _selected,
-                        );
-                        if (context.mounted) {
-                          context.go(RouteNames.permissionsIntro);
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryBlue,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size.fromHeight(62),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                      ),
-                      child: const Text(
-                        'Continue',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
+                  _gradientBtn(
+                    label: 'Continue',
+                    onPressed: () async {
+                      await context
+                          .read<AppState>()
+                          .completeOnboarding(_selected);
+                      if (context.mounted) {
+                        context.go(RouteNames.permissionsIntro);
+                      }
+                    },
                   ),
                 ],
               ),
@@ -374,15 +438,21 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
   }
 }
 
+// ─── PermissionsIntroScreen ───────────────────────────────────────────────────
+
 class PermissionsIntroScreen extends StatelessWidget {
   const PermissionsIntroScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
+      decoration: _onboardingBackground,
       child: Scaffold(
-        appBar: AppBar(title: const Text('Permissions & accessibility')),
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: const Text('Permissions & accessibility'),
+          foregroundColor: AppColors.deepPurple,
+        ),
         body: ListView(
           padding: const EdgeInsets.all(24),
           children: [
@@ -390,15 +460,17 @@ class PermissionsIntroScreen extends StatelessWidget {
               child: RobotMascot(
                 size: 150,
                 mood: RobotMood.listening,
-                accentColor: AppColors.primaryBlue,
+                accentColor: AppColors.primaryLavender,
               ),
             ),
             const SizedBox(height: 12),
             Text(
               'Your choices stay in your control',
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.darkText,
+                  ),
             ),
             const SizedBox(height: 20),
             _permTile(
@@ -422,9 +494,9 @@ class PermissionsIntroScreen extends StatelessWidget {
               'For calls, reminders, and hazard alerts.',
             ),
             const SizedBox(height: 24),
-            ElevatedButton(
+            _gradientBtn(
+              label: 'Continue',
               onPressed: () => context.go(RouteNames.setupComplete),
-              child: const Text('Continue'),
             ),
           ],
         ),
@@ -437,14 +509,14 @@ class PermissionsIntroScreen extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.82),
+        color: Colors.white.withValues(alpha: 0.72),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: AppColors.primaryBlue.withValues(alpha: 0.16),
+          color: AppColors.primaryLavender.withValues(alpha: 0.22),
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: 0.07),
+            color: AppColors.primaryLavender.withValues(alpha: 0.08),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -456,10 +528,17 @@ class PermissionsIntroScreen extends StatelessWidget {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: AppColors.primaryBlue.withValues(alpha: 0.1),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  AppColors.softPurple.withValues(alpha: 0.28),
+                  AppColors.primaryLavender.withValues(alpha: 0.14),
+                ],
+              ),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(icon, color: AppColors.primaryBlue),
+            child: Icon(icon, color: AppColors.deepPurple),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -468,7 +547,10 @@ class PermissionsIntroScreen extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.darkText,
+                  ),
                 ),
                 Text(
                   subtitle,
@@ -483,14 +565,17 @@ class PermissionsIntroScreen extends StatelessWidget {
   }
 }
 
+// ─── SetupCompleteScreen ──────────────────────────────────────────────────────
+
 class SetupCompleteScreen extends StatelessWidget {
   const SetupCompleteScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
+      decoration: _onboardingBackground,
       child: Scaffold(
+        backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -504,24 +589,25 @@ class SetupCompleteScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'You\'re all set!',
-                  style: Theme.of(context).textTheme.headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  "You're all set!",
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.darkText,
+                      ),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   'SignVerse is ready. Your profile and preferences are saved on this device.',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge
-                      ?.copyWith(color: AppColors.secondaryText),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(color: AppColors.secondaryText, height: 1.5),
                 ),
                 const Spacer(),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () => context.go(RouteNames.home),
-                    child: const Text('Go to Home'),
-                  ),
+                _gradientBtn(
+                  label: 'Go to Home',
+                  onPressed: () => context.go(RouteNames.home),
                 ),
               ],
             ),

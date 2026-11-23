@@ -33,23 +33,31 @@ class PhraseCard extends StatelessWidget {
       delay: animationDelay,
       effects: [
         FadeEffect(duration: 380.ms, curve: Curves.easeOut),
-        SlideEffect(begin: const Offset(0, 0.08), end: Offset.zero, duration: 420.ms, curve: Curves.easeOutCubic),
+        SlideEffect(
+          begin: const Offset(0, 0.08),
+          end: Offset.zero,
+          duration: 420.ms,
+          curve: Curves.easeOutCubic,
+        ),
       ],
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 280),
         curve: Curves.easeOutCubic,
         margin: const EdgeInsets.only(bottom: 14),
         decoration: BoxDecoration(
-          color: AppColors.white.withValues(alpha: 0.95),
+          color: AppColors.white.withValues(alpha: 0.92),
           borderRadius: BorderRadius.circular(26),
           border: Border.all(
-            color: isExpanded ? AppColors.primaryBlue.withValues(alpha: 0.45) : AppColors.cardBorder,
-            width: isExpanded ? 1.8 : 1,
+            color: isExpanded
+                ? AppColors.primaryLavender.withValues(alpha: 0.50)
+                : AppColors.cardBorder,
+            width: isExpanded ? 1.8 : 1.1,
           ),
           boxShadow: [
             BoxShadow(
-              color: (isExpanded ? AppColors.primaryBlue : AppColors.darkNavy).withValues(alpha: isExpanded ? 0.12 : 0.05),
-              blurRadius: isExpanded ? 22 : 16,
+              color: (isExpanded ? AppColors.primaryLavender : AppColors.darkText)
+                  .withValues(alpha: isExpanded ? 0.14 : 0.05),
+              blurRadius: isExpanded ? 24 : 16,
               offset: Offset(0, isExpanded ? 10 : 6),
             ),
           ],
@@ -60,7 +68,10 @@ class PhraseCard extends StatelessWidget {
               onTap: onTap,
               borderRadius: BorderRadius.circular(26),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 18,
+                ),
                 child: Row(
                   children: [
                     GradientIconBadge(
@@ -68,26 +79,35 @@ class PhraseCard extends StatelessWidget {
                       size: 50,
                       iconSize: 24,
                       animate: isExpanded,
-                      colors: const [Color(0xFF7EC4FF), AppColors.primaryBlue],
+                      colors: const [
+                        Color(0xFFC4B5FD),
+                        AppColors.deepPurple,
+                      ],
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Text(
                         phrase.title,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.darkNavy,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.darkText,
+                                ),
                       ),
                     ),
-                    _FavoriteButton(isFavorite: isFavorite, onToggle: onFavoriteToggle),
+                    _FavoriteButton(
+                      isFavorite: isFavorite,
+                      onToggle: onFavoriteToggle,
+                    ),
                     AnimatedRotation(
                       turns: isExpanded ? 0.5 : 0,
                       duration: const Duration(milliseconds: 260),
                       curve: Curves.easeOutBack,
                       child: Icon(
                         Icons.expand_more_rounded,
-                        color: isExpanded ? AppColors.primaryBlue : AppColors.secondaryText,
+                        color: isExpanded
+                            ? AppColors.primaryLavender
+                            : AppColors.secondaryText,
                       ),
                     ),
                   ],
@@ -98,7 +118,10 @@ class PhraseCard extends StatelessWidget {
               firstChild: const SizedBox.shrink(),
               secondChild: Column(
                 children: [
-                  Divider(height: 1, color: AppColors.primaryBlue.withValues(alpha: 0.15)),
+                  Divider(
+                    height: 1,
+                    color: AppColors.primaryLavender.withValues(alpha: 0.18),
+                  ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                     child: LayoutBuilder(
@@ -108,14 +131,26 @@ class PhraseCard extends StatelessWidget {
                           icon: Icons.record_voice_over_rounded,
                           label: 'Speak',
                           onTap: onSpeak,
-                        ).animate().fadeIn(delay: 80.ms).slideX(begin: -0.05, end: 0);
+                        )
+                            .animate()
+                            .fadeIn(delay: 80.ms)
+                            .slideX(begin: -0.05, end: 0);
                         final avatarBtn = _ActionButton(
                           icon: Icons.accessibility_new_rounded,
                           label: 'Show with Avatar',
                           onTap: onShowAvatar,
-                        ).animate().fadeIn(delay: 140.ms).slideX(begin: 0.05, end: 0);
+                        )
+                            .animate()
+                            .fadeIn(delay: 140.ms)
+                            .slideX(begin: 0.05, end: 0);
                         if (narrow) {
-                          return Column(children: [speakBtn, const SizedBox(height: 10), avatarBtn]);
+                          return Column(
+                            children: [
+                              speakBtn,
+                              const SizedBox(height: 10),
+                              avatarBtn,
+                            ],
+                          );
                         }
                         return Row(
                           children: [
@@ -129,7 +164,9 @@ class PhraseCard extends StatelessWidget {
                   ),
                 ],
               ),
-              crossFadeState: isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+              crossFadeState: isExpanded
+                  ? CrossFadeState.showSecond
+                  : CrossFadeState.showFirst,
               duration: const Duration(milliseconds: 280),
               sizeCurve: Curves.easeOutCubic,
             ),
@@ -160,11 +197,14 @@ class _FavoriteButtonState extends State<_FavoriteButton> {
       },
       icon: AnimatedSwitcher(
         duration: const Duration(milliseconds: 220),
-        transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
+        transitionBuilder: (child, anim) =>
+            ScaleTransition(scale: anim, child: child),
         child: Icon(
           widget.isFavorite ? Icons.star_rounded : Icons.star_outline_rounded,
           key: ValueKey(widget.isFavorite),
-          color: widget.isFavorite ? AppColors.warning : AppColors.secondaryText,
+          color: widget.isFavorite
+              ? AppColors.warning
+              : AppColors.secondaryText,
         ),
       ),
       tooltip: widget.isFavorite ? 'Remove from favorites' : 'Add to favorites',
@@ -198,13 +238,22 @@ class _ActionButtonState extends State<_ActionButton> {
         borderRadius: BorderRadius.circular(18),
         gradient: LinearGradient(
           colors: _hover
-              ? [AppColors.paleBlue, AppColors.white]
-              : [AppColors.white, AppColors.paleBlue.withValues(alpha: 0.35)],
+              ? [
+                  AppColors.softPurple.withValues(alpha: 0.25),
+                  AppColors.white,
+                ]
+              : [
+                  AppColors.white,
+                  AppColors.softPurple.withValues(alpha: 0.12),
+                ],
         ),
-        border: Border.all(color: AppColors.primaryBlue.withValues(alpha: 0.25)),
+        border: Border.all(
+          color: AppColors.primaryLavender.withValues(alpha: 0.28),
+        ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: _hover ? 0.12 : 0.06),
+            color:
+                AppColors.primaryLavender.withValues(alpha: _hover ? 0.14 : 0.07),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -221,13 +270,13 @@ class _ActionButtonState extends State<_ActionButton> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(widget.icon, color: AppColors.primaryBlue, size: 22),
+                Icon(widget.icon, color: AppColors.deepPurple, size: 22),
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(
                     widget.label,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: AppColors.primaryBlue,
+                          color: AppColors.deepPurple,
                           fontWeight: FontWeight.w700,
                         ),
                     overflow: TextOverflow.ellipsis,

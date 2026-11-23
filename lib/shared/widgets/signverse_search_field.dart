@@ -26,7 +26,8 @@ class _SignVerseSearchFieldState extends State<SignVerseSearchField> {
   @override
   void initState() {
     super.initState();
-    _focusNode.addListener(() => setState(() => _focused = _focusNode.hasFocus));
+    _focusNode
+        .addListener(() => setState(() => _focused = _focusNode.hasFocus));
   }
 
   @override
@@ -44,8 +45,11 @@ class _SignVerseSearchFieldState extends State<SignVerseSearchField> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: (_focused ? AppColors.primaryBlue : AppColors.darkNavy).withValues(alpha: _focused ? 0.14 : 0.05),
-            blurRadius: _focused ? 18 : 10,
+            color: (_focused
+                    ? AppColors.primaryLavender
+                    : AppColors.darkText)
+                .withValues(alpha: _focused ? 0.16 : 0.05),
+            blurRadius: _focused ? 20 : 10,
             offset: const Offset(0, 6),
           ),
         ],
@@ -55,27 +59,43 @@ class _SignVerseSearchFieldState extends State<SignVerseSearchField> {
         focusNode: _focusNode,
         decoration: InputDecoration(
           hintText: widget.hint,
-          prefixIcon: Icon(Icons.search_rounded, color: _focused ? AppColors.primaryBlue : AppColors.secondaryText),
+          prefixIcon: Icon(
+            Icons.search_rounded,
+            color:
+                _focused ? AppColors.primaryLavender : AppColors.secondaryText,
+          ),
           suffixIcon: widget.controller.text.isNotEmpty
               ? IconButton(
                   icon: const Icon(Icons.close_rounded, size: 20),
+                  color: AppColors.secondaryText,
                   onPressed: () {
                     widget.controller.clear();
                     widget.onChanged?.call('');
                     setState(() {});
                   },
                 )
-              : Icon(Icons.tune_rounded, color: AppColors.secondaryText.withValues(alpha: 0.7), size: 20),
+              : Icon(
+                  Icons.tune_rounded,
+                  color: AppColors.secondaryText.withValues(alpha: 0.7),
+                  size: 20,
+                ),
           filled: true,
-          fillColor: AppColors.white.withValues(alpha: 0.95),
+          fillColor: AppColors.white.withValues(alpha: 0.92),
           contentPadding: const EdgeInsets.symmetric(vertical: 16),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide(color: _focused ? AppColors.primaryBlue.withValues(alpha: 0.4) : AppColors.cardBorder),
+            borderSide: BorderSide(
+              color: _focused
+                  ? AppColors.primaryLavender.withValues(alpha: 0.45)
+                  : AppColors.cardBorder,
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(24),
-            borderSide: const BorderSide(color: AppColors.primaryBlue, width: 1.5),
+            borderSide: const BorderSide(
+              color: AppColors.primaryLavender,
+              width: 1.6,
+            ),
           ),
         ),
         onChanged: (v) {

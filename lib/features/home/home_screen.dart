@@ -11,7 +11,7 @@ import '../../core/constants/route_names.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/communication_profile.dart';
 import '../../services/app_state.dart';
-import '../../shared/widgets/feature_card.dart';
+import '../../shared/widgets/glass_card.dart';
 import '../../shared/widgets/glass_icon_button.dart';
 import '../../shared/widgets/robot_mascot.dart';
 import '../../shared/widgets/signverse_logo.dart';
@@ -36,7 +36,23 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Expanded(child: SignVerseLogo(compact: true)),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SignVerseLogo(compact: true),
+                            const SizedBox(height: 2),
+                            Text(
+                              'Communication Without Barriers',
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: AppColors.secondaryText,
+                                    fontSize: 11,
+                                  ),
+                            ),
+                          ],
+                        ),
+                      ),
                       GlassIconButton(
                         icon: Icons.notifications_active_outlined,
                         tooltip: 'Notifications',
@@ -56,166 +72,18 @@ class HomeScreen extends StatelessWidget {
                   _WelcomeBanner(userName: appState.userName, profile: profile),
                   const SizedBox(height: 16),
                   const _VoiceCaptureCard(),
-                  const SizedBox(height: 24),
-                  Row(
-                        children: [
-                          Icon(
-                            Icons.auto_awesome,
-                            color: AppColors.primaryBlue.withValues(alpha: 0.9),
-                            size: 22,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              'How would you like to communicate?',
-                              style: Theme.of(context).textTheme.titleLarge
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                            ),
-                          ),
-                        ],
-                      )
-                      .animate()
-                      .fadeIn(delay: 200.ms)
-                      .slideX(begin: -0.04, end: 0),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
+                  _WearableSafetyCard(
+                    onTap: () => context.push(RouteNames.smartwatchDashboard),
+                  ),
                 ],
               ),
             ),
           ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 120),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate(
-                _featuresForProfile(context, profile),
-              ),
-            ),
-          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 120)),
         ],
       ),
     );
-  }
-
-  List<Widget> _featuresForProfile(
-    BuildContext context,
-    CommunicationProfile profile,
-  ) {
-    void go(String route) => context.push(route);
-    var delayIndex = 0;
-    Duration delay() => Duration(milliseconds: 120 + (delayIndex++ * 70));
-
-    final all = <({bool show, Widget card})>[
-      (
-        show: true,
-        card: FeatureCard(
-          title: 'Two-way Communication',
-          subtitle: 'Speech, text, and avatar in one session',
-          icon: Icons.forum_rounded,
-          trailingIcon: Icons.hub_outlined,
-          animationDelay: delay(),
-          onTap: () => go(RouteNames.communicationSession),
-        ),
-      ),
-      (
-        show: profile != CommunicationProfile.hearing,
-        card: FeatureCard(
-          title: 'Sign Recognition',
-          subtitle: 'Camera-based sign detection (integration ready)',
-          icon: Icons.camera_enhance_rounded,
-          trailingIcon: Icons.center_focus_strong_rounded,
-          animationDelay: delay(),
-          onTap: () => go(RouteNames.signRecognitionCamera),
-        ),
-      ),
-      (
-        show: true,
-        card: FeatureCard(
-          title: '3D Sign Avatar',
-          subtitle: 'Show phrases with sign-language avatar',
-          icon: Icons.accessibility_new_rounded,
-          trailingIcon: Icons.play_circle_outline_rounded,
-          animationDelay: delay(),
-          onTap: () => go(RouteNames.avatar),
-        ),
-      ),
-      (
-        show: profile != CommunicationProfile.deaf,
-        card: FeatureCard(
-          title: 'Type to Speak',
-          subtitle: 'Type a message and speak it aloud',
-          icon: Icons.keyboard_voice_rounded,
-          trailingIcon: Icons.volume_up_rounded,
-          animationDelay: delay(),
-          onTap: () => go(RouteNames.typeToSpeech),
-        ),
-      ),
-      (
-        show: true,
-        card: FeatureCard(
-          title: 'Quick Phrases',
-          subtitle: 'Ready-made phrases for daily communication',
-          icon: Icons.format_quote_rounded,
-          trailingIcon: Icons.bolt_rounded,
-          animationDelay: delay(),
-          onTap: () => context.go(RouteNames.phrases),
-        ),
-      ),
-      (
-        show: true,
-        card: FeatureCard(
-          title: 'Translation',
-          subtitle: 'Translate between supported languages',
-          icon: Icons.translate_rounded,
-          trailingIcon: Icons.language_rounded,
-          animationDelay: delay(),
-          onTap: () => go(RouteNames.translationHome),
-        ),
-      ),
-      (
-        show: profile != CommunicationProfile.hearing,
-        card: FeatureCard(
-          title: 'Safety Mode',
-          subtitle: 'Environmental hazard awareness',
-          icon: Icons.shield_rounded,
-          trailingIcon: Icons.radar_rounded,
-          accentColor: AppColors.success,
-          animationDelay: delay(),
-          onTap: () => go(RouteNames.safetyMode),
-        ),
-      ),
-      (
-        show: true,
-        card: FeatureCard(
-          title: 'Emergency SOS',
-          subtitle: 'Quick access to emergency assistance',
-          icon: Icons.sos_rounded,
-          trailingIcon: Icons.emergency_rounded,
-          accentColor: AppColors.emergency,
-          animationDelay: delay(),
-          onTap: () => go(RouteNames.emergencyCenter),
-        ),
-      ),
-      (
-        show: profile == CommunicationProfile.hearing,
-        card: FeatureCard(
-          title: 'Speech to Text',
-          subtitle: 'Capture spoken messages as text',
-          icon: Icons.mic_rounded,
-          trailingIcon: Icons.text_fields_rounded,
-          animationDelay: delay(),
-          onTap: () => go(RouteNames.speechToText),
-        ),
-      ),
-    ];
-
-    return all
-        .where((e) => e.show)
-        .map(
-          (e) => Padding(
-            padding: const EdgeInsets.only(bottom: 14),
-            child: e.card,
-          ),
-        )
-        .toList();
   }
 }
 
@@ -243,87 +111,108 @@ class _WelcomeBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(26),
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFFEBF6FF), Color(0xFFF3EEFF), Color(0xFFFFFFFF)],
+              colors: [Color(0xFFF0E9FF), Color(0xFFFFF0F6), Color(0xFFFFFFFF)],
             ),
             border: Border.all(
-              color: AppColors.primaryBlue.withValues(alpha: 0.15),
+              color: AppColors.primaryLavender.withValues(alpha: 0.2),
             ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primaryBlue.withValues(alpha: 0.1),
+                color: AppColors.primaryLavender.withValues(alpha: 0.12),
                 blurRadius: 24,
-                offset: const Offset(0, 10),
+                offset: const Offset(0, 8),
               ),
             ],
           ),
           child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     colors: [
-                      AppColors.primaryBlue.withValues(alpha: 0.2),
-                      AppColors.lightLavender,
+                      AppColors.softPurple.withValues(alpha: 0.5),
+                      AppColors.blushPink.withValues(alpha: 0.28),
                     ],
                   ),
                 ),
                 child: Icon(
                   _profileIcon,
-                  color: AppColors.primaryBlue,
-                  size: 28,
+                  color: AppColors.deepPurple,
+                  size: 23,
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Hello, $userName!',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleLarge
-                          ?.copyWith(fontWeight: FontWeight.w800),
+                          ?.copyWith(fontSize: 20, fontWeight: FontWeight.w700),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
+                    Text(
+                      'Your world. Your voice. Your connection.',
+                      maxLines: 2,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.secondaryText,
+                        fontSize: 12,
+                        height: 1.25,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: _profileColor.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: _profileColor.withValues(alpha: 0.18),
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 4,
                             ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                _profileIcon,
-                                size: 15,
-                                color: _profileColor,
+                            decoration: BoxDecoration(
+                              color: _profileColor.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: _profileColor.withValues(alpha: 0.18),
                               ),
-                              const SizedBox(width: 5),
-                              Text(
-                                profile.label,
-                                style: Theme.of(context).textTheme.labelMedium
-                                    ?.copyWith(
-                                      color: AppColors.darkNavy,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                            ],
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  _profileIcon,
+                                  size: 13,
+                                  color: _profileColor,
+                                ),
+                                const SizedBox(width: 5),
+                                Flexible(
+                                  child: Text(
+                                    profile.label,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(
+                                          color: AppColors.darkText,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -332,7 +221,7 @@ class _WelcomeBanner extends StatelessWidget {
                 ),
               ),
               const RobotMascot(
-                size: 64,
+                size: 50,
                 mood: RobotMood.waving,
                 animate: false,
                 showAura: false,
@@ -348,6 +237,113 @@ class _WelcomeBanner extends StatelessWidget {
           duration: 1200.ms,
           color: AppColors.white.withValues(alpha: 0.35),
         );
+  }
+}
+
+class _WearableSafetyCard extends StatelessWidget {
+  const _WearableSafetyCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
+      borderRadius: 24,
+      accentColor: AppColors.deepPurple,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: AppColors.primaryGradient,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primaryLavender.withValues(alpha: 0.24),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.watch_rounded,
+              color: AppColors.white,
+              size: 25,
+            ),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Wearable Safety',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: AppColors.darkText,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Your safety, connected.',
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: AppColors.secondaryText, fontSize: 12),
+                ),
+                const SizedBox(height: 5),
+                Row(
+                  children: [
+                    Container(
+                      width: 7,
+                      height: 7,
+                      decoration: const BoxDecoration(
+                        color: AppColors.secondaryText,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Flexible(
+                      child: Text(
+                        'Not connected',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: AppColors.secondaryText,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.arrow_forward_rounded,
+                color: AppColors.deepPurple,
+                size: 21,
+              ),
+              const SizedBox(height: 2),
+              Text(
+                'Manage',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: AppColors.deepPurple,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -505,22 +501,22 @@ class _VoiceCaptureCardState extends State<_VoiceCaptureCard>
         : 0.12;
 
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFFFFF), Color(0xFFEAF5FF), Color(0xFFF2EEFF)],
+          colors: [Color(0xFFFFFFFF), Color(0xFFF1ECFF), Color(0xFFFFF1F6)],
         ),
         border: Border.all(
-          color: AppColors.primaryBlue.withValues(alpha: 0.18),
+          color: AppColors.primaryLavender.withValues(alpha: 0.22),
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryBlue.withValues(alpha: 0.1),
+            color: AppColors.primaryLavender.withValues(alpha: 0.14),
             blurRadius: 24,
-            offset: const Offset(0, 10),
+            offset: const Offset(0, 9),
           ),
         ],
       ),
@@ -530,37 +526,36 @@ class _VoiceCaptureCardState extends State<_VoiceCaptureCard>
           Row(
             children: [
               Container(
-                width: 42,
-                height: 42,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryBlue.withValues(alpha: 0.1),
+                  color: AppColors.primaryLavender.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(
                   Icons.graphic_eq_rounded,
-                  color: AppColors.primaryBlue,
+                  color: AppColors.deepPurple,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 11),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Speak with SignVerse',
+                      'Speak with SIGNVERSE',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.darkNavy,
-                        fontWeight: FontWeight.w800,
+                        color: AppColors.darkText,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      _statusText,
+                      'Convert your speech into text',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: _isListening
-                            ? AppColors.primaryBlue
-                            : AppColors.secondaryText,
-                        fontWeight: _isListening ? FontWeight.w600 : null,
+                        color: AppColors.secondaryText,
+                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -568,59 +563,68 @@ class _VoiceCaptureCardState extends State<_VoiceCaptureCard>
               ),
               if (_isListening)
                 Container(
-                  width: 9,
-                  height: 9,
-                  decoration: const BoxDecoration(
-                    color: AppColors.emergency,
-                    shape: BoxShape.circle,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.emergency.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: AppColors.emergency.withValues(alpha: 0.18),
+                    ),
+                  ),
+                  child: Text(
+                    'LIVE',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: AppColors.emergency,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
             ],
           ),
-          const SizedBox(height: 16),
-          Container(
-            width: double.infinity,
-            constraints: const BoxConstraints(minHeight: 66),
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.72),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: AppColors.primaryBlue.withValues(alpha: 0.1),
+          if (_isStarting || _isListening || _transcript.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              _statusText,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: _isListening
+                    ? AppColors.deepPurple
+                    : AppColors.secondaryText,
+                fontSize: 11,
               ),
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.format_quote_rounded,
-                  color: AppColors.primaryBlue.withValues(alpha: 0.75),
-                  size: 22,
+          ],
+          if (_transcript.isNotEmpty) ...[
+            const SizedBox(height: 9),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.75),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: AppColors.primaryLavender.withValues(alpha: 0.15),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    _transcript.isEmpty
-                        ? 'Your spoken words will appear here'
-                        : _transcript,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: _transcript.isEmpty
-                          ? AppColors.secondaryText
-                          : AppColors.darkNavy,
-                      fontWeight: _transcript.isEmpty
-                          ? FontWeight.w400
-                          : FontWeight.w600,
-                      height: 1.35,
-                    ),
-                  ),
+              ),
+              child: Text(
+                _transcript,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.darkText,
+                  fontSize: 13,
+                  height: 1.3,
                 ),
-              ],
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
+          ],
+          const SizedBox(height: 5),
           SizedBox(
             width: double.infinity,
-            height: 38,
+            height: 30,
             child: AnimatedBuilder(
               animation: _waveController,
               builder: (context, child) => CustomPaint(
@@ -631,7 +635,7 @@ class _VoiceCaptureCardState extends State<_VoiceCaptureCard>
               ),
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 3),
           Center(
             child: _SpeakButton(
               isListening: _isListening,
@@ -647,6 +651,7 @@ class _VoiceCaptureCardState extends State<_VoiceCaptureCard>
                 color: AppColors.secondaryText,
                 letterSpacing: 1.1,
                 fontWeight: FontWeight.w700,
+                fontSize: 10,
               ),
             ),
           ),
@@ -674,15 +679,15 @@ class _SpeakButton extends StatelessWidget {
       button: true,
       label: actionLabel,
       child: SizedBox(
-        width: 104,
-        height: 104,
+        width: 88,
+        height: 88,
         child: Stack(
           alignment: Alignment.center,
           children: [
             AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              width: isListening ? 100 : 88,
-              height: isListening ? 100 : 88,
+              width: isListening ? 86 : 78,
+              height: isListening ? 86 : 78,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.white.withValues(alpha: 0.55),
@@ -709,13 +714,16 @@ class _SpeakButton extends StatelessWidget {
                 onTap: isStarting ? null : onPressed,
                 customBorder: const CircleBorder(),
                 child: Ink(
-                  width: 74,
-                  height: 74,
+                  width: 66,
+                  height: 66,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: isListening
                         ? const LinearGradient(
-                            colors: [Color(0xFF6485F6), Color(0xFF3898F5)],
+                            colors: [
+                              AppColors.deepPurple,
+                              AppColors.primaryLavender,
+                            ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           )
@@ -743,7 +751,7 @@ class _SpeakButton extends StatelessWidget {
                                 ? Icons.stop_rounded
                                 : Icons.mic_rounded,
                             color: Colors.white,
-                            size: 34,
+                            size: 30,
                           ),
                   ),
                 ),

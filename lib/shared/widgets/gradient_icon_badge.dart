@@ -9,7 +9,7 @@ class GradientIconBadge extends StatelessWidget {
     required this.icon,
     this.size = 52,
     this.iconSize = 26,
-    this.colors = const [Color(0xFF5EB3FF), AppColors.primaryBlue],
+    this.colors = const [Color(0xFFC4B5FD), AppColors.deepPurple],
     this.animate = true,
   });
 
@@ -27,10 +27,14 @@ class GradientIconBadge extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(size * 0.28),
-        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: colors,
+        ),
         boxShadow: [
           BoxShadow(
-            color: colors.last.withValues(alpha: 0.35),
+            color: colors.last.withValues(alpha: 0.32),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -42,7 +46,12 @@ class GradientIconBadge extends StatelessWidget {
     if (motion) {
       badge = badge
           .animate(onPlay: (c) => c.repeat(reverse: true))
-          .scaleXY(begin: 1, end: 1.04, duration: 2200.ms, curve: Curves.easeInOut);
+          .scaleXY(
+            begin: 1,
+            end: 1.04,
+            duration: 2200.ms,
+            curve: Curves.easeInOut,
+          );
     }
     return badge;
   }
