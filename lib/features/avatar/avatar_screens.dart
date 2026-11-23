@@ -16,9 +16,15 @@ class AvatarScreen extends StatelessWidget {
       children: [
         const AvatarPlaceholder(),
         const SizedBox(height: 16),
-        ElevatedButton(onPressed: () => context.push(RouteNames.avatarPhraseSelection), child: const Text('Choose phrase')),
+        ElevatedButton(
+          onPressed: () => context.push(RouteNames.avatarPhraseSelection),
+          child: const Text('Choose phrase'),
+        ),
         const SizedBox(height: 12),
-        OutlinedButton(onPressed: () => context.push(RouteNames.avatarSettings), child: const Text('Avatar settings')),
+        OutlinedButton(
+          onPressed: () => context.push(RouteNames.avatarSettings),
+          child: const Text('Avatar settings'),
+        ),
       ],
     );
   }
@@ -37,7 +43,8 @@ class AvatarPhraseSelectionScreen extends StatelessWidget {
             (p) => Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: OutlinedButton(
-                onPressed: () => context.push(RouteNames.avatarPlayback, extra: p),
+                onPressed: () =>
+                    context.push(RouteNames.avatarPlayback, extra: p),
                 child: Text(p),
               ),
             ),
@@ -72,14 +79,28 @@ class _AvatarPlaybackScreenState extends State<AvatarPlaybackScreen> {
           spacing: 10,
           runSpacing: 10,
           children: [
-            ElevatedButton(onPressed: () => setState(() => _playing = true), child: const Text('Play')),
-            OutlinedButton(onPressed: () => setState(() => _playing = false), child: const Text('Pause')),
-            OutlinedButton(onPressed: () => setState(() => _playing = true), child: const Text('Replay')),
-            OutlinedButton(onPressed: () => setState(() => _playing = false), child: const Text('Stop')),
+            ElevatedButton(
+              onPressed: () => setState(() => _playing = true),
+              child: const Text('Play'),
+            ),
+            OutlinedButton(
+              onPressed: () => setState(() => _playing = false),
+              child: const Text('Pause'),
+            ),
+            OutlinedButton(
+              onPressed: () => setState(() => _playing = true),
+              child: const Text('Replay'),
+            ),
+            OutlinedButton(
+              onPressed: () => setState(() => _playing = false),
+              child: const Text('Stop'),
+            ),
           ],
         ),
         const SizedBox(height: 16),
-        const IntegrationNotice(message: 'Animation engine not connected. Playback controls update UI state only.'),
+        const IntegrationNotice(
+          message: 'Animation engine not connected. Playback controls update UI state only.',
+        ),
       ],
     );
   }

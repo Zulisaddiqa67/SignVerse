@@ -15,19 +15,40 @@ class SettingsScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Settings',
       children: [
-        SettingsRow(title: 'Accessibility', onTap: () => context.push(RouteNames.accessibilitySettings)),
+        SettingsRow(
+          title: 'Accessibility',
+          onTap: () => context.push(RouteNames.accessibilitySettings),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'Communication preferences', onTap: () => context.push(RouteNames.communicationPreferences)),
+        SettingsRow(
+          title: 'Communication preferences',
+          onTap: () => context.push(RouteNames.communicationPreferences),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'Notifications', onTap: () => context.push(RouteNames.notificationSettings)),
+        SettingsRow(
+          title: 'Notifications',
+          onTap: () => context.push(RouteNames.notificationSettings),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'Language', onTap: () => context.push(RouteNames.languageSettings)),
+        SettingsRow(
+          title: 'Language',
+          onTap: () => context.push(RouteNames.languageSettings),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'Privacy & permissions', onTap: () => context.push(RouteNames.privacyPermissions)),
+        SettingsRow(
+          title: 'Privacy & permissions',
+          onTap: () => context.push(RouteNames.privacyPermissions),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'Smartwatch', onTap: () => context.push(RouteNames.smartwatchPreferences)),
+        SettingsRow(
+          title: 'Smartwatch',
+          onTap: () => context.push(RouteNames.smartwatchPreferences),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'Emergency preferences', onTap: () => context.push(RouteNames.emergencyPreferences)),
+        SettingsRow(
+          title: 'Emergency preferences',
+          onTap: () => context.push(RouteNames.emergencyPreferences),
+        ),
       ],
     );
   }
@@ -41,9 +62,15 @@ class AccessibilitySettingsScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Accessibility',
       children: [
-        SettingsRow(title: 'Text size', onTap: () => context.push(RouteNames.textSize)),
+        SettingsRow(
+          title: 'Text size',
+          onTap: () => context.push(RouteNames.textSize),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'High contrast', onTap: () => context.push(RouteNames.highContrast)),
+        SettingsRow(
+          title: 'High contrast',
+          onTap: () => context.push(RouteNames.highContrast),
+        ),
       ],
     );
   }
@@ -98,10 +125,19 @@ class CommunicationPreferencesScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Communication Preferences',
       children: [
-        ElevatedButton(onPressed: () => context.push(RouteNames.profileSelection), child: const Text('Change communication profile')),
+        ElevatedButton(
+          onPressed: () => context.push(RouteNames.profileSelection),
+          child: const Text('Change communication profile'),
+        ),
         const SizedBox(height: 12),
-        SettingsRow(title: 'Custom phrases', onTap: () => context.push(RouteNames.customPhrases)),
-        SettingsRow(title: 'Saved favorites', onTap: () => context.push(RouteNames.savedPhrases)),
+        SettingsRow(
+          title: 'Custom phrases',
+          onTap: () => context.push(RouteNames.customPhrases),
+        ),
+        SettingsRow(
+          title: 'Saved favorites',
+          onTap: () => context.push(RouteNames.savedPhrases),
+        ),
       ],
     );
   }
@@ -115,8 +151,15 @@ class LanguageSettingsScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Language Settings',
       children: [
-        SettingsRow(title: 'App language', subtitle: 'English', onTap: () => context.push(RouteNames.languageSelection)),
-        SettingsRow(title: 'Translation', onTap: () => context.push(RouteNames.translationHome)),
+        SettingsRow(
+          title: 'App language',
+          subtitle: 'English',
+          onTap: () => context.push(RouteNames.languageSelection),
+        ),
+        SettingsRow(
+          title: 'Translation',
+          onTap: () => context.push(RouteNames.translationHome),
+        ),
       ],
     );
   }
@@ -130,9 +173,18 @@ class PrivacyPermissionsScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Privacy & Permissions',
       children: [
-        SettingsRow(title: 'Camera & microphone', onTap: () => context.push(RouteNames.cameraMicPermissions)),
-        SettingsRow(title: 'Location', onTap: () => context.push(RouteNames.locationSettings)),
-        SettingsRow(title: 'Privacy settings', onTap: () => context.push(RouteNames.privacySettings)),
+        SettingsRow(
+          title: 'Camera & microphone',
+          onTap: () => context.push(RouteNames.cameraMicPermissions),
+        ),
+        SettingsRow(
+          title: 'Location',
+          onTap: () => context.push(RouteNames.locationSettings),
+        ),
+        SettingsRow(
+          title: 'Privacy settings',
+          onTap: () => context.push(RouteNames.privacySettings),
+        ),
       ],
     );
   }
@@ -146,7 +198,10 @@ class NotificationSettingsScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Notification Settings',
       children: [
-        SettingsRow(title: 'Alert preferences', onTap: () => context.push(RouteNames.alertPreferences)),
+        SettingsRow(
+          title: 'Alert preferences',
+          onTap: () => context.push(RouteNames.alertPreferences),
+        ),
       ],
     );
   }
@@ -160,7 +215,9 @@ class CameraMicPermissionsScreen extends StatelessWidget {
     return const SecondaryPage(
       title: 'Camera & Microphone',
       children: [
-        IntegrationNotice(message: 'Permission status will reflect the real OS state when permission_handler is integrated.'),
+        IntegrationNotice(
+          message: 'Permission status will reflect the real OS state when permission_handler is integrated.',
+        ),
         ListTile(title: Text('Camera'), subtitle: Text('Not requested')),
         ListTile(title: Text('Microphone'), subtitle: Text('Not requested')),
       ],
@@ -176,7 +233,10 @@ class LocationSettingsScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Location Settings',
       children: [
-        SettingsRow(title: 'Location sharing', onTap: () => context.push(RouteNames.locationSharing)),
+        SettingsRow(
+          title: 'Location sharing',
+          onTap: () => context.push(RouteNames.locationSharing),
+        ),
       ],
     );
   }
@@ -190,8 +250,14 @@ class SmartwatchPreferencesScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Smartwatch Preferences',
       children: [
-        SettingsRow(title: 'Smartwatch dashboard', onTap: () => context.push(RouteNames.smartwatchDashboard)),
-        SettingsRow(title: 'Haptic alerts', onTap: () => context.push(RouteNames.hapticAlerts)),
+        SettingsRow(
+          title: 'Smartwatch dashboard',
+          onTap: () => context.push(RouteNames.smartwatchDashboard),
+        ),
+        SettingsRow(
+          title: 'Haptic alerts',
+          onTap: () => context.push(RouteNames.hapticAlerts),
+        ),
       ],
     );
   }
@@ -205,8 +271,14 @@ class EmergencyPreferencesScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Emergency Preferences',
       children: [
-        SettingsRow(title: 'Emergency contacts', onTap: () => context.push(RouteNames.emergencyContacts)),
-        SettingsRow(title: 'Emergency center', onTap: () => context.push(RouteNames.emergencyCenter)),
+        SettingsRow(
+          title: 'Emergency contacts',
+          onTap: () => context.push(RouteNames.emergencyContacts),
+        ),
+        SettingsRow(
+          title: 'Emergency center',
+          onTap: () => context.push(RouteNames.emergencyCenter),
+        ),
       ],
     );
   }
@@ -220,7 +292,12 @@ class PrivacySettingsScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Privacy Settings',
       children: const [
-        SwitchListTile(title: Text('Analytics (off)'), subtitle: Text('No analytics SDK connected'), value: false, onChanged: null),
+        SwitchListTile(
+          title: Text('Analytics (off)'),
+          subtitle: Text('No analytics SDK connected'),
+          value: false,
+          onChanged: null,
+        ),
       ],
     );
   }

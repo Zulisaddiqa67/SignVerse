@@ -14,7 +14,9 @@ class SignRecognitionCameraScreen extends StatelessWidget {
       title: 'Sign Recognition',
       subtitle: 'Integration-ready camera UI for MediaPipe / TFLite models.',
       children: [
-        const CameraPlaceholder(message: 'Camera preview will appear here when permissions and pipeline are connected.'),
+        const CameraPlaceholder(
+          message: 'Camera preview will appear here when permissions and pipeline are connected.',
+        ),
         const SizedBox(height: 16),
         DemoActionBar(
           primaryLabel: 'Start recognition',
@@ -35,9 +37,14 @@ class CameraPermissionScreen extends StatelessWidget {
     return const SecondaryPage(
       title: 'Camera Permission',
       children: [
-        IntegrationNotice(message: 'Grant camera access to use sign recognition and safety monitoring features.'),
+        IntegrationNotice(
+          message: 'Grant camera access to use sign recognition and safety monitoring features.',
+        ),
         SizedBox(height: 16),
-        DemoActionBar(primaryLabel: 'Request permission', secondaryLabel: 'Not now'),
+        DemoActionBar(
+          primaryLabel: 'Request permission',
+          secondaryLabel: 'Not now',
+        ),
       ],
     );
   }
@@ -74,12 +81,16 @@ class RecognitionResultScreen extends StatelessWidget {
       children: [
         const OutputPanel(label: 'Recognized sign (demo)', text: 'Thank you'),
         const SizedBox(height: 12),
-        const IntegrationNotice(message: 'Confidence scores are hidden because no model is connected.'),
+        const IntegrationNotice(
+          message:
+              'Confidence scores are hidden because no model is connected.',
+        ),
         const SizedBox(height: 16),
         DemoActionBar(
           primaryLabel: 'Sign to speech',
           secondaryLabel: 'Retry',
-          onPrimary: () => context.push(RouteNames.signToSpeech, extra: 'Thank you'),
+          onPrimary: () =>
+              context.push(RouteNames.signToSpeech, extra: 'Thank you'),
           onSecondary: () => context.pop(),
         ),
       ],
@@ -99,7 +110,9 @@ class SignToSpeechResultScreen extends StatelessWidget {
       children: [
         OutputPanel(label: 'Recognized phrase', text: phrase),
         const SizedBox(height: 16),
-        const IntegrationNotice(message: 'TTS engine not connected — phrase was not spoken.'),
+        const IntegrationNotice(
+          message: 'TTS engine not connected — phrase was not spoken.',
+        ),
       ],
     );
   }
@@ -152,7 +165,10 @@ class RecognitionHistoryScreen extends StatelessWidget {
     return const SecondaryPage(
       title: 'Recognition History',
       children: [
-        EmptyStateView(title: 'No recognition history', message: 'Completed recognitions will be listed here.'),
+        EmptyStateView(
+          title: 'No recognition history',
+          message: 'Completed recognitions will be listed here.',
+        ),
       ],
     );
   }

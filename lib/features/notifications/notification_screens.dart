@@ -11,11 +11,26 @@ class NotificationsCenterScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Notifications Center',
       children: [
-        _alertCard(Icons.call, 'Incoming call', 'Demo call alert UI', AppColors.primaryBlue),
+        _alertCard(
+          Icons.call,
+          'Incoming call',
+          'Demo call alert UI',
+          AppColors.primaryBlue,
+        ),
         const SizedBox(height: 10),
-        _alertCard(Icons.alarm, 'Medicine reminder', 'Tap to view reminder details', AppColors.warning),
+        _alertCard(
+          Icons.alarm,
+          'Medicine reminder',
+          'Tap to view reminder details',
+          AppColors.warning,
+        ),
         const SizedBox(height: 10),
-        _alertCard(Icons.warning_amber, 'Possible hazard (demo)', 'Environmental safety preview', AppColors.warning),
+        _alertCard(
+          Icons.warning_amber,
+          'Possible hazard (demo)',
+          'Environmental safety preview',
+          AppColors.warning,
+        ),
       ],
     );
   }
@@ -26,7 +41,9 @@ class NotificationsCenterScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.7),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.primaryBlue.withValues(alpha: 0.12)),
+        border: Border.all(
+          color: AppColors.primaryBlue.withValues(alpha: 0.12),
+        ),
         boxShadow: [
           BoxShadow(
             color: AppColors.darkNavy.withValues(alpha: 0.05),
@@ -51,9 +68,19 @@ class NotificationsCenterScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: AppColors.darkNavy)),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    color: AppColors.darkNavy,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(subtitle, style: const TextStyle(color: AppColors.secondaryText)),
+                Text(
+                  subtitle,
+                  style: const TextStyle(color: AppColors.secondaryText),
+                ),
               ],
             ),
           ),
@@ -92,7 +119,14 @@ class ReminderDetailsScreen extends StatelessWidget {
         const SizedBox(height: 12),
         const OutputPanel(label: 'Time', text: '8:00 PM'),
         const SizedBox(height: 16),
-        ElevatedButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AddEditReminderScreen())), child: const Text('Edit reminder')),
+        ElevatedButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const AddEditReminderScreen(),
+            ),
+          ),
+          child: const Text('Edit reminder'),
+        ),
       ],
     );
   }
@@ -119,9 +153,15 @@ class _AddEditReminderScreenState extends State<AddEditReminderScreen> {
     return SecondaryPage(
       title: 'Add / Edit Reminder',
       children: [
-        TextField(controller: _title, decoration: const InputDecoration(labelText: 'Reminder title')),
+        TextField(
+          controller: _title,
+          decoration: const InputDecoration(labelText: 'Reminder title'),
+        ),
         const SizedBox(height: 16),
-        ElevatedButton(onPressed: () => Navigator.pop(context), child: const Text('Save')),
+        ElevatedButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Save'),
+        ),
       ],
     );
   }
@@ -145,10 +185,26 @@ class _AlertPreferencesScreenState extends State<AlertPreferencesScreen> {
     return SecondaryPage(
       title: 'Alert Preferences',
       children: [
-        SwitchListTile(title: const Text('Calls'), value: calls, onChanged: (v) => setState(() => calls = v)),
-        SwitchListTile(title: const Text('Reminders'), value: reminders, onChanged: (v) => setState(() => reminders = v)),
-        SwitchListTile(title: const Text('Hazards'), value: hazards, onChanged: (v) => setState(() => hazards = v)),
-        SwitchListTile(title: const Text('Emergency'), value: emergency, onChanged: (v) => setState(() => emergency = v)),
+        SwitchListTile(
+          title: const Text('Calls'),
+          value: calls,
+          onChanged: (v) => setState(() => calls = v),
+        ),
+        SwitchListTile(
+          title: const Text('Reminders'),
+          value: reminders,
+          onChanged: (v) => setState(() => reminders = v),
+        ),
+        SwitchListTile(
+          title: const Text('Hazards'),
+          value: hazards,
+          onChanged: (v) => setState(() => hazards = v),
+        ),
+        SwitchListTile(
+          title: const Text('Emergency'),
+          value: emergency,
+          onChanged: (v) => setState(() => emergency = v),
+        ),
       ],
     );
   }

@@ -55,8 +55,9 @@ class PhraseCard extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: (isExpanded ? AppColors.primaryLavender : AppColors.darkText)
-                  .withValues(alpha: isExpanded ? 0.14 : 0.05),
+              color:
+                  (isExpanded ? AppColors.primaryLavender : AppColors.darkText)
+                      .withValues(alpha: isExpanded ? 0.14 : 0.05),
               blurRadius: isExpanded ? 24 : 16,
               offset: Offset(0, isExpanded ? 10 : 6),
             ),
@@ -79,20 +80,17 @@ class PhraseCard extends StatelessWidget {
                       size: 50,
                       iconSize: 24,
                       animate: isExpanded,
-                      colors: const [
-                        Color(0xFFC4B5FD),
-                        AppColors.deepPurple,
-                      ],
+                      colors: const [Color(0xFFC4B5FD), AppColors.deepPurple],
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Text(
                         phrase.title,
-                        style:
-                            Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.darkText,
-                                ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.darkText,
+                            ),
                       ),
                     ),
                     _FavoriteButton(
@@ -127,22 +125,24 @@ class PhraseCard extends StatelessWidget {
                     child: LayoutBuilder(
                       builder: (context, constraints) {
                         final narrow = constraints.maxWidth < 340;
-                        final speakBtn = _ActionButton(
-                          icon: Icons.record_voice_over_rounded,
-                          label: 'Speak',
-                          onTap: onSpeak,
-                        )
-                            .animate()
-                            .fadeIn(delay: 80.ms)
-                            .slideX(begin: -0.05, end: 0);
-                        final avatarBtn = _ActionButton(
-                          icon: Icons.accessibility_new_rounded,
-                          label: 'Show with Avatar',
-                          onTap: onShowAvatar,
-                        )
-                            .animate()
-                            .fadeIn(delay: 140.ms)
-                            .slideX(begin: 0.05, end: 0);
+                        final speakBtn =
+                            _ActionButton(
+                                  icon: Icons.record_voice_over_rounded,
+                                  label: 'Speak',
+                                  onTap: onSpeak,
+                                )
+                                .animate()
+                                .fadeIn(delay: 80.ms)
+                                .slideX(begin: -0.05, end: 0);
+                        final avatarBtn =
+                            _ActionButton(
+                                  icon: Icons.accessibility_new_rounded,
+                                  label: 'Show with Avatar',
+                                  onTap: onShowAvatar,
+                                )
+                                .animate()
+                                .fadeIn(delay: 140.ms)
+                                .slideX(begin: 0.05, end: 0);
                         if (narrow) {
                           return Column(
                             children: [
@@ -213,11 +213,7 @@ class _FavoriteButtonState extends State<_FavoriteButton> {
 }
 
 class _ActionButton extends StatefulWidget {
-  const _ActionButton({
-    required this.icon,
-    required this.label,
-    this.onTap,
-  });
+  const _ActionButton({required this.icon, required this.label, this.onTap});
 
   final IconData icon;
   final String label;
@@ -238,22 +234,17 @@ class _ActionButtonState extends State<_ActionButton> {
         borderRadius: BorderRadius.circular(18),
         gradient: LinearGradient(
           colors: _hover
-              ? [
-                  AppColors.softPurple.withValues(alpha: 0.25),
-                  AppColors.white,
-                ]
-              : [
-                  AppColors.white,
-                  AppColors.softPurple.withValues(alpha: 0.12),
-                ],
+              ? [AppColors.softPurple.withValues(alpha: 0.25), AppColors.white]
+              : [AppColors.white, AppColors.softPurple.withValues(alpha: 0.12)],
         ),
         border: Border.all(
           color: AppColors.primaryLavender.withValues(alpha: 0.28),
         ),
         boxShadow: [
           BoxShadow(
-            color:
-                AppColors.primaryLavender.withValues(alpha: _hover ? 0.14 : 0.07),
+            color: AppColors.primaryLavender.withValues(
+              alpha: _hover ? 0.14 : 0.07,
+            ),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -276,9 +267,9 @@ class _ActionButtonState extends State<_ActionButton> {
                   child: Text(
                     widget.label,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: AppColors.deepPurple,
-                          fontWeight: FontWeight.w700,
-                        ),
+                      color: AppColors.deepPurple,
+                      fontWeight: FontWeight.w700,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

@@ -39,9 +39,7 @@ class _FeatureCardState extends State<FeatureCard> {
       curve: Curves.easeOut,
       child: Material(
         color: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(26),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
         child: InkWell(
           onTap: widget.onTap,
           onHighlightChanged: (v) => setState(() => _pressed = v),
@@ -94,20 +92,20 @@ class _FeatureCardState extends State<FeatureCard> {
                       children: [
                         Text(
                           widget.title,
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.darkText,
-                                  ),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.darkText,
+                              ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           widget.subtitle,
-                          style:
-                              Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: AppColors.secondaryText,
-                                    height: 1.35,
-                                  ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: AppColors.secondaryText,
+                                height: 1.35,
+                              ),
                         ),
                       ],
                     ),

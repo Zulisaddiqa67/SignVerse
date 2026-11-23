@@ -21,7 +21,9 @@ class _SpeechToTextScreenState extends State<SpeechToTextScreen> {
       title: 'Speech to Text',
       subtitle: 'Hearing person speaks → recognized text appears here.',
       children: [
-        const IntegrationNotice(message: 'Speech recognition engine not connected. Use demo controls to preview the UI flow.'),
+        const IntegrationNotice(
+          message: 'Speech recognition engine not connected. Use demo controls to preview the UI flow.',
+        ),
         const SizedBox(height: 20),
         ElevatedButton.icon(
           onPressed: () {
@@ -43,11 +45,14 @@ class SpeechToTextLiveScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return SecondaryPage(
       title: 'Live Results',
-      subtitle: 'Partial transcripts will stream here when the engine is connected.',
+      subtitle:
+          'Partial transcripts will stream here when the engine is connected.',
       children: const [
         OutputPanel(label: 'Live transcript', text: ''),
         SizedBox(height: 16),
-        IntegrationNotice(message: 'No audio pipeline active. Connect speech_to_text or your preferred STT service.'),
+        IntegrationNotice(
+          message: 'No audio pipeline active. Connect speech_to_text or your preferred STT service.',
+        ),
       ],
     );
   }
@@ -62,14 +67,20 @@ class SpeechToAvatarScreen extends StatelessWidget {
       title: 'Speech to Avatar',
       subtitle: 'Supported recognized text can be shown with the sign avatar.',
       children: [
-        const OutputPanel(label: 'Recognized text', text: 'Hello, nice to meet you.'),
+        const OutputPanel(
+          label: 'Recognized text',
+          text: 'Hello, nice to meet you.',
+        ),
         const SizedBox(height: 16),
         const AvatarPlaceholder(phrase: 'Hello, nice to meet you.'),
         const SizedBox(height: 16),
         DemoActionBar(
           primaryLabel: 'Show avatar',
           secondaryLabel: 'Speak text',
-          onPrimary: () => context.push(RouteNames.avatarPlayback, extra: 'Hello, nice to meet you.'),
+          onPrimary: () => context.push(
+            RouteNames.avatarPlayback,
+            extra: 'Hello, nice to meet you.',
+          ),
           onSecondary: () {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('TTS engine not connected.')),
@@ -112,11 +123,17 @@ class _TypeToSpeechScreenState extends State<TypeToSpeechScreen> {
         DemoActionBar(
           primaryLabel: 'Speak',
           secondaryLabel: 'Clear',
-          onPrimary: () => context.push(RouteNames.typeToSpeechResult, extra: _controller.text),
+          onPrimary: () => context.push(
+            RouteNames.typeToSpeechResult,
+            extra: _controller.text,
+          ),
           onSecondary: () => _controller.clear(),
         ),
         const SizedBox(height: 12),
-        OutlinedButton(onPressed: () => context.push(RouteNames.typeToSpeakEditor), child: const Text('Open editor')),
+        OutlinedButton(
+          onPressed: () => context.push(RouteNames.typeToSpeakEditor),
+          child: const Text('Open editor'),
+        ),
       ],
     );
   }
@@ -132,11 +149,19 @@ class TypeToSpeechResultScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Speech Result',
       children: [
-        OutputPanel(label: 'Message', text: message.isEmpty ? '(empty)' : message),
+        OutputPanel(
+          label: 'Message',
+          text: message.isEmpty ? '(empty)' : message,
+        ),
         const SizedBox(height: 16),
-        const IntegrationNotice(message: 'Text-to-speech playback requires a TTS engine. Message was not spoken.'),
+        const IntegrationNotice(
+          message: 'Text-to-speech playback requires a TTS engine. Message was not spoken.',
+        ),
         const SizedBox(height: 16),
-        ElevatedButton(onPressed: () => context.pop(), child: const Text('Done')),
+        ElevatedButton(
+          onPressed: () => context.pop(),
+          child: const Text('Done'),
+        ),
       ],
     );
   }
@@ -162,7 +187,11 @@ class CommunicationSessionScreen extends StatelessWidget {
           secondaryLabel: 'End',
           onPrimary: () {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Session UI ready — connect STT/TTS/avatar engines to go live.')),
+              const SnackBar(
+                content: Text(
+                  'Session UI ready — connect STT/TTS/avatar engines to go live.',
+                ),
+              ),
             );
           },
         ),
@@ -180,13 +209,19 @@ class CommunicationHistoryScreen extends StatelessWidget {
       title: 'Communication History',
       children: [
         ListTile(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFFE2EBF8))),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: Color(0xFFE2EBF8)),
+          ),
           title: const Text('Campus conversation'),
           subtitle: const Text('Demo entry • Tap to view details'),
           onTap: () => context.push(RouteNames.messageDetails),
         ),
         const SizedBox(height: 12),
-        const EmptyStateView(title: 'No more history', message: 'Past sessions will appear here when logging is enabled.'),
+        const EmptyStateView(
+          title: 'No more history',
+          message: 'Past sessions will appear here when logging is enabled.',
+        ),
       ],
     );
   }
@@ -212,7 +247,8 @@ class TypeToSpeakEditorScreen extends StatefulWidget {
   const TypeToSpeakEditorScreen({super.key});
 
   @override
-  State<TypeToSpeakEditorScreen> createState() => _TypeToSpeakEditorScreenState();
+  State<TypeToSpeakEditorScreen> createState() =>
+      _TypeToSpeakEditorScreenState();
 }
 
 class _TypeToSpeakEditorScreenState extends State<TypeToSpeakEditorScreen> {
@@ -229,14 +265,28 @@ class _TypeToSpeakEditorScreenState extends State<TypeToSpeakEditorScreen> {
     return SecondaryPage(
       title: 'Type to Speak Editor',
       children: [
-        TextField(controller: _controller, maxLines: 8, decoration: const InputDecoration(hintText: 'Write a longer message...')),
+        TextField(
+          controller: _controller,
+          maxLines: 8,
+          decoration: const InputDecoration(
+            hintText: 'Write a longer message...',
+          ),
+        ),
         const SizedBox(height: 8),
         Align(
           alignment: Alignment.centerRight,
-          child: Text('${_controller.text.length} characters', style: Theme.of(context).textTheme.bodySmall),
+          child: Text(
+            '${_controller.text.length} characters',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ),
         const SizedBox(height: 16),
-        DemoActionBar(primaryLabel: 'Speak', secondaryLabel: 'Save phrase', onPrimary: () {}, onSecondary: () {}),
+        DemoActionBar(
+          primaryLabel: 'Speak',
+          secondaryLabel: 'Save phrase',
+          onPrimary: () {},
+          onSecondary: () {},
+        ),
       ],
     );
   }
@@ -247,7 +297,12 @@ class QuickCommunicationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final phrases = ['I need help', 'Please wait', 'Call my family', 'I need water'];
+    final phrases = [
+      'I need help',
+      'Please wait',
+      'Call my family',
+      'I need water',
+    ];
     return SecondaryPage(
       title: 'Quick Communication',
       children: [

@@ -26,8 +26,9 @@ class _SignVerseSearchFieldState extends State<SignVerseSearchField> {
   @override
   void initState() {
     super.initState();
-    _focusNode
-        .addListener(() => setState(() => _focused = _focusNode.hasFocus));
+    _focusNode.addListener(
+      () => setState(() => _focused = _focusNode.hasFocus),
+    );
   }
 
   @override
@@ -45,9 +46,7 @@ class _SignVerseSearchFieldState extends State<SignVerseSearchField> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: (_focused
-                    ? AppColors.primaryLavender
-                    : AppColors.darkText)
+            color: (_focused ? AppColors.primaryLavender : AppColors.darkText)
                 .withValues(alpha: _focused ? 0.16 : 0.05),
             blurRadius: _focused ? 20 : 10,
             offset: const Offset(0, 6),
@@ -61,8 +60,9 @@ class _SignVerseSearchFieldState extends State<SignVerseSearchField> {
           hintText: widget.hint,
           prefixIcon: Icon(
             Icons.search_rounded,
-            color:
-                _focused ? AppColors.primaryLavender : AppColors.secondaryText,
+            color: _focused
+                ? AppColors.primaryLavender
+                : AppColors.secondaryText,
           ),
           suffixIcon: widget.controller.text.isNotEmpty
               ? IconButton(

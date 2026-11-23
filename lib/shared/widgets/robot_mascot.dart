@@ -61,10 +61,7 @@ class RobotMascot extends StatelessWidget {
             ),
           CustomPaint(
             size: Size(size, size),
-            painter: _Robot3DPainter(
-              mood: mood,
-              accentColor: accentColor,
-            ),
+            painter: _Robot3DPainter(mood: mood, accentColor: accentColor),
           ),
         ],
       ),
@@ -73,7 +70,12 @@ class RobotMascot extends StatelessWidget {
     if (allowMotion) {
       robot = robot
           .animate(onPlay: (controller) => controller.repeat(reverse: true))
-          .moveY(begin: -3, end: 3, duration: 2200.ms, curve: Curves.easeInOutSine);
+          .moveY(
+            begin: -3,
+            end: 3,
+            duration: 2200.ms,
+            curve: Curves.easeInOutSine,
+          );
     }
 
     return robot;
@@ -81,10 +83,7 @@ class RobotMascot extends StatelessWidget {
 }
 
 class _Robot3DPainter extends CustomPainter {
-  _Robot3DPainter({
-    required this.mood,
-    required this.accentColor,
-  });
+  _Robot3DPainter({required this.mood, required this.accentColor});
 
   final RobotMood mood;
   final Color accentColor;
@@ -96,18 +95,16 @@ class _Robot3DPainter extends CustomPainter {
     final cx = w / 2;
 
     final shadowPaint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          accentColor.withValues(alpha: 0.28),
-          Colors.transparent,
-        ],
-      ).createShader(
-        Rect.fromCenter(
-          center: Offset(cx, h * 0.93),
-          width: w * 0.56,
-          height: h * 0.12,
-        ),
-      );
+      ..shader =
+          RadialGradient(
+            colors: [accentColor.withValues(alpha: 0.28), Colors.transparent],
+          ).createShader(
+            Rect.fromCenter(
+              center: Offset(cx, h * 0.93),
+              width: w * 0.56,
+              height: h * 0.12,
+            ),
+          );
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(cx, h * 0.93),
@@ -118,7 +115,11 @@ class _Robot3DPainter extends CustomPainter {
     );
 
     final torsoRect = RRect.fromRectAndCorners(
-      Rect.fromCenter(center: Offset(cx, h * 0.72), width: w * 0.44, height: h * 0.30),
+      Rect.fromCenter(
+        center: Offset(cx, h * 0.72),
+        width: w * 0.44,
+        height: h * 0.30,
+      ),
       topLeft: Radius.circular(w * 0.16),
       topRight: Radius.circular(w * 0.16),
       bottomLeft: Radius.circular(w * 0.22),
@@ -152,7 +153,11 @@ class _Robot3DPainter extends CustomPainter {
         ],
       ).createShader(Rect.fromCircle(center: coreCenter, radius: w * 0.11));
     canvas.drawCircle(coreCenter, w * 0.10, coreGlow);
-    canvas.drawCircle(coreCenter, w * 0.042, Paint()..color = Colors.white.withValues(alpha: 0.92));
+    canvas.drawCircle(
+      coreCenter,
+      w * 0.042,
+      Paint()..color = Colors.white.withValues(alpha: 0.92),
+    );
 
     _drawArms(canvas, size, accentColor);
 
@@ -173,7 +178,11 @@ class _Robot3DPainter extends CustomPainter {
         ],
       ).createShader(Rect.fromCircle(center: antennaTop, radius: w * 0.09));
     canvas.drawCircle(antennaTop, w * 0.08, bulbGlow);
-    canvas.drawCircle(antennaTop, w * 0.038, Paint()..color = AppColors.accentCyan);
+    canvas.drawCircle(
+      antennaTop,
+      w * 0.038,
+      Paint()..color = AppColors.accentCyan,
+    );
     canvas.drawCircle(
       antennaTop.translate(-w * 0.01, -w * 0.01),
       w * 0.014,
@@ -181,27 +190,36 @@ class _Robot3DPainter extends CustomPainter {
     );
 
     final leftEarRect = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset(cx - w * 0.33, h * 0.41), width: w * 0.09, height: h * 0.16),
+      Rect.fromCenter(
+        center: Offset(cx - w * 0.33, h * 0.41),
+        width: w * 0.09,
+        height: h * 0.16,
+      ),
       Radius.circular(w * 0.045),
     );
     final rightEarRect = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset(cx + w * 0.33, h * 0.41), width: w * 0.09, height: h * 0.16),
+      Rect.fromCenter(
+        center: Offset(cx + w * 0.33, h * 0.41),
+        width: w * 0.09,
+        height: h * 0.16,
+      ),
       Radius.circular(w * 0.045),
     );
     final earPaint = Paint()
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [
-          Color.lerp(accentColor, Colors.white, 0.35)!,
-          accentColor,
-        ],
+        colors: [Color.lerp(accentColor, Colors.white, 0.35)!, accentColor],
       ).createShader(leftEarRect.outerRect);
     canvas.drawRRect(leftEarRect, earPaint);
     canvas.drawRRect(rightEarRect, earPaint);
 
     final headRect = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset(cx, h * 0.41), width: w * 0.62, height: h * 0.39),
+      Rect.fromCenter(
+        center: Offset(cx, h * 0.41),
+        width: w * 0.62,
+        height: h * 0.39,
+      ),
       Radius.circular(w * 0.21),
     );
     final headPaint = Paint()
@@ -223,13 +241,24 @@ class _Robot3DPainter extends CustomPainter {
     canvas.drawRRect(headRect, headRim);
 
     final glossRect = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset(cx - w * 0.10, h * 0.27), width: w * 0.26, height: h * 0.045),
+      Rect.fromCenter(
+        center: Offset(cx - w * 0.10, h * 0.27),
+        width: w * 0.26,
+        height: h * 0.045,
+      ),
       Radius.circular(w * 0.03),
     );
-    canvas.drawRRect(glossRect, Paint()..color = Colors.white.withValues(alpha: 0.85));
+    canvas.drawRRect(
+      glossRect,
+      Paint()..color = Colors.white.withValues(alpha: 0.85),
+    );
 
     final visorRect = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset(cx, h * 0.42), width: w * 0.48, height: h * 0.24),
+      Rect.fromCenter(
+        center: Offset(cx, h * 0.42),
+        width: w * 0.48,
+        height: h * 0.24,
+      ),
       Radius.circular(w * 0.13),
     );
     final visorPaint = Paint()
@@ -365,15 +394,32 @@ class _Robot3DPainter extends CustomPainter {
         break;
       case RobotMood.smartwatch:
         final frame = RRect.fromRectAndRadius(
-          Rect.fromCenter(center: Offset(cx, h * 0.68), width: w * 0.18, height: h * 0.12),
+          Rect.fromCenter(
+            center: Offset(cx, h * 0.68),
+            width: w * 0.18,
+            height: h * 0.12,
+          ),
           Radius.circular(w * 0.04),
         );
-        final watchPaint = Paint()..color = Colors.white.withValues(alpha: 0.95);
+        final watchPaint = Paint()
+          ..color = Colors.white.withValues(alpha: 0.95);
         canvas.drawRRect(frame, watchPaint);
         final watchBand = Paint()..color = accentColor.withValues(alpha: 0.9);
-        canvas.drawLine(Offset(w * 0.50, h * 0.62), Offset(w * 0.50, h * 0.76), watchBand);
-        canvas.drawLine(Offset(w * 0.50, h * 0.76), Offset(w * 0.58, h * 0.82), watchBand);
-        canvas.drawLine(Offset(w * 0.50, h * 0.76), Offset(w * 0.42, h * 0.82), watchBand);
+        canvas.drawLine(
+          Offset(w * 0.50, h * 0.62),
+          Offset(w * 0.50, h * 0.76),
+          watchBand,
+        );
+        canvas.drawLine(
+          Offset(w * 0.50, h * 0.76),
+          Offset(w * 0.58, h * 0.82),
+          watchBand,
+        );
+        canvas.drawLine(
+          Offset(w * 0.50, h * 0.76),
+          Offset(w * 0.42, h * 0.82),
+          watchBand,
+        );
         break;
     }
 
@@ -398,41 +444,106 @@ class _Robot3DPainter extends CustomPainter {
         final smile = Path()
           ..moveTo(cx - w * 0.10, cy + h * 0.06)
           ..quadraticBezierTo(cx, cy + h * 0.12, cx + w * 0.10, cy + h * 0.06);
-        canvas.drawPath(smile, Paint()..color = Colors.white.withValues(alpha: 0.85)..strokeWidth = 2.2..style = PaintingStyle.stroke);
+        canvas.drawPath(
+          smile,
+          Paint()
+            ..color = Colors.white.withValues(alpha: 0.85)
+            ..strokeWidth = 2.2
+            ..style = PaintingStyle.stroke,
+        );
         break;
       case RobotMood.signing:
         _drawEye(canvas, cx - w * 0.12, cy, w * 0.07, eyeBase, eyeGlow);
         _drawEye(canvas, cx + w * 0.12, cy, w * 0.07, eyeBase, eyeGlow);
-        final signLine = Paint()..color = Colors.white.withValues(alpha: 0.9)..strokeWidth = 2;
-        canvas.drawLine(Offset(cx - w * 0.04, cy + h * 0.06), Offset(cx + w * 0.04, cy + h * 0.06), signLine);
+        final signLine = Paint()
+          ..color = Colors.white.withValues(alpha: 0.9)
+          ..strokeWidth = 2;
+        canvas.drawLine(
+          Offset(cx - w * 0.04, cy + h * 0.06),
+          Offset(cx + w * 0.04, cy + h * 0.06),
+          signLine,
+        );
         break;
       case RobotMood.listening:
         _drawEye(canvas, cx - w * 0.14, cy, w * 0.06, eyeBase, eyeGlow);
         _drawEye(canvas, cx + w * 0.14, cy, w * 0.06, eyeBase, eyeGlow);
-        final ear = Paint()..color = Colors.white.withValues(alpha: 0.8)..strokeWidth = 2.4..style = PaintingStyle.stroke;
-        canvas.drawArc(Rect.fromCenter(center: Offset(cx, cy + h * 0.09), width: w * 0.18, height: h * 0.09), math.pi, math.pi, false, ear);
+        final ear = Paint()
+          ..color = Colors.white.withValues(alpha: 0.8)
+          ..strokeWidth = 2.4
+          ..style = PaintingStyle.stroke;
+        canvas.drawArc(
+          Rect.fromCenter(
+            center: Offset(cx, cy + h * 0.09),
+            width: w * 0.18,
+            height: h * 0.09,
+          ),
+          math.pi,
+          math.pi,
+          false,
+          ear,
+        );
         break;
       case RobotMood.speaking:
         _drawEye(canvas, cx - w * 0.12, cy, w * 0.08, eyeBase, eyeGlow);
         _drawEye(canvas, cx + w * 0.12, cy, w * 0.08, eyeBase, eyeGlow);
-        canvas.drawCircle(Offset(cx, cy + h * 0.12), w * 0.05, Paint()..color = accentColor.withValues(alpha: 0.8));
+        canvas.drawCircle(
+          Offset(cx, cy + h * 0.12),
+          w * 0.05,
+          Paint()..color = accentColor.withValues(alpha: 0.8),
+        );
         break;
       case RobotMood.guardian:
-        _drawEye(canvas, cx - w * 0.12, cy - h * 0.015, w * 0.09, eyeBase, eyeGlow);
-        _drawEye(canvas, cx + w * 0.12, cy - h * 0.015, w * 0.09, eyeBase, eyeGlow);
-        canvas.drawRect(Rect.fromCenter(center: Offset(cx, cy + h * 0.11), width: w * 0.18, height: h * 0.06), Paint()..color = Colors.white.withValues(alpha: 0.7));
+        _drawEye(
+          canvas,
+          cx - w * 0.12,
+          cy - h * 0.015,
+          w * 0.09,
+          eyeBase,
+          eyeGlow,
+        );
+        _drawEye(
+          canvas,
+          cx + w * 0.12,
+          cy - h * 0.015,
+          w * 0.09,
+          eyeBase,
+          eyeGlow,
+        );
+        canvas.drawRect(
+          Rect.fromCenter(
+            center: Offset(cx, cy + h * 0.11),
+            width: w * 0.18,
+            height: h * 0.06,
+          ),
+          Paint()..color = Colors.white.withValues(alpha: 0.7),
+        );
         break;
       case RobotMood.celebrating:
         _drawEye(canvas, cx - w * 0.12, cy, w * 0.09, eyeBase, eyeGlow);
         _drawEye(canvas, cx + w * 0.12, cy, w * 0.09, eyeBase, eyeGlow);
-        final sparklePaint = Paint()..color = Colors.white.withValues(alpha: 0.9);
-        canvas.drawCircle(Offset(cx - w * 0.18, cy - h * 0.12), w * 0.025, sparklePaint);
-        canvas.drawCircle(Offset(cx + w * 0.18, cy - h * 0.12), w * 0.025, sparklePaint);
+        final sparklePaint = Paint()
+          ..color = Colors.white.withValues(alpha: 0.9);
+        canvas.drawCircle(
+          Offset(cx - w * 0.18, cy - h * 0.12),
+          w * 0.025,
+          sparklePaint,
+        );
+        canvas.drawCircle(
+          Offset(cx + w * 0.18, cy - h * 0.12),
+          w * 0.025,
+          sparklePaint,
+        );
         break;
       case RobotMood.smartwatch:
         _drawEye(canvas, cx - w * 0.12, cy, w * 0.07, eyeBase, eyeGlow);
         _drawEye(canvas, cx + w * 0.12, cy, w * 0.07, eyeBase, eyeGlow);
-        canvas.drawLine(Offset(cx - w * 0.04, cy + h * 0.09), Offset(cx + w * 0.04, cy + h * 0.09), Paint()..color = Colors.white.withValues(alpha: 0.9)..strokeWidth = 2.0);
+        canvas.drawLine(
+          Offset(cx - w * 0.04, cy + h * 0.09),
+          Offset(cx + w * 0.04, cy + h * 0.09),
+          Paint()
+            ..color = Colors.white.withValues(alpha: 0.9)
+            ..strokeWidth = 2.0,
+        );
         break;
     }
   }
@@ -447,6 +558,10 @@ class _Robot3DPainter extends CustomPainter {
   ) {
     canvas.drawCircle(Offset(centerX, centerY), radius, basePaint);
     canvas.drawCircle(Offset(centerX, centerY), radius * 0.46, glowPaint);
-    canvas.drawCircle(Offset(centerX + radius * 0.18, centerY - radius * 0.13), radius * 0.15, Paint()..color = Colors.white);
+    canvas.drawCircle(
+      Offset(centerX + radius * 0.18, centerY - radius * 0.13),
+      radius * 0.15,
+      Paint()..color = Colors.white,
+    );
   }
 }

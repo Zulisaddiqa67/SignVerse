@@ -47,7 +47,9 @@ class _SignVerseAppState extends State<SignVerseApp> {
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light(),
             builder: (context, child) {
-              final scale = MediaQuery.textScalerOf(context).clamp(minScaleFactor: 0.9, maxScaleFactor: appState.textScale);
+              final scale = MediaQuery.textScalerOf(
+                context,
+              ).clamp(minScaleFactor: 0.9, maxScaleFactor: appState.textScale);
               return MediaQuery(
                 data: MediaQuery.of(context).copyWith(textScaler: scale),
                 child: child ?? const SizedBox.shrink(),

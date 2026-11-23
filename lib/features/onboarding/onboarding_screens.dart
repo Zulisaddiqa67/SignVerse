@@ -16,11 +16,7 @@ const _onboardingBackground = BoxDecoration(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     stops: [0.0, 0.5, 1.0],
-    colors: [
-      Color(0xFFE9DEFF),
-      Color(0xFFFCEAF2),
-      Color(0xFFE5EEFF),
-    ],
+    colors: [Color(0xFFE9DEFF), Color(0xFFFCEAF2), Color(0xFFE5EEFF)],
   ),
 );
 
@@ -38,13 +34,11 @@ Widget _gradientBtn({
           : const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                Color(0xFF8B6CF7),
-                Color(0xFFA78BFA),
-                Color(0xFFC4B5FD),
-              ],
+              colors: [Color(0xFF8B6CF7), Color(0xFFA78BFA), Color(0xFFC4B5FD)],
             ),
-      color: onPressed == null ? AppColors.softPurple.withValues(alpha: 0.4) : null,
+      color: onPressed == null
+          ? AppColors.softPurple.withValues(alpha: 0.4)
+          : null,
       borderRadius: BorderRadius.circular(20),
       boxShadow: onPressed == null
           ? null
@@ -128,9 +122,7 @@ class _SplashScreenState extends State<SplashScreen> {
               const SizedBox(height: 24),
               Text(
                 'Assistive communication for everyone',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyLarge
+                style: Theme.of(context).textTheme.bodyLarge
                     ?.copyWith(color: AppColors.secondaryText),
               ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.1, end: 0),
               const SizedBox(height: 32),
@@ -179,18 +171,16 @@ class WelcomeScreen extends StatelessWidget {
                     'Welcome to SignVerse',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.darkText,
-                        ),
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.darkText,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     'A calm, accessible space for Deaf and non-speaking users to communicate with confidence.',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: AppColors.secondaryText,
-                          height: 1.5,
-                        ),
+                    style: Theme.of(context).textTheme.bodyLarge
+                        ?.copyWith(color: AppColors.secondaryText, height: 1.5),
                   ),
                   const SizedBox(height: 28),
                   _gradientBtn(
@@ -205,7 +195,9 @@ class WelcomeScreen extends StatelessWidget {
                       color: Colors.white.withValues(alpha: 0.65),
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
-                        color: AppColors.primaryLavender.withValues(alpha: 0.45),
+                        color: AppColors.primaryLavender.withValues(
+                          alpha: 0.45,
+                        ),
                         width: 1.5,
                       ),
                     ),
@@ -215,14 +207,13 @@ class WelcomeScreen extends StatelessWidget {
                       child: InkWell(
                         onTap: () => context.push(RouteNames.login),
                         borderRadius: BorderRadius.circular(18),
-                        splashColor:
-                            AppColors.primaryLavender.withValues(alpha: 0.08),
+                        splashColor: AppColors.primaryLavender.withValues(
+                          alpha: 0.08,
+                        ),
                         child: Center(
                           child: Text(
                             'I already have an account',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelLarge
+                            style: Theme.of(context).textTheme.labelLarge
                                 ?.copyWith(
                                   color: AppColors.deepPurple,
                                   fontWeight: FontWeight.w700,
@@ -279,10 +270,10 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                     'How do you prefer to communicate?',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.darkText,
-                          height: 1.1,
-                        ),
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.darkText,
+                      height: 1.1,
+                    ),
                   ),
                   const SizedBox(height: 24),
                   ...CommunicationProfile.values.asMap().entries.map((entry) {
@@ -315,8 +306,9 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                           boxShadow: selected
                               ? [
                                   BoxShadow(
-                                    color: AppColors.primaryLavender
-                                        .withValues(alpha: 0.18),
+                                    color: AppColors.primaryLavender.withValues(
+                                      alpha: 0.18,
+                                    ),
                                     blurRadius: 24,
                                     offset: const Offset(0, 10),
                                   ),
@@ -326,11 +318,11 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                         child: Material(
                           color: Colors.transparent,
                           child: InkWell(
-                            onTap: () =>
-                                setState(() => _selected = profile),
+                            onTap: () => setState(() => _selected = profile),
                             borderRadius: BorderRadius.circular(24),
-                            splashColor: AppColors.primaryLavender
-                                .withValues(alpha: 0.08),
+                            splashColor: AppColors.primaryLavender.withValues(
+                              alpha: 0.08,
+                            ),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 18,
@@ -351,13 +343,13 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                                                 AppColors.primaryLavender,
                                               ]
                                             : [
-                                                AppColors.softPurple
-                                                    .withValues(alpha: 0.22),
+                                                AppColors.softPurple.withValues(
+                                                  alpha: 0.22,
+                                                ),
                                                 AppColors.lightLavender,
                                               ],
                                       ),
-                                      borderRadius:
-                                          BorderRadius.circular(18),
+                                      borderRadius: BorderRadius.circular(18),
                                     ),
                                     child: Icon(
                                       icon,
@@ -427,9 +419,9 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                   _gradientBtn(
                     label: 'Continue',
                     onPressed: () async {
-                      await context
-                          .read<AppState>()
-                          .completeOnboarding(_selected);
+                      await context.read<AppState>().completeOnboarding(
+                        _selected,
+                      );
                       if (context.mounted) {
                         context.go(RouteNames.permissionsIntro);
                       }
@@ -475,9 +467,9 @@ class PermissionsIntroScreen extends StatelessWidget {
               'Your choices stay in your control',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.darkText,
-                  ),
+                fontWeight: FontWeight.w700,
+                color: AppColors.darkText,
+              ),
             ),
             const SizedBox(height: 20),
             _permTile(
@@ -598,17 +590,15 @@ class SetupCompleteScreen extends StatelessWidget {
                 Text(
                   "You're all set!",
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.darkText,
-                      ),
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.darkText,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   'SignVerse is ready. Your profile and preferences are saved on this device.',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyLarge
+                  style: Theme.of(context).textTheme.bodyLarge
                       ?.copyWith(color: AppColors.secondaryText, height: 1.5),
                 ),
                 const Spacer(),

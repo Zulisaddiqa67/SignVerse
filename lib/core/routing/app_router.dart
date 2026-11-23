@@ -49,16 +49,14 @@ GoRouter createAppRouter(AppState appState) {
       if (appState.loggedIn &&
           !appState.emailVerificationChecked &&
           appState.emailVerificationErrorCode == null) {
-        if (appState.registrationInProgress &&
-            location == RouteNames.signUp) {
+        if (appState.registrationInProgress && location == RouteNames.signUp) {
           return null;
         }
         return location == RouteNames.login ? null : RouteNames.login;
       }
 
       if (appState.loggedIn && !appState.canAccessApp) {
-        if (appState.registrationInProgress &&
-            location == RouteNames.signUp) {
+        if (appState.registrationInProgress && location == RouteNames.signUp) {
           return null;
         }
         return location == RouteNames.emailVerification
@@ -91,33 +89,57 @@ GoRouter createAppRouter(AppState appState) {
       return null;
     },
     routes: [
-      GoRoute(path: RouteNames.splash, builder: (_, __) => const SplashScreen()),
-      GoRoute(path: RouteNames.welcome, builder: (_, __) => const WelcomeScreen()),
-      GoRoute(path: RouteNames.login, builder: (_, __) => const LoginScreen()),
-      GoRoute(path: RouteNames.signUp, builder: (_, __) => const SignUpScreen()),
-      GoRoute(path: RouteNames.forgotPassword, builder: (_, __) => const ForgotPasswordScreen()),
+      GoRoute(path: RouteNames.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(
+        path: RouteNames.welcome,
+        builder: (_, _) => const WelcomeScreen(),
+      ),
+      GoRoute(path: RouteNames.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: RouteNames.signUp, builder: (_, _) => const SignUpScreen()),
+      GoRoute(
+        path: RouteNames.forgotPassword,
+        builder: (_, _) => const ForgotPasswordScreen(),
+      ),
       GoRoute(
         path: RouteNames.emailVerification,
-        builder: (_, __) => const EmailVerificationScreen(),
+        builder: (_, _) => const EmailVerificationScreen(),
       ),
-      GoRoute(path: RouteNames.profileSelection, builder: (_, __) => const ProfileSelectionScreen()),
-      GoRoute(path: RouteNames.permissionsIntro, builder: (_, __) => const PermissionsIntroScreen()),
-      GoRoute(path: RouteNames.setupComplete, builder: (_, __) => const SetupCompleteScreen()),
+      GoRoute(
+        path: RouteNames.profileSelection,
+        builder: (_, _) => const ProfileSelectionScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.permissionsIntro,
+        builder: (_, _) => const PermissionsIntroScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.setupComplete,
+        builder: (_, _) => const SetupCompleteScreen(),
+      ),
 
       ShellRoute(
-        builder: (_, __, child) => MainShell(child: child),
+        builder: (_, _, child) => MainShell(child: child),
         routes: [
-          GoRoute(path: RouteNames.home, builder: (_, __) => const HomeScreen()),
-          GoRoute(path: RouteNames.chat, builder: (_, __) => const ChatScreen()),
-          GoRoute(path: RouteNames.phrases, builder: (_, __) => const QuickPhrasesScreen()),
-          GoRoute(path: RouteNames.alerts, builder: (_, __) => const AlertsScreen()),
+          GoRoute(path: RouteNames.home, builder: (_, _) => const HomeScreen()),
+          GoRoute(path: RouteNames.chat, builder: (_, _) => const ChatScreen()),
+          GoRoute(
+            path: RouteNames.phrases,
+            builder: (_, _) => const QuickPhrasesScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.alerts,
+            builder: (_, _) => const AlertsScreen(),
+          ),
         ],
       ),
 
       _simple(RouteNames.emergencyCenter, const EmergencyCenterScreen()),
       _simple(RouteNames.profile, const ProfileScreen()),
       _simple(RouteNames.settings, const SettingsScreen()),
-      _simple(RouteNames.accessibilitySettings, const AccessibilitySettingsScreen()),
+      _simple(
+        RouteNames.accessibilitySettings,
+        const AccessibilitySettingsScreen(),
+      ),
       _simple(RouteNames.languageSettings, const LanguageSettingsScreen()),
       _simple(RouteNames.privacyPermissions, const PrivacyPermissionsScreen()),
       _simple(RouteNames.about, const AboutScreen()),
@@ -129,32 +151,51 @@ GoRouter createAppRouter(AppState appState) {
       _simple(RouteNames.typeToSpeech, const TypeToSpeechScreen()),
       GoRoute(
         path: RouteNames.typeToSpeechResult,
-        builder: (_, state) => TypeToSpeechResultScreen(message: state.extra as String? ?? ''),
+        builder: (_, state) =>
+            TypeToSpeechResultScreen(message: state.extra as String? ?? ''),
       ),
-      _simple(RouteNames.communicationSession, const CommunicationSessionScreen()),
-      _simple(RouteNames.communicationHistory, const CommunicationHistoryScreen()),
+      _simple(
+        RouteNames.communicationSession,
+        const CommunicationSessionScreen(),
+      ),
+      _simple(
+        RouteNames.communicationHistory,
+        const CommunicationHistoryScreen(),
+      ),
       _simple(RouteNames.messageDetails, const MessageDetailsScreen()),
 
-      _simple(RouteNames.signRecognitionCamera, const SignRecognitionCameraScreen()),
+      _simple(
+        RouteNames.signRecognitionCamera,
+        const SignRecognitionCameraScreen(),
+      ),
       _simple(RouteNames.cameraPermission, const CameraPermissionScreen()),
-      _simple(RouteNames.recognitionProgress, const RecognitionProgressScreen()),
+      _simple(
+        RouteNames.recognitionProgress,
+        const RecognitionProgressScreen(),
+      ),
       _simple(RouteNames.recognitionResult, const RecognitionResultScreen()),
       GoRoute(
         path: RouteNames.signToSpeech,
-        builder: (_, state) => SignToSpeechResultScreen(phrase: state.extra as String? ?? ''),
+        builder: (_, state) =>
+            SignToSpeechResultScreen(phrase: state.extra as String? ?? ''),
       ),
       _simple(RouteNames.supportedSigns, const SupportedSignsLibraryScreen()),
       GoRoute(
         path: RouteNames.signDetails,
-        builder: (_, state) => SignDetailsScreen(sign: state.extra as String? ?? 'Sign'),
+        builder: (_, state) =>
+            SignDetailsScreen(sign: state.extra as String? ?? 'Sign'),
       ),
       _simple(RouteNames.recognitionHistory, const RecognitionHistoryScreen()),
 
       _simple(RouteNames.avatar, const AvatarScreen()),
-      _simple(RouteNames.avatarPhraseSelection, const AvatarPhraseSelectionScreen()),
+      _simple(
+        RouteNames.avatarPhraseSelection,
+        const AvatarPhraseSelectionScreen(),
+      ),
       GoRoute(
         path: RouteNames.avatarPlayback,
-        builder: (_, state) => AvatarPlaybackScreen(phrase: state.extra as String? ?? 'Hello'),
+        builder: (_, state) =>
+            AvatarPlaybackScreen(phrase: state.extra as String? ?? 'Hello'),
       ),
       _simple(RouteNames.avatarSettings, const AvatarSettingsScreen()),
 
@@ -168,14 +209,21 @@ GoRouter createAppRouter(AppState appState) {
       _simple(RouteNames.languageSelection, const LanguageSelectionScreen()),
       GoRoute(
         path: RouteNames.translationResults,
-        builder: (_, state) => TranslationResultsScreen(sourceText: state.extra as String? ?? ''),
+        builder: (_, state) =>
+            TranslationResultsScreen(sourceText: state.extra as String? ?? ''),
       ),
       _simple(RouteNames.translationHistory, const TranslationHistoryScreen()),
 
-      _simple(RouteNames.smartwatchDashboard, const SmartwatchDashboardScreen()),
+      _simple(
+        RouteNames.smartwatchDashboard,
+        const SmartwatchDashboardScreen(),
+      ),
       _simple(RouteNames.pairSmartwatch, const PairSmartwatchScreen()),
       _simple(RouteNames.connectedDevice, const ConnectedDeviceScreen()),
-      _simple(RouteNames.smartwatchNotifications, const SmartwatchNotificationSettingsScreen()),
+      _simple(
+        RouteNames.smartwatchNotifications,
+        const SmartwatchNotificationSettingsScreen(),
+      ),
       _simple(RouteNames.hapticAlerts, const HapticAlertSettingsScreen()),
 
       _simple(RouteNames.safetyMode, const SafetyModeScreen()),
@@ -190,7 +238,10 @@ GoRouter createAppRouter(AppState appState) {
       _simple(RouteNames.locationSharing, const LocationSharingScreen()),
       _simple(RouteNames.emergencyHistory, const EmergencyHistoryScreen()),
 
-      _simple(RouteNames.notificationsCenter, const NotificationsCenterScreen()),
+      _simple(
+        RouteNames.notificationsCenter,
+        const NotificationsCenterScreen(),
+      ),
       _simple(RouteNames.incomingCallAlert, const IncomingCallAlertScreen()),
       _simple(RouteNames.reminderDetails, const ReminderDetailsScreen()),
       _simple(RouteNames.addEditReminder, const AddEditReminderScreen()),
@@ -198,14 +249,29 @@ GoRouter createAppRouter(AppState appState) {
 
       _simple(RouteNames.profileDetails, const ProfileDetailsScreen()),
       _simple(RouteNames.editProfile, const EditProfileScreen()),
-      _simple(RouteNames.communicationPreferences, const CommunicationPreferencesScreen()),
+      _simple(
+        RouteNames.communicationPreferences,
+        const CommunicationPreferencesScreen(),
+      ),
       _simple(RouteNames.textSize, const TextSizeScreen()),
       _simple(RouteNames.highContrast, const HighContrastScreen()),
-      _simple(RouteNames.notificationSettings, const NotificationSettingsScreen()),
-      _simple(RouteNames.cameraMicPermissions, const CameraMicPermissionsScreen()),
+      _simple(
+        RouteNames.notificationSettings,
+        const NotificationSettingsScreen(),
+      ),
+      _simple(
+        RouteNames.cameraMicPermissions,
+        const CameraMicPermissionsScreen(),
+      ),
       _simple(RouteNames.locationSettings, const LocationSettingsScreen()),
-      _simple(RouteNames.smartwatchPreferences, const SmartwatchPreferencesScreen()),
-      _simple(RouteNames.emergencyPreferences, const EmergencyPreferencesScreen()),
+      _simple(
+        RouteNames.smartwatchPreferences,
+        const SmartwatchPreferencesScreen(),
+      ),
+      _simple(
+        RouteNames.emergencyPreferences,
+        const EmergencyPreferencesScreen(),
+      ),
       _simple(RouteNames.privacySettings, const PrivacySettingsScreen()),
       _simple(RouteNames.helpSupport, const HelpSupportScreen()),
     ],
@@ -213,5 +279,5 @@ GoRouter createAppRouter(AppState appState) {
 }
 
 GoRoute _simple(String path, Widget child) {
-  return GoRoute(path: path, builder: (_, __) => child);
+  return GoRoute(path: path, builder: (_, _) => child);
 }

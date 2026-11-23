@@ -55,10 +55,7 @@ abstract final class AppColors {
   static const glassGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      Color(0xE8FFFFFF),
-      Color(0xC8F5F0FF),
-    ],
+    colors: [Color(0xE8FFFFFF), Color(0xC8F5F0FF)],
   );
 
   /// Primary action gradient — deep purple → lavender
@@ -76,9 +73,6 @@ abstract final class AppColors {
   static const pinkGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      Color(0xFFF4A7C3),
-      Color(0xFFFCE4EC),
-    ],
+    colors: [Color(0xFFF4A7C3), Color(0xFFFCE4EC)],
   );
 }

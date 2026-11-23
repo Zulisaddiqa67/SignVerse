@@ -19,12 +19,11 @@ class ProfileSelectionCard extends StatelessWidget {
   final int index;
 
   IconData get _icon => switch (profile) {
-        CommunicationProfile.deaf => Icons.visibility_rounded,
-        CommunicationProfile.nonSpeaking =>
-          Icons.chat_bubble_outline_rounded,
-        CommunicationProfile.deafNonSpeaking => Icons.front_hand_rounded,
-        CommunicationProfile.hearing => Icons.hearing_rounded,
-      };
+    CommunicationProfile.deaf => Icons.visibility_rounded,
+    CommunicationProfile.nonSpeaking => Icons.chat_bubble_outline_rounded,
+    CommunicationProfile.deafNonSpeaking => Icons.front_hand_rounded,
+    CommunicationProfile.hearing => Icons.hearing_rounded,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -90,17 +89,13 @@ class ProfileSelectionCard extends StatelessWidget {
                           children: [
                             Text(
                               profile.label,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
+                              style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(fontWeight: FontWeight.w700),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               profile.description,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
+                              style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(color: AppColors.secondaryText),
                             ),
                           ],

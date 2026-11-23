@@ -19,18 +19,42 @@ class EmergencyCenterScreen extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.emergency, padding: const EdgeInsets.symmetric(vertical: 18)),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.emergency,
+              padding: const EdgeInsets.symmetric(vertical: 18),
+            ),
             onPressed: () => _confirmSos(context),
             icon: const Icon(Icons.sos),
             label: const Text('Trigger SOS'),
           ),
         ),
         const SizedBox(height: 16),
-        OutlinedButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const EmergencyContactsScreen())), child: const Text('Emergency contacts')),
+        OutlinedButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const EmergencyContactsScreen(),
+            ),
+          ),
+          child: const Text('Emergency contacts'),
+        ),
         const SizedBox(height: 12),
-        OutlinedButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LocationSharingScreen())), child: const Text('Location & sharing')),
+        OutlinedButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const LocationSharingScreen(),
+            ),
+          ),
+          child: const Text('Location & sharing'),
+        ),
         const SizedBox(height: 12),
-        OutlinedButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const EmergencyHistoryScreen())), child: const Text('Emergency history')),
+        OutlinedButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const EmergencyHistoryScreen(),
+            ),
+          ),
+          child: const Text('Emergency history'),
+        ),
       ],
     );
   }
@@ -40,15 +64,25 @@ class EmergencyCenterScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Confirm SOS'),
-        content: const Text('This will open the SOS active screen. No contacts are notified until emergency services are integrated.'),
+        content: const Text(
+          'This will open the SOS active screen. No contacts are notified until emergency services are integrated.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Continue')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Continue'),
+          ),
         ],
       ),
     );
     if (confirmed == true && context.mounted) {
-      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SosActiveScreen()));
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const SosActiveScreen()));
     }
   }
 }
@@ -62,9 +96,14 @@ class SosActiveScreen extends StatelessWidget {
       title: 'SOS Active',
       showBack: true,
       children: const [
-        IntegrationNotice(message: 'Demo state only. GPS sharing and contact notification require platform integrations.'),
+        IntegrationNotice(
+          message: 'Demo state only. GPS sharing and contact notification require platform integrations.',
+        ),
         SizedBox(height: 16),
-        OutputPanel(label: 'Status', text: 'Awaiting integration — not broadcasting location'),
+        OutputPanel(
+          label: 'Status',
+          text: 'Awaiting integration — not broadcasting location',
+        ),
       ],
     );
   }
@@ -81,13 +120,18 @@ class EmergencyContactsScreen extends StatelessWidget {
       children: [
         ElevatedButton(
           onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const AddEditEmergencyContactScreen()),
+            MaterialPageRoute<void>(
+              builder: (_) => const AddEditEmergencyContactScreen(),
+            ),
           ),
           child: const Text('Add contact'),
         ),
         const SizedBox(height: 16),
         if (appState.emergencyContacts.isEmpty)
-          const EmptyStateView(title: 'No contacts', message: 'Add people who should be reachable in an emergency.')
+          const EmptyStateView(
+            title: 'No contacts',
+            message: 'Add people who should be reachable in an emergency.',
+          )
         else
           ...appState.emergencyContacts.map(
             (c) => Dismissible(
@@ -98,9 +142,13 @@ class EmergencyContactsScreen extends StatelessWidget {
               },
               child: ListTile(
                 title: Text(c.name),
-                subtitle: Text('${c.phone}${c.relationship.isNotEmpty ? ' • ${c.relationship}' : ''}'),
+                subtitle: Text(
+                  '${c.phone}${c.relationship.isNotEmpty ? ' • ${c.relationship}' : ''}',
+                ),
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => AddEditEmergencyContactScreen(existing: c)),
+                  MaterialPageRoute<void>(
+                    builder: (_) => AddEditEmergencyContactScreen(existing: c),
+                  ),
                 ),
               ),
             ),
@@ -116,10 +164,12 @@ class AddEditEmergencyContactScreen extends StatefulWidget {
   final EmergencyContact? existing;
 
   @override
-  State<AddEditEmergencyContactScreen> createState() => _AddEditEmergencyContactScreenState();
+  State<AddEditEmergencyContactScreen> createState() =>
+      _AddEditEmergencyContactScreenState();
 }
 
-class _AddEditEmergencyContactScreenState extends State<AddEditEmergencyContactScreen> {
+class _AddEditEmergencyContactScreenState
+    extends State<AddEditEmergencyContactScreen> {
   late final TextEditingController _name;
   late final TextEditingController _phone;
   late final TextEditingController _relationship;
@@ -129,7 +179,9 @@ class _AddEditEmergencyContactScreenState extends State<AddEditEmergencyContactS
     super.initState();
     _name = TextEditingController(text: widget.existing?.name ?? '');
     _phone = TextEditingController(text: widget.existing?.phone ?? '');
-    _relationship = TextEditingController(text: widget.existing?.relationship ?? '');
+    _relationship = TextEditingController(
+      text: widget.existing?.relationship ?? '',
+    );
   }
 
   @override
@@ -166,11 +218,21 @@ class _AddEditEmergencyContactScreenState extends State<AddEditEmergencyContactS
     return SecondaryPage(
       title: widget.existing == null ? 'Add Contact' : 'Edit Contact',
       children: [
-        TextField(controller: _name, decoration: const InputDecoration(labelText: 'Name')),
+        TextField(
+          controller: _name,
+          decoration: const InputDecoration(labelText: 'Name'),
+        ),
         const SizedBox(height: 12),
-        TextField(controller: _phone, keyboardType: TextInputType.phone, decoration: const InputDecoration(labelText: 'Phone')),
+        TextField(
+          controller: _phone,
+          keyboardType: TextInputType.phone,
+          decoration: const InputDecoration(labelText: 'Phone'),
+        ),
         const SizedBox(height: 12),
-        TextField(controller: _relationship, decoration: const InputDecoration(labelText: 'Relationship')),
+        TextField(
+          controller: _relationship,
+          decoration: const InputDecoration(labelText: 'Relationship'),
+        ),
         const SizedBox(height: 20),
         ElevatedButton(onPressed: _save, child: const Text('Save')),
       ],
@@ -186,7 +248,9 @@ class LocationSharingScreen extends StatelessWidget {
     return const SecondaryPage(
       title: 'Location & Sharing',
       children: [
-        IntegrationNotice(message: 'Location permission has not been requested. GPS sharing status will appear when integrated.'),
+        IntegrationNotice(
+          message: 'Location permission has not been requested. GPS sharing status will appear when integrated.',
+        ),
         SizedBox(height: 12),
         OutputPanel(label: 'Sharing status', text: 'Off (not configured)'),
       ],
@@ -201,7 +265,12 @@ class EmergencyHistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const SecondaryPage(
       title: 'Emergency History',
-      children: [EmptyStateView(title: 'No emergency events', message: 'Confirmed SOS events will be logged here.')],
+      children: [
+        EmptyStateView(
+          title: 'No emergency events',
+          message: 'Confirmed SOS events will be logged here.',
+        ),
+      ],
     );
   }
 }

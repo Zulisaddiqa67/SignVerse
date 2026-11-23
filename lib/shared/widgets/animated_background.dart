@@ -54,8 +54,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
           children: [
             // Static gradient base
             const DecoratedBox(
-              decoration:
-                  BoxDecoration(gradient: AppColors.backgroundGradient),
+              decoration: BoxDecoration(gradient: AppColors.backgroundGradient),
               child: SizedBox.expand(),
             ),
             // Lavender orb — top right

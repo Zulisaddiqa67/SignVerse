@@ -37,7 +37,8 @@ class GlassCard extends StatelessWidget {
     Widget content = Container(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: gradient ??
+        gradient:
+            gradient ??
             LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,

@@ -30,10 +30,10 @@ class SettingsSectionHeader extends StatelessWidget {
           Text(
             title.toUpperCase(),
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: AppColors.deepPurple,
-                  letterSpacing: 1.0,
-                  fontWeight: FontWeight.w700,
-                ),
+              color: AppColors.deepPurple,
+              letterSpacing: 1.0,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ],
       ),
@@ -162,8 +162,8 @@ class SettingsRow extends StatelessWidget {
                 style: const TextStyle(color: AppColors.secondaryText),
               )
             : null,
-        trailing: trailing ??
-            Icon(icon, color: AppColors.primaryLavender, size: 20),
+        trailing:
+            trailing ?? Icon(icon, color: AppColors.primaryLavender, size: 20),
       ),
     );
   }
@@ -203,10 +203,7 @@ class EmptyStateView extends StatelessWidget {
                   height: 34,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [
-                        AppColors.softPurple,
-                        AppColors.primaryLavender,
-                      ],
+                      colors: [AppColors.softPurple, AppColors.primaryLavender],
                     ),
                     shape: BoxShape.circle,
                     boxShadow: [
@@ -227,9 +224,7 @@ class EmptyStateView extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
+              style: Theme.of(context).textTheme.bodyMedium
                   ?.copyWith(color: AppColors.secondaryText),
             ),
           ],
@@ -271,9 +266,7 @@ class IntegrationNotice extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
+              style: Theme.of(context).textTheme.bodyMedium
                   ?.copyWith(color: AppColors.darkText),
             ),
           ),

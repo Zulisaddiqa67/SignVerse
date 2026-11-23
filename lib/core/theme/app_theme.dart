@@ -24,10 +24,8 @@ abstract final class AppTheme {
       dividerColor: AppColors.cardBorder,
     );
 
-    final textTheme = GoogleFonts.poppinsTextTheme(base.textTheme).apply(
-      bodyColor: AppColors.darkText,
-      displayColor: AppColors.darkText,
-    );
+    final textTheme = GoogleFonts.poppinsTextTheme(base.textTheme)
+        .apply(bodyColor: AppColors.darkText, displayColor: AppColors.darkText);
 
     return base.copyWith(
       textTheme: textTheme,
@@ -46,91 +44,101 @@ abstract final class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.white.withValues(alpha: 0.85),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(22),
-          borderSide:
-              const BorderSide(color: AppColors.glassBorder, width: 1.4),
+          borderSide: const BorderSide(
+            color: AppColors.glassBorder,
+            width: 1.4,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(22),
-          borderSide:
-              const BorderSide(color: AppColors.cardBorder, width: 1.2),
+          borderSide: const BorderSide(color: AppColors.cardBorder, width: 1.2),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(22),
-          borderSide:
-              const BorderSide(color: AppColors.primaryLavender, width: 1.8),
+          borderSide: const BorderSide(
+            color: AppColors.primaryLavender,
+            width: 1.8,
+          ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(22),
-          borderSide:
-              BorderSide(color: AppColors.emergency.withValues(alpha: 0.7)),
+          borderSide: BorderSide(
+            color: AppColors.emergency.withValues(alpha: 0.7),
+          ),
         ),
-        hintStyle:
-            textTheme.bodyMedium?.copyWith(color: AppColors.secondaryText),
+        hintStyle: textTheme.bodyMedium?.copyWith(
+          color: AppColors.secondaryText,
+        ),
         prefixIconColor: AppColors.primaryLavender,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.all(Colors.transparent),
-          foregroundColor: WidgetStateProperty.all(AppColors.white),
-          elevation: WidgetStateProperty.all(0),
-          shadowColor: WidgetStateProperty.all(Colors.transparent),
-          padding: WidgetStateProperty.all(
-            const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          ),
-          shape: WidgetStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          ),
-          textStyle: WidgetStateProperty.all(
-            textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          overlayColor: WidgetStateProperty.all(
-            Colors.white.withValues(alpha: 0.15),
-          ),
-        ).copyWith(
-          // Gradient background via decoration in individual screens or via
-          // the GlassButton widget — here we keep background transparent so
-          // gradient containers wrap the button cleanly.
-          backgroundColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.disabled)) {
-              return AppColors.softPurple.withValues(alpha: 0.4);
-            }
-            return AppColors.deepPurple;
-          }),
-          foregroundColor:
-              WidgetStateProperty.all(AppColors.white),
-          elevation: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.pressed)) return 2;
-            return 4;
-          }),
-          shadowColor: WidgetStateProperty.all(
-            AppColors.primaryLavender.withValues(alpha: 0.4),
-          ),
-        ),
+        style:
+            ButtonStyle(
+              backgroundColor: WidgetStateProperty.all(Colors.transparent),
+              foregroundColor: WidgetStateProperty.all(AppColors.white),
+              elevation: WidgetStateProperty.all(0),
+              shadowColor: WidgetStateProperty.all(Colors.transparent),
+              padding: WidgetStateProperty.all(
+                const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              ),
+              shape: WidgetStateProperty.all(
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              ),
+              textStyle: WidgetStateProperty.all(
+                textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              overlayColor: WidgetStateProperty.all(
+                Colors.white.withValues(alpha: 0.15),
+              ),
+            ).copyWith(
+              // Gradient background via decoration in individual screens or via
+              // the GlassButton widget — here we keep background transparent so
+              // gradient containers wrap the button cleanly.
+              backgroundColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.disabled)) {
+                  return AppColors.softPurple.withValues(alpha: 0.4);
+                }
+                return AppColors.deepPurple;
+              }),
+              foregroundColor: WidgetStateProperty.all(AppColors.white),
+              elevation: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.pressed)) return 2;
+                return 4;
+              }),
+              shadowColor: WidgetStateProperty.all(
+                AppColors.primaryLavender.withValues(alpha: 0.4),
+              ),
+            ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primaryLavender,
           backgroundColor: AppColors.white.withValues(alpha: 0.72),
           side: BorderSide(
-              color: AppColors.primaryLavender.withValues(alpha: 0.4),
-              width: 1.5),
-          padding:
-              const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            color: AppColors.primaryLavender.withValues(alpha: 0.4),
+            width: 1.5,
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20)),
-          textStyle:
-              textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          textStyle: textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primaryLavender,
-          textStyle:
-              textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+          textStyle: textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       switchTheme: SwitchThemeData(
@@ -152,7 +160,9 @@ abstract final class AppTheme {
           return Colors.transparent;
         }),
         checkColor: WidgetStateProperty.all(AppColors.white),
-        side: BorderSide(color: AppColors.primaryLavender.withValues(alpha: 0.5)),
+        side: BorderSide(
+          color: AppColors.primaryLavender.withValues(alpha: 0.5),
+        ),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: AppColors.primaryLavender,
@@ -167,7 +177,9 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.deepPurple,
-        contentTextStyle: textTheme.bodyMedium?.copyWith(color: AppColors.white),
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: AppColors.white,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         behavior: SnackBarBehavior.floating,
       ),

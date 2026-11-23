@@ -39,7 +39,9 @@ class _QuickPhrasesScreenState extends State<QuickPhrasesScreen> {
     final all = PhraseRepository.defaultPhrases;
     return all.where((p) {
       final matchesCategory = p.category == _selectedCategory;
-      final matchesQuery = _query.isEmpty || p.title.toLowerCase().contains(_query.toLowerCase());
+      final matchesQuery =
+          _query.isEmpty ||
+          p.title.toLowerCase().contains(_query.toLowerCase());
       return matchesCategory && matchesQuery;
     }).toList();
   }
@@ -104,20 +106,26 @@ class _QuickPhrasesScreenState extends State<QuickPhrasesScreen> {
                     onChanged: (value) => setState(() => _query = value.trim()),
                   ),
                   const SizedBox(height: 16),
-                  _QuickStatsRow(count: phrases.length, favorites: favoriteCount),
+                  _QuickStatsRow(
+                    count: phrases.length,
+                    favorites: favoriteCount,
+                  ),
                   const SizedBox(height: 14),
                   SizedBox(
                     height: 46,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
-                      children: PhraseCategory.values.asMap().entries.map((entry) {
+                      children: PhraseCategory.values.asMap().entries.map((
+                        entry,
+                      ) {
                         final category = entry.value;
                         return CategoryChip(
                           label: category.label,
                           icon: category.icon,
                           index: entry.key,
                           selected: _selectedCategory == category,
-                          onTap: () => setState(() => _selectedCategory = category),
+                          onTap: () =>
+                              setState(() => _selectedCategory = category),
                         );
                       }).toList(),
                     ),
@@ -140,28 +148,25 @@ class _QuickPhrasesScreenState extends State<QuickPhrasesScreen> {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 120),
               sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final phrase = phrases[index];
-                    final expanded = _expandedPhraseId == phrase.id;
-                    return PhraseCard(
-                      phrase: phrase,
-                      animationDelay: Duration(milliseconds: 60 * index),
-                      isFavorite: appState.favoritePhraseIds.contains(phrase.id),
-                      isExpanded: expanded,
-                      onTap: () => setState(() {
-                        _expandedPhraseId = expanded ? null : phrase.id;
-                      }),
-                      onFavoriteToggle: () => appState.toggleFavorite(phrase.id),
-                      onSpeak: () => _showSpeakNotice(phrase.title),
-                      onShowAvatar: () => context.push(
-                        RouteNames.avatarPlayback,
-                        extra: phrase.title,
-                      ),
-                    );
-                  },
-                  childCount: phrases.length,
-                ),
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  final phrase = phrases[index];
+                  final expanded = _expandedPhraseId == phrase.id;
+                  return PhraseCard(
+                    phrase: phrase,
+                    animationDelay: Duration(milliseconds: 60 * index),
+                    isFavorite: appState.favoritePhraseIds.contains(phrase.id),
+                    isExpanded: expanded,
+                    onTap: () => setState(() {
+                      _expandedPhraseId = expanded ? null : phrase.id;
+                    }),
+                    onFavoriteToggle: () => appState.toggleFavorite(phrase.id),
+                    onSpeak: () => _showSpeakNotice(phrase.title),
+                    onShowAvatar: () => context.push(
+                      RouteNames.avatarPlayback,
+                      extra: phrase.title,
+                    ),
+                  );
+                }, childCount: phrases.length),
               ),
             ),
         ],
@@ -182,14 +187,22 @@ class _QuickStatsRow extends StatelessWidget {
       children: [
         _StatPill(icon: Icons.list_alt_rounded, label: '$count phrases'),
         const SizedBox(width: 10),
-        _StatPill(icon: Icons.star_rounded, label: '$favorites saved', accent: AppColors.warning),
+        _StatPill(
+          icon: Icons.star_rounded,
+          label: '$favorites saved',
+          accent: AppColors.warning,
+        ),
       ],
     ).animate().fadeIn(delay: 160.ms).slideX(begin: 0.05, end: 0);
   }
 }
 
 class _StatPill extends StatelessWidget {
-  const _StatPill({required this.icon, required this.label, this.accent = AppColors.primaryBlue});
+  const _StatPill({
+    required this.icon,
+    required this.label,
+    this.accent = AppColors.primaryBlue,
+  });
 
   final IconData icon;
   final String label;
@@ -209,7 +222,11 @@ class _StatPill extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: accent),
           const SizedBox(width: 6),
-          Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600)),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
+          ),
         ],
       ),
     );

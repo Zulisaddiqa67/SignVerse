@@ -22,7 +22,9 @@ class ProfileScreen extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.6),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.primaryBlue.withValues(alpha: 0.15)),
+            border: Border.all(
+              color: AppColors.primaryBlue.withValues(alpha: 0.15),
+            ),
           ),
           child: Row(
             children: [
@@ -35,16 +37,30 @@ class ProfileScreen extends StatelessWidget {
                     colors: [Color(0xFF5CC8FF), Color(0xFF3898F5)],
                   ),
                 ),
-                child: const Icon(Icons.smart_toy_rounded, color: Colors.white, size: 30),
+                child: const Icon(
+                  Icons.smart_toy_rounded,
+                  color: Colors.white,
+                  size: 30,
+                ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(appState.userName, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 22, color: Color(0xFF1F2942))),
+                    Text(
+                      appState.userName,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 22,
+                        color: Color(0xFF1F2942),
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(appState.profile.label, style: const TextStyle(color: Color(0xFF64708A))),
+                    Text(
+                      appState.profile.label,
+                      style: const TextStyle(color: Color(0xFF64708A)),
+                    ),
                   ],
                 ),
               ),
@@ -52,11 +68,20 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        SettingsRow(title: 'Profile details', onTap: () => context.push(RouteNames.profileDetails)),
+        SettingsRow(
+          title: 'Profile details',
+          onTap: () => context.push(RouteNames.profileDetails),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'Settings', onTap: () => context.push(RouteNames.settings)),
+        SettingsRow(
+          title: 'Settings',
+          onTap: () => context.push(RouteNames.settings),
+        ),
         const SizedBox(height: 8),
-        SettingsRow(title: 'Help & guide', onTap: () => context.push(RouteNames.help)),
+        SettingsRow(
+          title: 'Help & guide',
+          onTap: () => context.push(RouteNames.help),
+        ),
         const SizedBox(height: 8),
         SettingsRow(
           title: 'Log out',
@@ -74,8 +99,14 @@ class ProfileScreen extends StatelessWidget {
         title: const Text('Log out?'),
         content: const Text('You will return to the sign-in screen.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Log out')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Log out'),
+          ),
         ],
       ),
     );
@@ -97,9 +128,15 @@ class ProfileDetailsScreen extends StatelessWidget {
       children: [
         OutputPanel(label: 'Name', text: appState.userName),
         const SizedBox(height: 12),
-        OutputPanel(label: 'Communication profile', text: appState.profile.label),
+        OutputPanel(
+          label: 'Communication profile',
+          text: appState.profile.label,
+        ),
         const SizedBox(height: 16),
-        ElevatedButton(onPressed: () => context.push(RouteNames.editProfile), child: const Text('Edit profile')),
+        ElevatedButton(
+          onPressed: () => context.push(RouteNames.editProfile),
+          child: const Text('Edit profile'),
+        ),
       ],
     );
   }
@@ -132,7 +169,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return SecondaryPage(
       title: 'Edit Profile',
       children: [
-        TextField(controller: _name, decoration: const InputDecoration(labelText: 'Display name')),
+        TextField(
+          controller: _name,
+          decoration: const InputDecoration(labelText: 'Display name'),
+        ),
         const SizedBox(height: 16),
         ElevatedButton(
           onPressed: () async {
@@ -156,7 +196,9 @@ class AboutScreen extends StatelessWidget {
       children: [
         OutputPanel(label: 'Version', text: '1.0.0 (FYP build)'),
         SizedBox(height: 12),
-        IntegrationNotice(message: 'SignVerse — AI-powered assistive communication for Deaf and non-speaking users.'),
+        IntegrationNotice(
+          message: 'SignVerse — AI-powered assistive communication for Deaf and non-speaking users.',
+        ),
       ],
     );
   }
@@ -171,10 +213,16 @@ class HelpScreen extends StatelessWidget {
       title: 'Help & User Guide',
       children: [
         const SettingsSectionHeader('Getting started'),
-        SettingsRow(title: 'Choose your communication profile', icon: Icons.info_outline),
+        SettingsRow(
+          title: 'Choose your communication profile',
+          icon: Icons.info_outline,
+        ),
         SettingsRow(title: 'Using Quick Phrases', icon: Icons.info_outline),
         SettingsRow(title: 'Emergency SOS', icon: Icons.info_outline),
-        ElevatedButton(onPressed: () => context.push(RouteNames.helpSupport), child: const Text('Contact support (UI)')),
+        ElevatedButton(
+          onPressed: () => context.push(RouteNames.helpSupport),
+          child: const Text('Contact support (UI)'),
+        ),
       ],
     );
   }
@@ -188,7 +236,10 @@ class HelpSupportScreen extends StatelessWidget {
     return const SecondaryPage(
       title: 'Help & Support',
       children: [
-        OutputPanel(label: 'Email', text: 'support@signverse.app (placeholder)'),
+        OutputPanel(
+          label: 'Email',
+          text: 'support@signverse.app (placeholder)',
+        ),
       ],
     );
   }

@@ -17,13 +17,18 @@ class CustomPhrasesScreen extends StatelessWidget {
       children: [
         ElevatedButton(
           onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const AddEditCustomPhraseScreen()),
+            MaterialPageRoute<void>(
+              builder: (_) => const AddEditCustomPhraseScreen(),
+            ),
           ),
           child: const Text('Add phrase'),
         ),
         const SizedBox(height: 16),
         if (appState.customPhrases.isEmpty)
-          const EmptyStateView(title: 'No custom phrases', message: 'Create phrases you use often.')
+          const EmptyStateView(
+            title: 'No custom phrases',
+            message: 'Create phrases you use often.',
+          )
         else
           ...appState.customPhrases.map(
             (p) => ListTile(
@@ -42,7 +47,8 @@ class AddEditCustomPhraseScreen extends StatefulWidget {
   final Map<String, dynamic>? existing;
 
   @override
-  State<AddEditCustomPhraseScreen> createState() => _AddEditCustomPhraseScreenState();
+  State<AddEditCustomPhraseScreen> createState() =>
+      _AddEditCustomPhraseScreenState();
 }
 
 class _AddEditCustomPhraseScreenState extends State<AddEditCustomPhraseScreen> {
@@ -81,7 +87,10 @@ class _AddEditCustomPhraseScreenState extends State<AddEditCustomPhraseScreen> {
     return SecondaryPage(
       title: widget.existing == null ? 'Add Phrase' : 'Edit Phrase',
       children: [
-        TextField(controller: _titleController, decoration: const InputDecoration(labelText: 'Phrase')),
+        TextField(
+          controller: _titleController,
+          decoration: const InputDecoration(labelText: 'Phrase'),
+        ),
         const SizedBox(height: 16),
         DropdownButtonFormField<PhraseCategory>(
           initialValue: _category,
@@ -89,7 +98,8 @@ class _AddEditCustomPhraseScreenState extends State<AddEditCustomPhraseScreen> {
           items: PhraseCategory.values
               .map((c) => DropdownMenuItem(value: c, child: Text(c.label)))
               .toList(),
-          onChanged: (v) => setState(() => _category = v ?? PhraseCategory.needs),
+          onChanged: (v) =>
+              setState(() => _category = v ?? PhraseCategory.needs),
         ),
         const SizedBox(height: 20),
         ElevatedButton(onPressed: _save, child: const Text('Save')),
@@ -107,8 +117,15 @@ class SavedPhrasesScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Saved Phrases',
       children: favorites.isEmpty
-          ? const [EmptyStateView(title: 'No favorites yet', message: 'Star phrases on the Quick Phrases screen.')]
-          : favorites.map((id) => ListTile(title: Text(id.replaceAll('_', ' ')))).toList(),
+          ? const [
+              EmptyStateView(
+                title: 'No favorites yet',
+                message: 'Star phrases on the Quick Phrases screen.',
+              ),
+            ]
+          : favorites
+                .map((id) => ListTile(title: Text(id.replaceAll('_', ' '))))
+                .toList(),
     );
   }
 }
@@ -120,7 +137,9 @@ class PhraseCategoriesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return SecondaryPage(
       title: 'Phrase Categories',
-      children: PhraseCategory.values.map((c) => ListTile(leading: Icon(c.icon), title: Text(c.label))).toList(),
+      children: PhraseCategory.values
+          .map((c) => ListTile(leading: Icon(c.icon), title: Text(c.label)))
+          .toList(),
     );
   }
 }

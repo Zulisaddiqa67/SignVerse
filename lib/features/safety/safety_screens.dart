@@ -28,11 +28,20 @@ class _SafetyModeScreenState extends State<SafetyModeScreen> {
           onChanged: (v) => setState(() => _enabled = v),
         ),
         const SizedBox(height: 12),
-        ElevatedButton(onPressed: () => context.push(RouteNames.hazardDetection), child: const Text('Hazard detection')),
+        ElevatedButton(
+          onPressed: () => context.push(RouteNames.hazardDetection),
+          child: const Text('Hazard detection'),
+        ),
         const SizedBox(height: 12),
-        OutlinedButton(onPressed: () => context.push(RouteNames.cameraSafetyStatus), child: const Text('Camera status')),
+        OutlinedButton(
+          onPressed: () => context.push(RouteNames.cameraSafetyStatus),
+          child: const Text('Camera status'),
+        ),
         const SizedBox(height: 12),
-        OutlinedButton(onPressed: () => context.push(RouteNames.soundAlertSettings), child: const Text('Sound alerts')),
+        OutlinedButton(
+          onPressed: () => context.push(RouteNames.soundAlertSettings),
+          child: const Text('Sound alerts'),
+        ),
       ],
     );
   }
@@ -46,7 +55,9 @@ class HazardDetectionScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Hazard Detection',
       children: [
-        const IntegrationNotice(message: 'Demo UI state. Real detections appear only when the hazard engine supplies events.'),
+        const IntegrationNotice(
+          message: 'Demo UI state. Real detections appear only when the hazard engine supplies events.',
+        ),
         const SizedBox(height: 16),
         ElevatedButton(
           onPressed: () => context.push(RouteNames.hazardAlert),
@@ -76,16 +87,25 @@ class HazardAlertScreen extends StatelessWidget {
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Possible alarm detected', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              Text(
+                'Possible alarm detected',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+              ),
               SizedBox(height: 8),
               Text('Move to a safe location'),
               SizedBox(height: 8),
-              Text('Demo state — not a live detection', style: TextStyle(color: AppColors.secondaryText)),
+              Text(
+                'Demo state — not a live detection',
+                style: TextStyle(color: AppColors.secondaryText),
+              ),
             ],
           ),
         ),
         const SizedBox(height: 16),
-        ElevatedButton(onPressed: () => context.push(RouteNames.emergencyCenter), child: const Text('Emergency assistance')),
+        ElevatedButton(
+          onPressed: () => context.push(RouteNames.emergencyCenter),
+          child: const Text('Emergency assistance'),
+        ),
       ],
     );
   }
@@ -99,7 +119,9 @@ class CameraSafetyStatusScreen extends StatelessWidget {
     return const SecondaryPage(
       title: 'Camera Safety Status',
       children: [
-        IntegrationNotice(message: 'Camera permission: not requested in this demo build.'),
+        IntegrationNotice(
+          message: 'Camera permission: not requested in this demo build.',
+        ),
         SizedBox(height: 12),
         CameraPlaceholder(message: 'Safety camera feed placeholder'),
       ],
@@ -111,7 +133,8 @@ class SoundAlertSettingsScreen extends StatefulWidget {
   const SoundAlertSettingsScreen({super.key});
 
   @override
-  State<SoundAlertSettingsScreen> createState() => _SoundAlertSettingsScreenState();
+  State<SoundAlertSettingsScreen> createState() =>
+      _SoundAlertSettingsScreenState();
 }
 
 class _SoundAlertSettingsScreenState extends State<SoundAlertSettingsScreen> {
@@ -123,8 +146,16 @@ class _SoundAlertSettingsScreenState extends State<SoundAlertSettingsScreen> {
     return SecondaryPage(
       title: 'Sound Alert Settings',
       children: [
-        SwitchListTile(title: const Text('Alarm sounds'), value: alarms, onChanged: (v) => setState(() => alarms = v)),
-        SwitchListTile(title: const Text('Vehicle sounds'), value: vehicles, onChanged: (v) => setState(() => vehicles = v)),
+        SwitchListTile(
+          title: const Text('Alarm sounds'),
+          value: alarms,
+          onChanged: (v) => setState(() => alarms = v),
+        ),
+        SwitchListTile(
+          title: const Text('Vehicle sounds'),
+          value: vehicles,
+          onChanged: (v) => setState(() => vehicles = v),
+        ),
       ],
     );
   }

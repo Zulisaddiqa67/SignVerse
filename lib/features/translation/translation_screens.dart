@@ -39,22 +39,44 @@ class _TranslationHomeScreenState extends State<TranslationHomeScreen> {
       children: [
         Row(
           children: [
-            Expanded(child: OutlinedButton(onPressed: () => context.push(RouteNames.languageSelection), child: Text(_sourceLang))),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => context.push(RouteNames.languageSelection),
+                child: Text(_sourceLang),
+              ),
+            ),
             IconButton(onPressed: _swap, icon: const Icon(Icons.swap_horiz)),
-            Expanded(child: OutlinedButton(onPressed: () => context.push(RouteNames.languageSelection), child: Text(_targetLang))),
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => context.push(RouteNames.languageSelection),
+                child: Text(_targetLang),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 16),
-        TextField(controller: _sourceController, maxLines: 4, decoration: const InputDecoration(hintText: 'Enter text to translate')),
+        TextField(
+          controller: _sourceController,
+          maxLines: 4,
+          decoration: const InputDecoration(
+            hintText: 'Enter text to translate',
+          ),
+        ),
         const SizedBox(height: 16),
         DemoActionBar(
           primaryLabel: 'Translate',
           secondaryLabel: 'Clear',
-          onPrimary: () => context.push(RouteNames.translationResults, extra: _sourceController.text),
+          onPrimary: () => context.push(
+            RouteNames.translationResults,
+            extra: _sourceController.text,
+          ),
           onSecondary: () => _sourceController.clear(),
         ),
         const SizedBox(height: 12),
-        OutlinedButton(onPressed: () => context.push(RouteNames.translationHistory), child: const Text('History')),
+        OutlinedButton(
+          onPressed: () => context.push(RouteNames.translationHistory),
+          child: const Text('History'),
+        ),
       ],
     );
   }
@@ -68,7 +90,9 @@ class LanguageSelectionScreen extends StatelessWidget {
     const langs = ['English', 'Urdu', 'Arabic', 'Spanish', 'French'];
     return SecondaryPage(
       title: 'Select Language',
-      children: langs.map((l) => ListTile(title: Text(l), onTap: () => context.pop(l))).toList(),
+      children: langs
+          .map((l) => ListTile(title: Text(l), onTap: () => context.pop(l)))
+          .toList(),
     );
   }
 }
@@ -83,17 +107,26 @@ class TranslationResultsScreen extends StatelessWidget {
     return SecondaryPage(
       title: 'Translation Result',
       children: [
-        OutputPanel(label: 'Source', text: sourceText.isEmpty ? '(empty)' : sourceText),
+        OutputPanel(
+          label: 'Source',
+          text: sourceText.isEmpty ? '(empty)' : sourceText,
+        ),
         const SizedBox(height: 12),
-        const OutputPanel(label: 'Translation (placeholder)', text: 'Translation engine not connected.'),
+        const OutputPanel(
+          label: 'Translation (placeholder)',
+          text: 'Translation engine not connected.',
+        ),
         const SizedBox(height: 16),
-        const IntegrationNotice(message: 'This is a UI-only placeholder. Connect Google Translate, ML Kit, or your preferred service.'),
+        const IntegrationNotice(
+          message: 'This is a UI-only placeholder. Connect Google Translate, ML Kit, or your preferred service.',
+        ),
         const SizedBox(height: 16),
         DemoActionBar(
           primaryLabel: 'Copy',
           secondaryLabel: 'Show avatar',
           onPrimary: () {},
-          onSecondary: () => context.push(RouteNames.avatarPlayback, extra: sourceText),
+          onSecondary: () =>
+              context.push(RouteNames.avatarPlayback, extra: sourceText),
         ),
       ],
     );
@@ -107,7 +140,12 @@ class TranslationHistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const SecondaryPage(
       title: 'Translation History',
-      children: [EmptyStateView(title: 'No translations yet', message: 'Your translation history will appear here.')],
+      children: [
+        EmptyStateView(
+          title: 'No translations yet',
+          message: 'Your translation history will appear here.',
+        ),
+      ],
     );
   }
 }
