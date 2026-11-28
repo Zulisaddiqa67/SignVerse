@@ -1,0 +1,115 @@
+{
+  "source_url": "https://www.kaggle.com/datasets/saadbutt321/pakistan-sign-language-dataset?datasetVersionNumber=2",
+  "english_labels_source": "main_dataset.db wordDataset labels",
+  "english_pairing": "unique matching class sample count",
+  "classes": [
+    {
+      "urdu_label": "آپ",
+      "english_label": "you",
+      "recording_count": 2,
+      "json_frame_count": 37,
+      "raw_folder_names": [
+        "Ïó+¥"
+      ]
+    },
+    {
+      "urdu_label": "آپ کا",
+      "english_label": "your",
+      "recording_count": 1,
+      "json_frame_count": 17,
+      "raw_folder_names": [
+        "Ïó+¥ +®Ïº"
+      ]
+    },
+    {
+      "urdu_label": "اچھا",
+      "english_label": "good",
+      "recording_count": 1,
+      "json_frame_count": 79,
+      "raw_folder_names": [
+        "Ïº+å+¥Ïº"
+      ]
+    },
+    {
+      "urdu_label": "جانتا",
+      "english_label": "know",
+      "recording_count": 1,
+      "json_frame_count": 21,
+      "raw_folder_names": [
+        "Ï¼Ïº+åÏ¬Ïº"
+      ]
+    },
+    {
+      "urdu_label": "شکریہ",
+      "english_label": "thanks",
+      "recording_count": 2,
+      "json_frame_count": 131,
+      "raw_folder_names": [
+        "Ï¦+®Ï¦¦î¦ü"
+      ]
+    },
+    {
+      "urdu_label": "فون",
+      "english_label": "phone",
+      "recording_count": 1,
+      "json_frame_count": 15,
+      "raw_folder_names": [
+        "+ü+ê+å"
+      ]
+    },
+    {
+      "urdu_label": "میرا",
+      "english_label": "my",
+      "recording_count": 3,
+      "json_frame_count": 113,
+      "raw_folder_names": [
+        "+à¦îÏ¦Ïº"
+      ]
+    },
+    {
+      "urdu_label": "میں",
+      "english_label": "me",
+      "recording_count": 2,
+      "json_frame_count": 61,
+      "raw_folder_names": [
+        "+à¦î+¦"
+      ]
+    },
+    {
+      "urdu_label": "نام",
+      "english_label": "name",
+      "recording_count": 2,
+      "json_frame_count": 26,
+      "raw_folder_names": [
+        "+åÏº+à"
+      ]
+    },
+    {
+      "urdu_label": "کم",
+      "english_label": "little",
+      "recording_count": 1,
+      "json_frame_count": 95,
+      "raw_folder_names": [
+        "+®+à"
+      ]
+    },
+    {
+      "urdu_label": "کيا",
+      "english_label": "what",
+      "recording_count": 1,
+      "json_frame_count": 56,
+      "raw_folder_names": [
+        "+®+èÏº"
+      ]
+    },
+    {
+      "urdu_label": "کھانا",
+      "english_label": "eat",
+      "recording_count": 1,
+      "json_frame_count": 55,
+      "raw_folder_names": [
+        "+®+¥Ïº+åÏº"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source_archive_name": "signverse-psl-kaggle-v2.zip",
+  "source_archive_sha256": "3ca53f6c170e5600142d736ab12350d668af6f90410eec765ad882472115b588",
+  "source_url": "https://www.kaggle.com/datasets/saadbutt321/pakistan-sign-language-dataset?datasetVersionNumber=2",
+  "dataset_root": "C:\\Users\\LENOVO\\StudioProjects\\signverse\\ai_model\\dataset\\PSL_dataset\\datasets",
+  "verified": true,
+  "local_recordings": {
+    "alphabets_dataset": 67,
+    "words_dataset": 18
+  },
+  "local_json_frames": {
+    "alphabets_dataset": 1720,
+    "words_dataset": 706
+  },
+  "exact_archive_frame_matches": {
+    "alphabets_dataset": 1720,
+    "words_dataset": 706
+  },
+  "alphabet_class_count": 37,
+  "word_class_count": 12,
+  "errors": []
+}

@@ -1,0 +1,61 @@
+{
+  "tensorflow_version": "2.15.1",
+  "feature_schema": "preprocessing/feature_schema.json",
+  "random_seed": 42,
+  "normalization": "wrist-relative x/y; independently scaled by maximum absolute x/y hand extent",
+  "alphabet": {
+    "architecture": "Dense(128)-Dropout(0.25)-Dense(64)-Softmax",
+    "input_shape": [
+      42
+    ],
+    "classes": 37,
+    "tflite_model": "models/psl_alphabet_model.tflite",
+    "tflite_validation": {
+      "input_shape": [
+        1,
+        42
+      ],
+      "output_shape": [
+        1,
+        37
+      ],
+      "example_prediction": 26,
+      "probabilities_sum_to_one": true,
+      "matches_keras": true
+    },
+    "evaluation": "evaluation/training_history.json"
+  },
+  "word": {
+    "architecture": "Conv1D(32)-Conv1D(48)-GlobalAveragePooling-Dense(64)-Softmax",
+    "input_shape": [
+      32,
+      92
+    ],
+    "classes": 12,
+    "task": "isolated word classification only",
+    "tflite_model": "models/psl_word_model.tflite",
+    "tflite_validation": {
+      "input_shape": [
+        1,
+        32,
+        92
+      ],
+      "output_shape": [
+        1,
+        12
+      ],
+      "example_prediction": 6,
+      "probabilities_sum_to_one": true,
+      "matches_keras": true
+    },
+    "evaluation": "evaluation/training_history.json"
+  },
+  "recognition_config": {
+    "confidence_threshold": 0.65,
+    "alphabet_smoothing_predictions": 3,
+    "inference_interval_ms": 200,
+    "word_minimum_frames": 32,
+    "word_inference_stride": 8
+  },
+  "confidence_note": "Softmax output is a model score and is not calibrated confidence."
+}

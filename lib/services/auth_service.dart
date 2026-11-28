@@ -3,9 +3,29 @@ import 'package:firebase_auth/firebase_auth.dart';
 class AuthService {
   AuthService({this._auth});
 
+  static final RegExp _emailPattern = RegExp(
+    r"^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,63}$",
+    caseSensitive: false,
+  );
+
   final FirebaseAuth? _auth;
 
   FirebaseAuth get _firebaseAuth => _auth ?? FirebaseAuth.instance;
+
+  static bool hasValidEmailFormat(String? email) {
+    if (email == null) return false;
+    final normalized = email.trim();
+    if (normalized.length > 254 || !_emailPattern.hasMatch(normalized)) {
+      return false;
+    }
+
+    final atIndex = normalized.indexOf('@');
+    final localPart = normalized.substring(0, atIndex);
+    return localPart.length <= 64 &&
+        !localPart.startsWith('.') &&
+        !localPart.endsWith('.') &&
+        !localPart.contains('..');
+  }
 
   User? get currentUser => _firebaseAuth.currentUser;
 
@@ -16,6 +36,13 @@ class AuthService {
     required String password,
     required String name,
   }) async {
+    if (!hasValidEmailFormat(email)) {
+      throw FirebaseAuthException(
+        code: 'invalid-email',
+        message: 'The email address format is invalid.',
+      );
+    }
+
     final credential = await _firebaseAuth.createUserWithEmailAndPassword(
       email: email.trim(),
       password: password,

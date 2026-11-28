@@ -1,0 +1,301 @@
+{
+  "source_url": "https://www.kaggle.com/datasets/saadbutt321/pakistan-sign-language-dataset?datasetVersionNumber=2",
+  "classes": [
+    {
+      "urdu_label": "ء",
+      "recording_count": 1,
+      "json_frame_count": 29,
+      "raw_folder_names": [
+        "ÏíÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ا",
+      "recording_count": 6,
+      "json_frame_count": 98,
+      "raw_folder_names": [
+        "Ïº"
+      ]
+    },
+    {
+      "urdu_label": "ب",
+      "recording_count": 2,
+      "json_frame_count": 59,
+      "raw_folder_names": [
+        "Ï¿"
+      ]
+    },
+    {
+      "urdu_label": "ت",
+      "recording_count": 2,
+      "json_frame_count": 72,
+      "raw_folder_names": [
+        "Ï¬ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ث",
+      "recording_count": 1,
+      "json_frame_count": 33,
+      "raw_folder_names": [
+        "Ï½ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ج",
+      "recording_count": 3,
+      "json_frame_count": 52,
+      "raw_folder_names": [
+        "Ï¼ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ح",
+      "recording_count": 3,
+      "json_frame_count": 39,
+      "raw_folder_names": [
+        "Ï¡ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "خ",
+      "recording_count": 2,
+      "json_frame_count": 72,
+      "raw_folder_names": [
+        "Ï«ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "د",
+      "recording_count": 1,
+      "json_frame_count": 53,
+      "raw_folder_names": [
+        "Ï»ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ذ",
+      "recording_count": 2,
+      "json_frame_count": 37,
+      "raw_folder_names": [
+        "Ï¦ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ر",
+      "recording_count": 1,
+      "json_frame_count": 54,
+      "raw_folder_names": [
+        "Ï¦ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ز",
+      "recording_count": 3,
+      "json_frame_count": 28,
+      "raw_folder_names": [
+        "Ï¦ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "س",
+      "recording_count": 2,
+      "json_frame_count": 65,
+      "raw_folder_names": [
+        "Ï¦ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ش",
+      "recording_count": 2,
+      "json_frame_count": 38,
+      "raw_folder_names": [
+        "Ï¦ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ص",
+      "recording_count": 1,
+      "json_frame_count": 28,
+      "raw_folder_names": [
+        "ÏÁÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ض",
+      "recording_count": 1,
+      "json_frame_count": 15,
+      "raw_folder_names": [
+        "ÏÂÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ط",
+      "recording_count": 1,
+      "json_frame_count": 28,
+      "raw_folder_names": [
+        "ÏÀÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ظ",
+      "recording_count": 1,
+      "json_frame_count": 10,
+      "raw_folder_names": [
+        "Ï©ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ع",
+      "recording_count": 1,
+      "json_frame_count": 34,
+      "raw_folder_names": [
+        "Ï¦ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "غ",
+      "recording_count": 1,
+      "json_frame_count": 16,
+      "raw_folder_names": [
+        "Ï¦ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ف",
+      "recording_count": 1,
+      "json_frame_count": 13,
+      "raw_folder_names": [
+        "+üÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ق",
+      "recording_count": 1,
+      "json_frame_count": 93,
+      "raw_folder_names": [
+        "+éÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ل",
+      "recording_count": 1,
+      "json_frame_count": 21,
+      "raw_folder_names": [
+        "+äÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "م",
+      "recording_count": 1,
+      "json_frame_count": 84,
+      "raw_folder_names": [
+        "+àÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ن",
+      "recording_count": 1,
+      "json_frame_count": 19,
+      "raw_folder_names": [
+        "+åÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "و",
+      "recording_count": 2,
+      "json_frame_count": 137,
+      "raw_folder_names": [
+        "+êÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ٹ",
+      "recording_count": 3,
+      "json_frame_count": 54,
+      "raw_folder_names": [
+        "+¦ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "پ",
+      "recording_count": 3,
+      "json_frame_count": 48,
+      "raw_folder_names": [
+        "+¥"
+      ]
+    },
+    {
+      "urdu_label": "چ",
+      "recording_count": 2,
+      "json_frame_count": 51,
+      "raw_folder_names": [
+        "+åÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ڈ",
+      "recording_count": 3,
+      "json_frame_count": 47,
+      "raw_folder_names": [
+        "+êÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ڑ",
+      "recording_count": 2,
+      "json_frame_count": 17,
+      "raw_folder_names": [
+        "+æÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ژ",
+      "recording_count": 1,
+      "json_frame_count": 29,
+      "raw_folder_names": [
+        "+ÿÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ک",
+      "recording_count": 1,
+      "json_frame_count": 11,
+      "raw_folder_names": [
+        "+®ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "گ",
+      "recording_count": 1,
+      "json_frame_count": 27,
+      "raw_folder_names": [
+        "+»ÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ہ",
+      "recording_count": 2,
+      "json_frame_count": 40,
+      "raw_folder_names": [
+        "¦üÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ی",
+      "recording_count": 2,
+      "json_frame_count": 93,
+      "raw_folder_names": [
+        "¦îÔÇ¼"
+      ]
+    },
+    {
+      "urdu_label": "ے",
+      "recording_count": 3,
+      "json_frame_count": 76,
+      "raw_folder_names": [
+        "¦ÆÔÇ¼"
+      ]
+    }
+  ]
+}

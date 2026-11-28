@@ -9,26 +9,31 @@ import 'package:provider/provider.dart';
 import '../../core/constants/route_names.dart';
 import '../../core/theme/app_colors.dart';
 import '../../services/app_state.dart';
+import '../../services/auth_service.dart';
 import '../../shared/widgets/robot_mascot.dart';
 import '../../shared/widgets/signverse_logo.dart';
 
-bool _isValidEmail(String? value) {
-  return value != null &&
-      RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value.trim());
-}
+const _invalidEmailMessage =
+    'This email address is invalid or does not exist. Please enter a valid email address.';
+
+bool _isValidEmail(String? value) => AuthService.hasValidEmailFormat(value);
 
 String _authErrorText(
   FirebaseAuthException error, {
   bool passwordReset = false,
+  bool emailVerification = false,
 }) {
   switch (error.code) {
     case 'email-already-in-use':
       return 'An account already exists for this email.';
     case 'invalid-email':
-      return 'Enter a valid email address.';
+    case 'invalid-recipient-email':
+    case 'missing-email':
+      return _invalidEmailMessage;
     case 'weak-password':
       return 'Choose a stronger password.';
     case 'user-not-found':
+      if (emailVerification) return _invalidEmailMessage;
       return passwordReset
           ? 'No account was found for this email.'
           : 'The email or password is incorrect.';
@@ -466,14 +471,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
       TextInput.finishAutofillContext(shouldSave: true);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Your account has been created.')),
+          const SnackBar(
+            content: Text(
+              'A verification email has been requested. Verify your address before continuing.',
+            ),
+          ),
         );
         context.go(RouteNames.emailVerification);
       }
     } on FirebaseAuthException catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_authErrorText(error))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(_authErrorText(error, emailVerification: true)),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -559,7 +571,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               autofillHints: const [AutofillHints.username],
                               validator: (v) => _isValidEmail(v)
                                   ? null
-                                  : 'Enter a valid email',
+                                  : _invalidEmailMessage,
                             ),
                             const SizedBox(height: 14),
                             _glassField(
@@ -723,7 +735,9 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen>
       _startCooldown(_resendCooldown);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Verification email sent. Check your inbox.'),
+          content: Text(
+            'Verification email requested. Check your inbox and spam folder.',
+          ),
         ),
       );
     } on VerificationEmailCooldownException catch (error) {
@@ -731,8 +745,11 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen>
       _startCooldown(error.remaining);
     } on FirebaseAuthException catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_authErrorText(error))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(_authErrorText(error, emailVerification: true)),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _resending = false);
@@ -835,6 +852,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen>
                               FirebaseAuthException(
                                 code: verificationErrorCode,
                               ),
+                              emailVerification: true,
                             ),
                             textAlign: TextAlign.center,
                             style: const TextStyle(color: AppColors.emergency),

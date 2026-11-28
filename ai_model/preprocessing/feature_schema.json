@@ -1,0 +1,52 @@
+{
+  "schema_version": "psl-hand-xy-bbox-wrist-sequence-v1",
+  "source_landmarks": {
+    "dataset": "OpenPose BODY_25 hand arrays",
+    "runtime": "MediaPipe Hands 21 landmarks",
+    "point_count": 21,
+    "point_order": "MediaPipe/OpenPose hand landmark topology; wrist, thumb, index, middle, ring, pinky",
+    "source_axes": "x and y only; z is unavailable in the OpenPose dataset",
+    "openpose_input": "21 x/y/confidence triples; confidence below 0.05 is treated as missing",
+    "mediapipe_input": "21 normalized x/y/z points; z is intentionally excluded"
+  },
+  "handedness_and_mirroring": {
+    "training": "Use OpenPose right-hand arrays as the canonical right hand.",
+    "runtime": "Correct MediaPipe categoryName by swapping left/right only when the image is not mirrored. The existing front-camera image is mirrored; the back-camera image is not.",
+    "front_camera_coordinates": "Unmirror x with x = 1 - x before feature extraction.",
+    "alphabet_hand": "Use canonical right hand only.",
+    "word_hand_order": "Right hand, then left hand."
+  },
+  "landmark_quality": {
+    "minimum_valid_openpose_points": 15,
+    "wrist_must_be_valid": true,
+    "invalid_point_fill": "Linear interpolation by landmark index within each wrist-to-finger chain.",
+    "missing_hand": "Zeros for that hand's model features plus a zero presence flag."
+  },
+  "normalization": {
+    "origin": "Wrist landmark (index 0)",
+    "shape_scale": "Independent maximum absolute wrist-relative x and y extent for the hand",
+    "shape_feature_order": "For each landmark from 0 to 20, normalized x then normalized y",
+    "sequence_scale": "Median hand x/y extent over the recording",
+    "trajectory": "Wrist displacement from the first detected wrist for that hand, divided by recording scale",
+    "two_hand_relation": "Right wrist minus left wrist, divided by recording scale"
+  },
+  "alphabet_model_input": {
+    "shape": [42],
+    "dtype": "float32",
+    "feature_order": "21 points * (normalized x, normalized y)"
+  },
+  "word_model_input": {
+    "shape": [32, 92],
+    "dtype": "float32",
+    "frame_feature_order": [
+      "right presence flag",
+      "right 21 normalized x/y points (42 values)",
+      "right normalized wrist displacement x/y",
+      "left presence flag",
+      "left 21 normalized x/y points (42 values)",
+      "left normalized wrist displacement x/y",
+      "right-minus-left normalized wrist offset x/y"
+    ],
+    "temporal_resampling": "Linear interpolation over normalized recording time to 32 frames"
+  }
+}

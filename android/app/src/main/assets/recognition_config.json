@@ -1,0 +1,7 @@
+{
+  "confidence_threshold": 0.65,
+  "alphabet_smoothing_predictions": 3,
+  "inference_interval_ms": 200,
+  "word_minimum_frames": 32,
+  "word_inference_stride": 8
+}
