@@ -62,4 +62,7 @@ dependencies {
     implementation("androidx.camera:camera-view:1.5.2")
     implementation("com.google.mediapipe:tasks-vision:0.10.35")
     implementation("com.google.ai.edge.litert:litert:1.0.1")
+
+    // JVM unit tests (PslFeaturesTest); not packaged into the app.
+    testImplementation("junit:junit:4.13.2")
 }

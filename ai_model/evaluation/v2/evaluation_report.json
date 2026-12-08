@@ -1,0 +1,2167 @@
+{
+  "feature_schema": "psl-hand-isotropic-v2",
+  "tensorflow_version": "2.15.1",
+  "seed": 42,
+  "evaluation_protocol": "Round-robin cross-validation grouped by recording: fold k holds out the k-th recording of every class that has >= 2 recordings. Classes with one recording cannot be evaluated.",
+  "alphabet": {
+    "classes": 37,
+    "cross_validation": {
+      "folds": [
+        [
+          "alphabets_dataset:1560784750.789643",
+          "alphabets_dataset:1560784905.257021",
+          "alphabets_dataset:1560785126.906869",
+          "alphabets_dataset:1560786241.525526",
+          "alphabets_dataset:1560786491.189397",
+          "alphabets_dataset:1560786578.688878",
+          "alphabets_dataset:1560786778.278108",
+          "alphabets_dataset:1560786887.825856",
+          "alphabets_dataset:1560787287.882483",
+          "alphabets_dataset:1560788121.704962",
+          "alphabets_dataset:1560789926.027613",
+          "alphabets_dataset:1561161839.554868",
+          "alphabets_dataset:1561303609.366226",
+          "alphabets_dataset:1561305048.670083",
+          "alphabets_dataset:1561323005.412735",
+          "alphabets_dataset:1561323368.724664",
+          "alphabets_dataset:1561324414.97856",
+          "alphabets_dataset:1561325366.252168",
+          "alphabets_dataset:1564426120.456694"
+        ],
+        [
+          "alphabets_dataset:1560785514.180991",
+          "alphabets_dataset:1560785693.504687",
+          "alphabets_dataset:1560785882.891227",
+          "alphabets_dataset:1560786021.922856",
+          "alphabets_dataset:1560786355.805148",
+          "alphabets_dataset:1560786440.256052",
+          "alphabets_dataset:1560787167.648452",
+          "alphabets_dataset:1560787948.728297",
+          "alphabets_dataset:1560790072.072351",
+          "alphabets_dataset:1560790279.416022",
+          "alphabets_dataset:1560790396.812158",
+          "alphabets_dataset:1561302674.066449",
+          "alphabets_dataset:1561303310.370621",
+          "alphabets_dataset:1561303966.126752",
+          "alphabets_dataset:1561304318.001647",
+          "alphabets_dataset:1561304547.693461",
+          "alphabets_dataset:1561305388.142251",
+          "alphabets_dataset:1561323625.510957",
+          "alphabets_dataset:1564454475.171004"
+        ],
+        [
+          "alphabets_dataset:1560785264.715006",
+          "alphabets_dataset:1561303025.131864",
+          "alphabets_dataset:1561303237.014255",
+          "alphabets_dataset:1561303768.172541",
+          "alphabets_dataset:1561304180.955477",
+          "alphabets_dataset:1561305471.213322",
+          "alphabets_dataset:1561323157.182749",
+          "alphabets_dataset:1564552062.922943"
+        ],
+        [
+          "alphabets_dataset:1564431276.05633"
+        ],
+        [
+          "alphabets_dataset:1560785399.188581"
+        ],
+        [
+          "alphabets_dataset:1560784628.210554"
+        ]
+      ],
+      "results": {
+        "mlp_v1_features": {
+          "frame_level": {
+            "samples": 1123,
+            "classes_evaluated": 19,
+            "accuracy": 0.8451,
+            "macro_precision": 0.7987,
+            "macro_recall": 0.8353,
+            "macro_f1": 0.8104,
+            "weighted_f1": 0.8202,
+            "per_class": {
+              "ا": {
+                "precision": 0.9314,
+                "recall": 0.9694,
+                "f1-score": 0.95,
+                "support": 98
+              },
+              "ب": {
+                "precision": 1.0,
+                "recall": 0.9322,
+                "f1-score": 0.9649,
+                "support": 59
+              },
+              "ت": {
+                "precision": 0.6606,
+                "recall": 1.0,
+                "f1-score": 0.7956,
+                "support": 72
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 0.8846,
+                "f1-score": 0.9388,
+                "support": 52
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 0.8718,
+                "f1-score": 0.9315,
+                "support": 39
+              },
+              "خ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 72
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 0.973,
+                "f1-score": 0.9863,
+                "support": 37
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 28
+              },
+              "س": {
+                "precision": 0.6543,
+                "recall": 0.8154,
+                "f1-score": 0.726,
+                "support": 65
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 38
+              },
+              "و": {
+                "precision": 0.9007,
+                "recall": 0.9927,
+                "f1-score": 0.9444,
+                "support": 137
+              },
+              "ٹ": {
+                "precision": 0.9636,
+                "recall": 0.9815,
+                "f1-score": 0.9725,
+                "support": 54
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 48
+              },
+              "چ": {
+                "precision": 0.9107,
+                "recall": 1.0,
+                "f1-score": 0.9533,
+                "support": 51
+              },
+              "ڈ": {
+                "precision": 1.0,
+                "recall": 0.9787,
+                "f1-score": 0.9892,
+                "support": 47
+              },
+              "ڑ": {
+                "precision": 0.1778,
+                "recall": 0.4706,
+                "f1-score": 0.2581,
+                "support": 17
+              },
+              "ہ": {
+                "precision": 0.9756,
+                "recall": 1.0,
+                "f1-score": 0.9877,
+                "support": 40
+              },
+              "ی": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 93
+              },
+              "ے": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 76
+              }
+            }
+          },
+          "recording_level": {
+            "samples": 49,
+            "classes_evaluated": 19,
+            "accuracy": 0.898,
+            "macro_precision": 0.8246,
+            "macro_recall": 0.8684,
+            "macro_f1": 0.8404,
+            "weighted_f1": 0.8762,
+            "per_class": {
+              "ا": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 6
+              },
+              "ب": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ت": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "خ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "س": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1-score": 0.6667,
+                "support": 2
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "و": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ٹ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "چ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ڈ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "ڑ": {
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1-score": 0.5,
+                "support": 2
+              },
+              "ہ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ی": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "ے": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              }
+            }
+          },
+          "seconds": 93.5
+        },
+        "mlp_v2_features": {
+          "frame_level": {
+            "samples": 1123,
+            "classes_evaluated": 19,
+            "accuracy": 0.8166,
+            "macro_precision": 0.7944,
+            "macro_recall": 0.7893,
+            "macro_f1": 0.7616,
+            "weighted_f1": 0.7834,
+            "per_class": {
+              "ا": {
+                "precision": 0.9798,
+                "recall": 0.9898,
+                "f1-score": 0.9848,
+                "support": 98
+              },
+              "ب": {
+                "precision": 0.6277,
+                "recall": 1.0,
+                "f1-score": 0.7712,
+                "support": 59
+              },
+              "ت": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 72
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 0.5192,
+                "f1-score": 0.6835,
+                "support": 52
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 0.5128,
+                "f1-score": 0.678,
+                "support": 39
+              },
+              "خ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 72
+              },
+              "ذ": {
+                "precision": 0.9688,
+                "recall": 0.8378,
+                "f1-score": 0.8986,
+                "support": 37
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 28
+              },
+              "س": {
+                "precision": 0.6977,
+                "recall": 0.9231,
+                "f1-score": 0.7947,
+                "support": 65
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 38
+              },
+              "و": {
+                "precision": 0.9116,
+                "recall": 0.9781,
+                "f1-score": 0.9437,
+                "support": 137
+              },
+              "ٹ": {
+                "precision": 0.9818,
+                "recall": 1.0,
+                "f1-score": 0.9908,
+                "support": 54
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 48
+              },
+              "چ": {
+                "precision": 0.4811,
+                "recall": 1.0,
+                "f1-score": 0.6497,
+                "support": 51
+              },
+              "ڈ": {
+                "precision": 0.9762,
+                "recall": 0.8723,
+                "f1-score": 0.9213,
+                "support": 47
+              },
+              "ڑ": {
+                "precision": 0.24,
+                "recall": 0.3529,
+                "f1-score": 0.2857,
+                "support": 17
+              },
+              "ہ": {
+                "precision": 0.9756,
+                "recall": 1.0,
+                "f1-score": 0.9877,
+                "support": 40
+              },
+              "ی": {
+                "precision": 0.5,
+                "recall": 0.0108,
+                "f1-score": 0.0211,
+                "support": 93
+              },
+              "ے": {
+                "precision": 0.7525,
+                "recall": 1.0,
+                "f1-score": 0.8588,
+                "support": 76
+              }
+            }
+          },
+          "recording_level": {
+            "samples": 49,
+            "classes_evaluated": 19,
+            "accuracy": 0.8367,
+            "macro_precision": 0.7544,
+            "macro_recall": 0.807,
+            "macro_f1": 0.7674,
+            "weighted_f1": 0.8056,
+            "per_class": {
+              "ا": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 6
+              },
+              "ب": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ت": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1-score": 0.8,
+                "support": 3
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1-score": 0.8,
+                "support": 3
+              },
+              "خ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "س": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "و": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ٹ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "چ": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1-score": 0.6667,
+                "support": 2
+              },
+              "ڈ": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1-score": 0.8571,
+                "support": 3
+              },
+              "ڑ": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "ہ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ی": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "ے": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1-score": 0.8571,
+                "support": 3
+              }
+            }
+          },
+          "seconds": 282.1
+        },
+        "mlp_v2_features_augmented": {
+          "frame_level": {
+            "samples": 1123,
+            "classes_evaluated": 19,
+            "accuracy": 0.8664,
+            "macro_precision": 0.8638,
+            "macro_recall": 0.8651,
+            "macro_f1": 0.8313,
+            "weighted_f1": 0.827,
+            "per_class": {
+              "ا": {
+                "precision": 1.0,
+                "recall": 0.9898,
+                "f1-score": 0.9949,
+                "support": 98
+              },
+              "ب": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 59
+              },
+              "ت": {
+                "precision": 0.7912,
+                "recall": 1.0,
+                "f1-score": 0.8834,
+                "support": 72
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 52
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 0.5385,
+                "f1-score": 0.7,
+                "support": 39
+              },
+              "خ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 72
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 0.9459,
+                "f1-score": 0.9722,
+                "support": 37
+              },
+              "ز": {
+                "precision": 0.9333,
+                "recall": 1.0,
+                "f1-score": 0.9655,
+                "support": 28
+              },
+              "س": {
+                "precision": 0.7222,
+                "recall": 1.0,
+                "f1-score": 0.8387,
+                "support": 65
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 38
+              },
+              "و": {
+                "precision": 0.7173,
+                "recall": 1.0,
+                "f1-score": 0.8354,
+                "support": 137
+              },
+              "ٹ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 54
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 48
+              },
+              "چ": {
+                "precision": 0.6986,
+                "recall": 1.0,
+                "f1-score": 0.8226,
+                "support": 51
+              },
+              "ڈ": {
+                "precision": 0.9583,
+                "recall": 0.9787,
+                "f1-score": 0.9684,
+                "support": 47
+              },
+              "ڑ": {
+                "precision": 0.6154,
+                "recall": 0.9412,
+                "f1-score": 0.7442,
+                "support": 17
+              },
+              "ہ": {
+                "precision": 0.9756,
+                "recall": 1.0,
+                "f1-score": 0.9877,
+                "support": 40
+              },
+              "ی": {
+                "precision": 1.0,
+                "recall": 0.043,
+                "f1-score": 0.0825,
+                "support": 93
+              },
+              "ے": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 76
+              }
+            }
+          },
+          "recording_level": {
+            "samples": 49,
+            "classes_evaluated": 19,
+            "accuracy": 0.898,
+            "macro_precision": 0.8114,
+            "macro_recall": 0.8772,
+            "macro_f1": 0.8346,
+            "weighted_f1": 0.8647,
+            "per_class": {
+              "ا": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 6
+              },
+              "ب": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ت": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1-score": 0.8,
+                "support": 3
+              },
+              "خ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "س": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "و": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ٹ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "چ": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ڈ": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1-score": 0.8571,
+                "support": 3
+              },
+              "ڑ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ہ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ی": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "ے": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              }
+            }
+          },
+          "seconds": 586.5
+        },
+        "svm_rbf_v2_augmented": {
+          "frame_level": {
+            "samples": 1123,
+            "classes_evaluated": 19,
+            "accuracy": 0.8646,
+            "macro_precision": 0.8211,
+            "macro_recall": 0.8698,
+            "macro_f1": 0.8372,
+            "weighted_f1": 0.8228,
+            "per_class": {
+              "ا": {
+                "precision": 0.9892,
+                "recall": 0.9388,
+                "f1-score": 0.9634,
+                "support": 98
+              },
+              "ب": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 59
+              },
+              "ت": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 72
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 52
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 0.7179,
+                "f1-score": 0.8358,
+                "support": 39
+              },
+              "خ": {
+                "precision": 0.973,
+                "recall": 1.0,
+                "f1-score": 0.9863,
+                "support": 72
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 37
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 0.9643,
+                "f1-score": 0.9818,
+                "support": 28
+              },
+              "س": {
+                "precision": 0.7711,
+                "recall": 0.9846,
+                "f1-score": 0.8649,
+                "support": 65
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 38
+              },
+              "و": {
+                "precision": 0.6493,
+                "recall": 1.0,
+                "f1-score": 0.7874,
+                "support": 137
+              },
+              "ٹ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 54
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 48
+              },
+              "چ": {
+                "precision": 0.573,
+                "recall": 1.0,
+                "f1-score": 0.7286,
+                "support": 51
+              },
+              "ڈ": {
+                "precision": 0.9787,
+                "recall": 0.9787,
+                "f1-score": 0.9787,
+                "support": 47
+              },
+              "ڑ": {
+                "precision": 0.6667,
+                "recall": 0.9412,
+                "f1-score": 0.7805,
+                "support": 17
+              },
+              "ہ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 40
+              },
+              "ی": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 93
+              },
+              "ے": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 76
+              }
+            }
+          },
+          "recording_level": {
+            "samples": 49,
+            "classes_evaluated": 19,
+            "accuracy": 0.9184,
+            "macro_precision": 0.8289,
+            "macro_recall": 0.8947,
+            "macro_f1": 0.8556,
+            "weighted_f1": 0.8851,
+            "per_class": {
+              "ا": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 6
+              },
+              "ب": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ت": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "خ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "س": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "و": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ٹ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "چ": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ڈ": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1-score": 0.8571,
+                "support": 3
+              },
+              "ڑ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ہ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ی": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "ے": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              }
+            }
+          },
+          "seconds": 47.8
+        },
+        "random_forest_v2_augmented": {
+          "frame_level": {
+            "samples": 1123,
+            "classes_evaluated": 19,
+            "accuracy": 0.7453,
+            "macro_precision": 0.7583,
+            "macro_recall": 0.7183,
+            "macro_f1": 0.7202,
+            "weighted_f1": 0.7254,
+            "per_class": {
+              "ا": {
+                "precision": 0.62,
+                "recall": 0.949,
+                "f1-score": 0.75,
+                "support": 98
+              },
+              "ب": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 59
+              },
+              "ت": {
+                "precision": 0.9863,
+                "recall": 1.0,
+                "f1-score": 0.9931,
+                "support": 72
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 0.8846,
+                "f1-score": 0.9388,
+                "support": 52
+              },
+              "ح": {
+                "precision": 0.8,
+                "recall": 0.3077,
+                "f1-score": 0.4444,
+                "support": 39
+              },
+              "خ": {
+                "precision": 0.814,
+                "recall": 0.9722,
+                "f1-score": 0.8861,
+                "support": 72
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 0.8649,
+                "f1-score": 0.9275,
+                "support": 37
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 0.9286,
+                "f1-score": 0.963,
+                "support": 28
+              },
+              "س": {
+                "precision": 0.9706,
+                "recall": 0.5077,
+                "f1-score": 0.6667,
+                "support": 65
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 38
+              },
+              "و": {
+                "precision": 0.5276,
+                "recall": 0.7664,
+                "f1-score": 0.625,
+                "support": 137
+              },
+              "ٹ": {
+                "precision": 0.8571,
+                "recall": 0.4444,
+                "f1-score": 0.5854,
+                "support": 54
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 48
+              },
+              "چ": {
+                "precision": 0.8361,
+                "recall": 1.0,
+                "f1-score": 0.9107,
+                "support": 51
+              },
+              "ڈ": {
+                "precision": 0.9583,
+                "recall": 0.9787,
+                "f1-score": 0.9684,
+                "support": 47
+              },
+              "ڑ": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 17
+              },
+              "ہ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 40
+              },
+              "ی": {
+                "precision": 0.1111,
+                "recall": 0.043,
+                "f1-score": 0.062,
+                "support": 93
+              },
+              "ے": {
+                "precision": 0.9268,
+                "recall": 1.0,
+                "f1-score": 0.962,
+                "support": 76
+              }
+            }
+          },
+          "recording_level": {
+            "samples": 49,
+            "classes_evaluated": 19,
+            "accuracy": 0.8163,
+            "macro_precision": 0.7851,
+            "macro_recall": 0.7807,
+            "macro_f1": 0.7679,
+            "weighted_f1": 0.8002,
+            "per_class": {
+              "ا": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1-score": 0.8571,
+                "support": 6
+              },
+              "ب": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ت": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ج": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "ح": {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1-score": 0.8,
+                "support": 3
+              },
+              "خ": {
+                "precision": 0.6667,
+                "recall": 1.0,
+                "f1-score": 0.8,
+                "support": 2
+              },
+              "ذ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ز": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "س": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1-score": 0.6667,
+                "support": 2
+              },
+              "ش": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "و": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1-score": 0.6667,
+                "support": 2
+              },
+              "ٹ": {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1-score": 0.8,
+                "support": 3
+              },
+              "پ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "چ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ڈ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "ڑ": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "ہ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "ی": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "ے": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              }
+            }
+          },
+          "seconds": 358.4
+        }
+      }
+    },
+    "fixed_v1_split": {
+      "train_recordings": "v1 train + validation split",
+      "test_recordings": 19,
+      "frame_level": {
+        "samples": 526,
+        "classes_evaluated": 19,
+        "accuracy": 0.9297,
+        "macro_precision": 0.8603,
+        "macro_recall": 0.8927,
+        "macro_f1": 0.8727,
+        "weighted_f1": 0.9042,
+        "per_class": {
+          "ا": {
+            "precision": 0.9286,
+            "recall": 1.0,
+            "f1-score": 0.963,
+            "support": 13
+          },
+          "ب": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 42
+          },
+          "ت": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 44
+          },
+          "ج": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5
+          },
+          "ح": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6
+          },
+          "خ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 58
+          },
+          "ذ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 25
+          },
+          "ز": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6
+          },
+          "س": {
+            "precision": 0.5102,
+            "recall": 0.9615,
+            "f1-score": 0.6667,
+            "support": 26
+          },
+          "ش": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1
+          },
+          "و": {
+            "precision": 0.9068,
+            "recall": 1.0,
+            "f1-score": 0.9511,
+            "support": 107
+          },
+          "ٹ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 33
+          },
+          "پ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9
+          },
+          "چ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 22
+          },
+          "ڈ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 27
+          },
+          "ڑ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11
+          },
+          "ہ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 31
+          },
+          "ی": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 35
+          },
+          "ے": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 25
+          }
+        }
+      },
+      "recording_level": {
+        "samples": 19,
+        "classes_evaluated": 19,
+        "accuracy": 0.8947,
+        "macro_precision": 0.8684,
+        "macro_recall": 0.8947,
+        "macro_f1": 0.8772,
+        "weighted_f1": 0.8772,
+        "per_class": {
+          "ا": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ب": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ت": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ج": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ح": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "خ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ذ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ز": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "س": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6667,
+            "support": 1
+          },
+          "ش": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1
+          },
+          "و": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ٹ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "پ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "چ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ڈ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ڑ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ہ": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          },
+          "ی": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1
+          },
+          "ے": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1
+          }
+        }
+      }
+    },
+    "deployed_config": "mlp_v2_features_augmented",
+    "threshold_table_held_out_frames": [
+      {
+        "threshold": 0.3,
+        "coverage": 0.9991,
+        "accepted_accuracy": 0.8672
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 0.9982,
+        "accepted_accuracy": 0.8671
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.9947,
+        "accepted_accuracy": 0.8702
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.9866,
+        "accepted_accuracy": 0.8773
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.976,
+        "accepted_accuracy": 0.8869
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.9573,
+        "accepted_accuracy": 0.9014
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.9439,
+        "accepted_accuracy": 0.9113
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.9261,
+        "accepted_accuracy": 0.9212
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.9163,
+        "accepted_accuracy": 0.9271
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.9065,
+        "accepted_accuracy": 0.9342
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.8869,
+        "accepted_accuracy": 0.9428
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.8753,
+        "accepted_accuracy": 0.9481
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.8602,
+        "accepted_accuracy": 0.9565
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.8228,
+        "accepted_accuracy": 0.974
+      }
+    ],
+    "chosen_threshold": 0.7,
+    "threshold_rule": "Lowest threshold whose held-out accepted accuracy is >= 0.925 with coverage >= 20%, clipped to [0.5, 0.9].",
+    "confusion_matrix": {
+      "csv": "evaluation\\v2\\alphabet_cv_frames_confusion_matrix.csv",
+      "png": "evaluation\\v2\\alphabet_cv_frames_confusion_matrix.png",
+      "note": "PNG axes use English names because matplotlib's default font cannot shape Urdu; the CSV has Urdu (English) labels."
+    },
+    "final_training_loss": 0.0699,
+    "final_training_accuracy": 0.9928,
+    "export": {
+      "tflite_model": "models\\v2\\psl_alphabet_model.tflite",
+      "keras_model": "models\\v2\\psl_alphabet_model.keras",
+      "tflite_bytes": 66940,
+      "input_shape": [
+        1,
+        42
+      ],
+      "input_dtype": "float32",
+      "output_shape": [
+        1,
+        37
+      ],
+      "output_dtype": "float32",
+      "verified_on_real_samples": 1720,
+      "max_abs_probability_diff_vs_keras": 4.76837158203125e-07,
+      "argmax_agreement_vs_keras": 1.0,
+      "desktop_tflite_ms_per_inference": 0.012
+    }
+  },
+  "word": {
+    "classes": 12,
+    "cross_validation": {
+      "folds": [
+        [
+          "words_dataset:1562423441.304211",
+          "words_dataset:1563023231.253616",
+          "words_dataset:1563317177.906511",
+          "words_dataset:1564343019.685263",
+          "words_dataset:1564343876.610913"
+        ],
+        [
+          "words_dataset:1563023430.675129",
+          "words_dataset:1563023574.544767",
+          "words_dataset:1563023832.260562",
+          "words_dataset:1563317293.080789",
+          "words_dataset:1563317537.647302"
+        ],
+        [
+          "words_dataset:1562417972.421905"
+        ]
+      ],
+      "results": {
+        "v1_model_v1_features": {
+          "recording_level": {
+            "samples": 11,
+            "classes_evaluated": 5,
+            "accuracy": 0.7273,
+            "macro_precision": 0.8,
+            "macro_recall": 0.7333,
+            "macro_f1": 0.76,
+            "weighted_f1": 0.7636,
+            "per_class": {
+              "آپ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "شکریہ": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 2
+              },
+              "میرا": {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1-score": 0.8,
+                "support": 3
+              },
+              "میں": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "نام": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              }
+            }
+          },
+          "predictions": [
+            {
+              "recording": "words_dataset:1562417972.421905",
+              "expected": "میرا",
+              "predicted": "میرا",
+              "confidence": 0.9913
+            },
+            {
+              "recording": "words_dataset:1562423441.304211",
+              "expected": "نام",
+              "predicted": "نام",
+              "confidence": 0.9995
+            },
+            {
+              "recording": "words_dataset:1563023231.253616",
+              "expected": "آپ",
+              "predicted": "آپ",
+              "confidence": 0.9961
+            },
+            {
+              "recording": "words_dataset:1563023430.675129",
+              "expected": "آپ",
+              "predicted": "آپ",
+              "confidence": 0.9524
+            },
+            {
+              "recording": "words_dataset:1563023574.544767",
+              "expected": "میں",
+              "predicted": "میں",
+              "confidence": 0.7651
+            },
+            {
+              "recording": "words_dataset:1563023832.260562",
+              "expected": "شکریہ",
+              "predicted": "کھانا",
+              "confidence": 0.527
+            },
+            {
+              "recording": "words_dataset:1563317177.906511",
+              "expected": "میں",
+              "predicted": "میں",
+              "confidence": 0.9962
+            },
+            {
+              "recording": "words_dataset:1563317293.080789",
+              "expected": "میرا",
+              "predicted": "میرا",
+              "confidence": 0.8532
+            },
+            {
+              "recording": "words_dataset:1563317537.647302",
+              "expected": "نام",
+              "predicted": "نام",
+              "confidence": 0.9983
+            },
+            {
+              "recording": "words_dataset:1564343019.685263",
+              "expected": "میرا",
+              "predicted": "فون",
+              "confidence": 0.4083
+            },
+            {
+              "recording": "words_dataset:1564343876.610913",
+              "expected": "شکریہ",
+              "predicted": "کيا",
+              "confidence": 0.9116
+            }
+          ],
+          "seconds": 27.1
+        },
+        "temporal_cnn_v2_augmented": {
+          "recording_level": {
+            "samples": 11,
+            "classes_evaluated": 5,
+            "accuracy": 0.9091,
+            "macro_precision": 1.0,
+            "macro_recall": 0.9,
+            "macro_f1": 0.9333,
+            "weighted_f1": 0.9394,
+            "per_class": {
+              "آپ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "شکریہ": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1-score": 0.6667,
+                "support": 2
+              },
+              "میرا": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "میں": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "نام": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              }
+            }
+          },
+          "predictions": [
+            {
+              "recording": "words_dataset:1562417972.421905",
+              "expected": "میرا",
+              "predicted": "میرا",
+              "confidence": 1.0
+            },
+            {
+              "recording": "words_dataset:1562423441.304211",
+              "expected": "نام",
+              "predicted": "نام",
+              "confidence": 1.0
+            },
+            {
+              "recording": "words_dataset:1563023231.253616",
+              "expected": "آپ",
+              "predicted": "آپ",
+              "confidence": 1.0
+            },
+            {
+              "recording": "words_dataset:1563023430.675129",
+              "expected": "آپ",
+              "predicted": "آپ",
+              "confidence": 1.0
+            },
+            {
+              "recording": "words_dataset:1563023574.544767",
+              "expected": "میں",
+              "predicted": "میں",
+              "confidence": 0.9985
+            },
+            {
+              "recording": "words_dataset:1563023832.260562",
+              "expected": "شکریہ",
+              "predicted": "کھانا",
+              "confidence": 0.9922
+            },
+            {
+              "recording": "words_dataset:1563317177.906511",
+              "expected": "میں",
+              "predicted": "میں",
+              "confidence": 1.0
+            },
+            {
+              "recording": "words_dataset:1563317293.080789",
+              "expected": "میرا",
+              "predicted": "میرا",
+              "confidence": 1.0
+            },
+            {
+              "recording": "words_dataset:1563317537.647302",
+              "expected": "نام",
+              "predicted": "نام",
+              "confidence": 1.0
+            },
+            {
+              "recording": "words_dataset:1564343019.685263",
+              "expected": "میرا",
+              "predicted": "میرا",
+              "confidence": 0.9993
+            },
+            {
+              "recording": "words_dataset:1564343876.610913",
+              "expected": "شکریہ",
+              "predicted": "شکریہ",
+              "confidence": 0.9995
+            }
+          ],
+          "seconds": 78.1
+        },
+        "static_mean_shape_logreg_v2_augmented": {
+          "recording_level": {
+            "samples": 11,
+            "classes_evaluated": 5,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "آپ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "شکریہ": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "میرا": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3
+              },
+              "میں": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              },
+              "نام": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 2
+              }
+            }
+          },
+          "predictions": [
+            {
+              "recording": "words_dataset:1562417972.421905",
+              "expected": "میرا",
+              "predicted": "میرا",
+              "confidence": 0.9252
+            },
+            {
+              "recording": "words_dataset:1562423441.304211",
+              "expected": "نام",
+              "predicted": "نام",
+              "confidence": 0.9904
+            },
+            {
+              "recording": "words_dataset:1563023231.253616",
+              "expected": "آپ",
+              "predicted": "آپ",
+              "confidence": 0.9659
+            },
+            {
+              "recording": "words_dataset:1563023430.675129",
+              "expected": "آپ",
+              "predicted": "آپ",
+              "confidence": 0.9026
+            },
+            {
+              "recording": "words_dataset:1563023574.544767",
+              "expected": "میں",
+              "predicted": "میں",
+              "confidence": 0.8932
+            },
+            {
+              "recording": "words_dataset:1563023832.260562",
+              "expected": "شکریہ",
+              "predicted": "شکریہ",
+              "confidence": 0.4734
+            },
+            {
+              "recording": "words_dataset:1563317177.906511",
+              "expected": "میں",
+              "predicted": "میں",
+              "confidence": 0.7593
+            },
+            {
+              "recording": "words_dataset:1563317293.080789",
+              "expected": "میرا",
+              "predicted": "میرا",
+              "confidence": 0.909
+            },
+            {
+              "recording": "words_dataset:1563317537.647302",
+              "expected": "نام",
+              "predicted": "نام",
+              "confidence": 0.9802
+            },
+            {
+              "recording": "words_dataset:1564343019.685263",
+              "expected": "میرا",
+              "predicted": "میرا",
+              "confidence": 0.8362
+            },
+            {
+              "recording": "words_dataset:1564343876.610913",
+              "expected": "شکریہ",
+              "predicted": "شکریہ",
+              "confidence": 0.7283
+            }
+          ],
+          "seconds": 45.5
+        }
+      }
+    },
+    "deployed_config": "temporal_cnn_v2_augmented",
+    "threshold_table_held_out_recordings": [
+      {
+        "threshold": 0.3,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.35,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 1.0,
+        "accepted_accuracy": 0.9091
+      }
+    ],
+    "chosen_threshold": 0.9,
+    "threshold_rule": "Fixed at 0.9: 11 held-out recordings cannot calibrate a threshold, and the model was confidently wrong (>= 0.99) on its one held-out error, so a threshold cannot prevent all wrong word results.",
+    "confusion_matrix": {
+      "csv": "evaluation\\v2\\word_cv_recordings_confusion_matrix.csv",
+      "png": "evaluation\\v2\\word_cv_recordings_confusion_matrix.png",
+      "note": "PNG axes use English names because matplotlib's default font cannot shape Urdu; the CSV has Urdu (English) labels."
+    },
+    "final_training_loss": 0.0093,
+    "final_training_accuracy": 0.9973,
+    "export": {
+      "tflite_model": "models\\v2\\psl_word_model.tflite",
+      "keras_model": "models\\v2\\psl_word_model.keras",
+      "tflite_bytes": 108572,
+      "input_shape": [
+        1,
+        32,
+        92
+      ],
+      "input_dtype": "float32",
+      "output_shape": [
+        1,
+        12
+      ],
+      "output_dtype": "float32",
+      "verified_on_real_samples": 18,
+      "max_abs_probability_diff_vs_keras": 1.1641532182693481e-10,
+      "argmax_agreement_vs_keras": 1.0,
+      "desktop_tflite_ms_per_inference": 0.1295
+    }
+  },
+  "deployed_models_note": "Deployed models are retrained on all recordings with the evaluated configuration; the cross-validation numbers estimate their accuracy on unseen recordings of the dataset.",
+  "limitations": [
+    "18 of 37 alphabet classes and 7 of 12 word classes have one recording and cannot be evaluated.",
+    "Word cross-validation covers only the held-out recordings of 5 classes.",
+    "All data is OpenPose from the original dataset; live MediaPipe accuracy needs on-device testing.",
+    "Softmax confidence is not calibrated probability."
+  ]
+}

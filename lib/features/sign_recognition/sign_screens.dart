@@ -8,8 +8,11 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/route_names.dart';
+import '../../models/hand_landmark_frame.dart';
+import '../../services/tts_service.dart';
 import '../../shared/widgets/secondary_page.dart';
 import '../../shared/widgets/settings_widgets.dart';
+import 'sentence/sentence_panel.dart';
 import 'sign_recognition_controller.dart';
 
 class SignRecognitionCameraScreen extends StatefulWidget {
@@ -21,29 +24,68 @@ class SignRecognitionCameraScreen extends StatefulWidget {
 }
 
 class _SignRecognitionCameraScreenState
-    extends State<SignRecognitionCameraScreen> {
+    extends State<SignRecognitionCameraScreen>
+    with WidgetsBindingObserver {
   bool _permissionChecked = false;
+  bool _restartAfterForeground = false;
+
+  /// Cached in initState: looking up providers in dispose() is not allowed,
+  /// and previously made the camera keep "running" after leaving the screen.
+  late final SignRecognitionController _controller;
 
   @override
   void initState() {
     super.initState();
+    _controller = context.read<SignRecognitionController>();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _requestPermission();
     });
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final controller = _controller;
+    // 'inactive' also fires for the notification shade and permission dialogs,
+    // so the camera is only released when the app is really in the background.
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      if (controller.isRunning || controller.isStarting) {
+        _restartAfterForeground = true;
+        unawaited(controller.stop());
+      }
+    } else if (state == AppLifecycleState.resumed &&
+        _restartAfterForeground &&
+        mounted) {
+      _restartAfterForeground = false;
+      unawaited(
+        controller.requestCameraPermission().then((granted) {
+          if (granted && mounted) return controller.start();
+        }),
+      );
+    }
+  }
+
   Future<void> _requestPermission() async {
-    final controller = context.read<SignRecognitionController>();
-    final granted = await controller.requestCameraPermission();
+    final granted = await _controller.requestCameraPermission();
     if (!mounted) return;
     setState(() => _permissionChecked = true);
     if (!granted) return;
   }
 
+  Future<void> _toggleCamera() async {
+    final controller = _controller;
+    if (controller.isRunning) {
+      await controller.stop();
+    } else if (await controller.requestCameraPermission()) {
+      await controller.start();
+    }
+  }
+
   @override
   void dispose() {
-    final controller = context.read<SignRecognitionController>();
-    controller.stop();
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_controller.onCameraViewDisposed());
     super.dispose();
   }
 
@@ -52,62 +94,86 @@ class _SignRecognitionCameraScreenState
     return Consumer<SignRecognitionController>(
       builder: (context, controller, _) {
         final prediction = controller.recognition;
+        final result = controller.displayedResult;
+        final isSentenceMode = controller.isSentenceMode;
+        final isWordMode = controller.nativeMode == RecognitionMode.word.name;
         final recognitionStatus = switch (prediction?.status) {
-          'no_hand_detected' => 'No Sign Detected',
-          'warming_up' =>
-            'Collecting word sequence: '
-                '${prediction?.collectedFrames ?? 0}/'
-                '${prediction?.requiredFrames ?? 32} frames',
-          'stabilizing' => 'Stabilizing prediction...',
-          'unknown' => 'Unknown Sign',
+          'no_hand_detected' =>
+            isWordMode
+                ? 'No hand detected. Raise your hands and perform one word sign, then lower them.'
+                : 'No hand detected. Show one alphabet sign to the camera.',
+          'analyzing' => prediction?.message ?? 'Analyzing sign...',
+          'collecting' =>
+            'Recording sign (${((prediction?.elapsedMs ?? 0) / 1000).toStringAsFixed(1)} s)... '
+                '${isSentenceMode ? 'hold still or lower your hands' : 'lower your hands'} when finished.',
+          'not_recognized' =>
+            prediction?.message ?? 'Sign not recognized. Please try again.',
           'model_error' =>
             'Recognition model unavailable: ${prediction?.message ?? 'unknown error'}',
           'recognized' => 'Sign recognized',
           _ =>
             controller.handCount == 0
-                ? 'No Sign Detected'
+                ? 'No hand detected'
                 : 'Hand detected — waiting for recognition',
         };
-        final recognizedLabel = [
-          prediction?.urduLabel,
-          prediction?.englishLabel,
-        ].whereType<String>().where((label) => label.isNotEmpty).join(' — ');
         final statusText =
             controller.errorMessage ??
-            (controller.handCount == 0
-                ? 'No hand detected'
-                : '${controller.handCount} hand${controller.handCount == 1 ? '' : 's'} detected');
+            (controller.handCount == 0 ? 'No hand detected' : 'Hand detected');
         return SecondaryPage(
           title: 'Sign Recognition',
           subtitle: 'Live hand landmark detection',
           children: [
-            SizedBox(
-              height: 360,
-              width: double.infinity,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: controller.isPermissionGranted
-                    ? AndroidView(
-                        viewType: 'signverse/hand_camera',
-                        hitTestBehavior: PlatformViewHitTestBehavior.opaque,
-                        creationParamsCodec: StandardMessageCodec(),
-                        onPlatformViewCreated: (_) {
-                          unawaited(controller.start());
-                        },
-                      )
-                    : Container(
-                        alignment: Alignment.center,
-                        child: Text(
-                          _permissionChecked
-                              ? 'Camera access is required'
-                              : 'Checking camera permission...',
-                          textAlign: TextAlign.center,
+            // The page is a ListView, which destroys children scrolled off
+            // screen. Without keep-alive, scrolling down closed the camera.
+            _KeepAlive(
+              child: SizedBox(
+                height: 360,
+                width: double.infinity,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: controller.isPermissionGranted
+                      ? AndroidView(
+                          viewType: 'signverse/hand_camera',
+                          hitTestBehavior: PlatformViewHitTestBehavior.opaque,
+                          creationParamsCodec: StandardMessageCodec(),
+                          onPlatformViewCreated: (_) =>
+                              controller.onCameraViewCreated(),
+                        )
+                      : Container(
+                          alignment: Alignment.center,
+                          child: Text(
+                            _permissionChecked
+                                ? 'Camera access is required'
+                                : 'Checking camera permission...',
+                            textAlign: TextAlign.center,
+                          ),
                         ),
-                      ),
+                ),
               ),
             ),
             const SizedBox(height: 12),
-            OutputPanel(label: 'Landmark status', text: statusText),
+            DemoActionBar(
+              primaryLabel: !controller.isViewReady
+                  ? 'Preparing camera...'
+                  : controller.isStarting
+                  ? 'Starting camera...'
+                  : controller.isStopping
+                  ? 'Stopping camera...'
+                  : controller.isRunning
+                  ? 'Stop camera'
+                  : 'Start camera',
+              secondaryLabel: controller.isSwitching
+                  ? 'Switching camera...'
+                  : 'Switch camera',
+              onPrimary: controller.isCameraBusy || !controller.isViewReady
+                  ? null
+                  : () => unawaited(_toggleCamera()),
+              onSecondary: controller.isCameraBusy || !controller.isRunning
+                  ? null
+                  : () => unawaited(controller.switchCamera()),
+            ),
+            const SizedBox(height: 12),
+            OutputPanel(label: 'Camera status', text: statusText),
             const SizedBox(height: 16),
             SegmentedButton<RecognitionMode>(
               segments: const [
@@ -121,6 +187,11 @@ class _SignRecognitionCameraScreenState
                   label: Text('Word'),
                   icon: Icon(Icons.sign_language),
                 ),
+                ButtonSegment(
+                  value: RecognitionMode.sentence,
+                  label: Text('Sentence'),
+                  icon: Icon(Icons.notes),
+                ),
               ],
               selected: {controller.recognitionMode},
               onSelectionChanged: (selection) {
@@ -131,50 +202,53 @@ class _SignRecognitionCameraScreenState
             ),
             const SizedBox(height: 12),
             OutputPanel(label: 'Recognition status', text: recognitionStatus),
-            if (prediction?.status == 'recognized') ...[
+            if (result != null) ...[
               const SizedBox(height: 8),
-              OutputPanel(label: 'Recognized PSL sign', text: recognizedLabel),
+              _RecognizedSignCard(result: result),
             ],
-            if (prediction?.confidence case final confidence?) ...[
+            if (isSentenceMode) ...[
               const SizedBox(height: 8),
-              OutputPanel(
-                label: 'Confidence (model score)',
-                text: '${(confidence * 100).toStringAsFixed(1)}%',
+              SentencePanel(
+                output: controller.sentenceOutput,
+                input: controller.sentenceInput,
+                onInputChanged: (input) =>
+                    unawaited(controller.setSentenceInput(input)),
+                canEndWord: controller.sentence.hasOpenSpelledWord,
+                canUndo: !controller.sentence.isEmpty,
+                onUndo: controller.undoSentence,
+                onClear: controller.clearSentence,
+                onEndWord: controller.endWord,
+                onSpeakUrdu: () =>
+                    unawaited(controller.speakSentence(SpeechLanguage.urdu)),
+                onSpeakEnglish: () =>
+                    unawaited(controller.speakSentence(SpeechLanguage.english)),
+                onSend: () {
+                  final output = controller.sentenceOutput;
+                  context.push(
+                    RouteNames.signToSpeech,
+                    extra: '${output.urdu}\n${output.english}',
+                  );
+                },
+                isSpeaking: controller.isSpeaking,
+                speechMessage: controller.speechMessage,
+                templatesError: controller.templatesError,
               ),
             ],
             const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton.icon(
-                onPressed: controller.clearRecognition,
-                icon: const Icon(Icons.clear),
-                label: const Text('Clear prediction'),
+            ExpansionTile(
+              key: const Key('data-collection-tile'),
+              title: const Text('Collect training data'),
+              subtitle: Text(
+                controller.isRecording
+                    ? 'Recording...'
+                    : 'Record labelled landmarks with this camera',
               ),
-            ),
-            if (controller.latestFrame != null) ...[
-              const SizedBox(height: 8),
-              OutputPanel(
-                label: 'Frame details',
-                text:
-                    'Hands: ${controller.handCount}\nInference: ${controller.latestFrame!.inferenceTimeMs} ms\nImage: ${controller.latestFrame!.imageWidth} x ${controller.latestFrame!.imageHeight}',
+              leading: Icon(
+                Icons.fiber_manual_record,
+                color: controller.isRecording ? Colors.red : null,
               ),
-            ],
-            const SizedBox(height: 16),
-            DemoActionBar(
-              primaryLabel: controller.isRunning
-                  ? 'Stop camera'
-                  : 'Start camera',
-              secondaryLabel: 'Switch camera',
-              onPrimary: controller.isRunning
-                  ? controller.stop
-                  : () async {
-                      if (await controller.requestCameraPermission()) {
-                        if (!controller.isRunning) {
-                          await controller.start();
-                        }
-                      }
-                    },
-              onSecondary: controller.switchCamera,
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              children: [DataCollectionPanel(controller: controller)],
             ),
             if (controller.errorMessage?.contains('permanently denied') ??
                 false) ...[
@@ -187,6 +261,68 @@ class _SignRecognitionCameraScreenState
           ],
         );
       },
+    );
+  }
+}
+
+/// Keeps [child] alive inside a lazily built list (see the camera preview).
+class _KeepAlive extends StatefulWidget {
+  const _KeepAlive({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_KeepAlive> createState() => _KeepAliveState();
+}
+
+class _KeepAliveState extends State<_KeepAlive>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return widget.child;
+  }
+}
+
+class _RecognizedSignCard extends StatelessWidget {
+  const _RecognizedSignCard({required this.result});
+
+  final RecognitionPrediction result;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              result.mode == 'word'
+                  ? 'Recognized PSL word'
+                  : 'Recognized PSL letter',
+              style: theme.textTheme.labelLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              result.urduLabel ?? '',
+              textDirection: TextDirection.rtl,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.displaySmall,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              result.englishLabel ?? '',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -254,21 +390,101 @@ class RecognitionResultScreen extends StatelessWidget {
   }
 }
 
-class SignToSpeechResultScreen extends StatelessWidget {
-  const SignToSpeechResultScreen({super.key, required this.phrase});
+class SignToSpeechResultScreen extends StatefulWidget {
+  const SignToSpeechResultScreen({super.key, required this.phrase, this.tts});
 
   final String phrase;
 
+  /// Injected in tests; the app uses the device text-to-speech engine.
+  final TtsService? tts;
+
+  @override
+  State<SignToSpeechResultScreen> createState() =>
+      _SignToSpeechResultScreenState();
+}
+
+class _SignToSpeechResultScreenState extends State<SignToSpeechResultScreen> {
+  late final TtsService _tts = widget.tts ?? TtsService();
+  bool _speaking = false;
+  String? _message;
+
+  /// A sentence arrives as 'Urdu\nEnglish'; each line is spoken in its own script.
+  List<String> get _lines => widget.phrase
+      .split('\n')
+      .map((line) => line.trim())
+      .where((line) => line.isNotEmpty)
+      .toList();
+
+  String get _urdu => _lines.where(containsUrduScript).join(' ');
+  String get _english =>
+      _lines.where((line) => !containsUrduScript(line)).join(' ');
+
+  Future<void> _speak(String text, SpeechLanguage language) async {
+    setState(() {
+      _speaking = true;
+      _message = null;
+    });
+    final outcome = await _tts.speak(text, language);
+    if (!mounted) return;
+    setState(() {
+      _speaking = false;
+      _message = TtsService.describe(outcome, language);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tts.stop();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final urdu = _urdu;
+    final english = _english;
     return SecondaryPage(
       title: 'Sign to Speech',
       children: [
-        OutputPanel(label: 'Recognized phrase', text: phrase),
+        if (urdu.isNotEmpty) ...[
+          Text('Urdu', style: Theme.of(context).textTheme.labelLarge),
+          Text(
+            urdu,
+            textDirection: TextDirection.rtl,
+            textAlign: TextAlign.right,
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (english.isNotEmpty) OutputPanel(label: 'English', text: english),
+        if (urdu.isEmpty && english.isEmpty)
+          const OutputPanel(label: 'Recognized phrase', text: ''),
         const SizedBox(height: 16),
-        const IntegrationNotice(
-          message: 'TTS engine not connected — phrase was not spoken.',
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            FilledButton.icon(
+              key: const Key('speak-urdu'),
+              onPressed: urdu.isEmpty || _speaking
+                  ? null
+                  : () => _speak(urdu, SpeechLanguage.urdu),
+              icon: const Icon(Icons.volume_up),
+              label: const Text('Speak Urdu'),
+            ),
+            FilledButton.tonalIcon(
+              key: const Key('speak-english'),
+              onPressed: english.isEmpty || _speaking
+                  ? null
+                  : () => _speak(english, SpeechLanguage.english),
+              icon: const Icon(Icons.volume_up_outlined),
+              label: const Text('Speak English'),
+            ),
+          ],
         ),
+        if (_message != null) ...[
+          const SizedBox(height: 12),
+          IntegrationNotice(message: _message!),
+        ],
       ],
     );
   }

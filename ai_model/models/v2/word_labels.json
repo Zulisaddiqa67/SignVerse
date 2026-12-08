@@ -1,0 +1,83 @@
+{
+  "feature_schema": "psl-hand-isotropic-v2",
+  "input_shape": [
+    32,
+    92
+  ],
+  "dtype": "float32",
+  "classes": [
+    {
+      "index": 0,
+      "urdu_label": "آپ",
+      "english_label": "you",
+      "kind": "word"
+    },
+    {
+      "index": 1,
+      "urdu_label": "آپ کا",
+      "english_label": "your",
+      "kind": "word"
+    },
+    {
+      "index": 2,
+      "urdu_label": "اچھا",
+      "english_label": "good",
+      "kind": "word"
+    },
+    {
+      "index": 3,
+      "urdu_label": "جانتا",
+      "english_label": "know",
+      "kind": "word"
+    },
+    {
+      "index": 4,
+      "urdu_label": "شکریہ",
+      "english_label": "thanks",
+      "kind": "word"
+    },
+    {
+      "index": 5,
+      "urdu_label": "فون",
+      "english_label": "phone",
+      "kind": "word"
+    },
+    {
+      "index": 6,
+      "urdu_label": "میرا",
+      "english_label": "my",
+      "kind": "word"
+    },
+    {
+      "index": 7,
+      "urdu_label": "میں",
+      "english_label": "me",
+      "kind": "word"
+    },
+    {
+      "index": 8,
+      "urdu_label": "نام",
+      "english_label": "name",
+      "kind": "word"
+    },
+    {
+      "index": 9,
+      "urdu_label": "کم",
+      "english_label": "little",
+      "kind": "word"
+    },
+    {
+      "index": 10,
+      "urdu_label": "کيا",
+      "english_label": "what",
+      "kind": "word"
+    },
+    {
+      "index": 11,
+      "urdu_label": "کھانا",
+      "english_label": "eat",
+      "kind": "word"
+    }
+  ],
+  "task": "isolated word classification over one hand-visible segment; not continuous sentences"
+}

@@ -1,0 +1,64 @@
+{
+  "feature_schema": "psl-hand-isotropic-v2",
+  "feature_contract": "preprocessing/psl_features_v2.py (Kotlin port: PslFeatures.kt)",
+  "tensorflow_version": "2.15.1",
+  "alphabet": {
+    "architecture": "Dense(128, L2)-Dropout(0.3)-Dense(64, L2)-Dropout(0.2)-Softmax",
+    "input": "[1, 42] float32: wrist-centred right-hand (or mirrored left-hand) x/y, divided by max wrist distance",
+    "output": "[1, 37] float32 softmax, index -> alphabet_labels.json",
+    "tflite_model": "models\\v2\\psl_alphabet_model.tflite",
+    "keras_model": "models\\v2\\psl_alphabet_model.keras",
+    "tflite_bytes": 66940,
+    "input_shape": [
+      1,
+      42
+    ],
+    "input_dtype": "float32",
+    "output_shape": [
+      1,
+      37
+    ],
+    "output_dtype": "float32",
+    "verified_on_real_samples": 1720,
+    "max_abs_probability_diff_vs_keras": 4.76837158203125e-07,
+    "argmax_agreement_vs_keras": 1.0,
+    "desktop_tflite_ms_per_inference": 0.012
+  },
+  "word": {
+    "architecture": "Conv1D(32,k5)-Conv1D(64,k3)-GlobalAvgPool-Dropout(0.3)-Dense(64)-Dropout(0.3)-Softmax",
+    "input": "[1, 32, 92] float32: one sign segment resampled over time to 32 steps; see psl_features_v2.word_frame_features",
+    "output": "[1, 12] float32 softmax, index -> word_labels.json",
+    "tflite_model": "models\\v2\\psl_word_model.tflite",
+    "keras_model": "models\\v2\\psl_word_model.keras",
+    "tflite_bytes": 108572,
+    "input_shape": [
+      1,
+      32,
+      92
+    ],
+    "input_dtype": "float32",
+    "output_shape": [
+      1,
+      12
+    ],
+    "output_dtype": "float32",
+    "verified_on_real_samples": 18,
+    "max_abs_probability_diff_vs_keras": 1.1641532182693481e-10,
+    "argmax_agreement_vs_keras": 1.0,
+    "desktop_tflite_ms_per_inference": 0.1295
+  },
+  "recognition_config": {
+    "feature_schema": "psl-hand-isotropic-v2",
+    "alphabet_confidence_threshold": 0.7,
+    "word_confidence_threshold": 0.9,
+    "alphabet_smoothing_predictions": 3,
+    "alphabet_unrecognized_after_predictions": 6,
+    "inference_interval_ms": 150,
+    "word_min_segment_ms": 400,
+    "word_max_segment_ms": 6000,
+    "word_end_after_no_hand_ms": 450,
+    "word_min_hand_frames": 6,
+    "result_hold_ms": 2500
+  },
+  "evaluation": "evaluation/v2/evaluation_report.json"
+}

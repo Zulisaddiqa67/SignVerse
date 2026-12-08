@@ -1,0 +1,206 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+import '../../models/hand_landmark_frame.dart';
+
+enum RecognitionMode { alphabet, word }
+
+class SignRecognitionController extends ChangeNotifier {
+  SignRecognitionController();
+
+  static const MethodChannel _methodChannel = MethodChannel(
+    'com.comsats.signverse/sign_recognition',
+  );
+  static const EventChannel _eventChannel = EventChannel(
+    'com.comsats.signverse/hand_landmarks',
+  );
+
+  /// How long a recognized sign stays on screen after the hands leave view.
+  static const Duration resultHoldDuration = Duration(seconds: 4);
+  static const int _maxRecentResults = 12;
+
+  StreamSubscription<dynamic>? _landmarkSubscription;
+  HandLandmarkFrame? _latestFrame;
+
+  /// Current native recognition status (no_hand_detected, analyzing, recognized, ...).
+  RecognitionPrediction? recognition;
+
+  /// Most recent recognized sign, kept briefly so word results (reported after
+  /// the hands drop) stay readable.
+  RecognitionPrediction? lastResult;
+  DateTime? _lastResultAt;
+  final List<RecognitionPrediction> _recentResults = [];
+  RecognitionMode recognitionMode = RecognitionMode.alphabet;
+  String? errorMessage;
+  bool isPermissionGranted = false;
+  bool isRunning = false;
+  bool _startPending = false;
+  int _operationGeneration = 0;
+
+  HandLandmarkFrame? get latestFrame => _latestFrame;
+  int get handCount => _latestFrame?.hands.length ?? 0;
+  List<RecognitionPrediction> get recentResults => List.unmodifiable(_recentResults);
+
+  /// The recognized sign to display, or null. Hidden once no hand has been
+  /// visible for [resultHoldDuration], so no prediction is shown without a hand.
+  RecognitionPrediction? get displayedResult {
+    final result = lastResult;
+    final shownAt = _lastResultAt;
+    if (result == null || shownAt == null) return null;
+    final handGone = recognition?.status == 'no_hand_detected' || handCount == 0;
+    if (handGone && DateTime.now().difference(shownAt) > resultHoldDuration) {
+      return null;
+    }
+    return result;
+  }
+
+  void _onRecognition(RecognitionPrediction prediction) {
+    recognition = prediction;
+    if (prediction.status != 'recognized') return;
+    final now = DateTime.now();
+    if (prediction.isNew || lastResult == null) {
+      _recentResults.add(prediction);
+      if (_recentResults.length > _maxRecentResults) _recentResults.removeAt(0);
+    }
+    lastResult = prediction;
+    _lastResultAt = now;
+  }
+
+  void _clearResults() {
+    recognition = null;
+    lastResult = null;
+    _lastResultAt = null;
+    _recentResults.clear();
+  }
+
+  Future<bool> requestCameraPermission() async {
+    final status = await Permission.camera.request();
+    isPermissionGranted = status.isGranted;
+    if (!status.isGranted) {
+      errorMessage = status.isPermanentlyDenied
+          ? 'Camera permission is permanently denied. Enable it in app settings.'
+          : 'Camera permission is required for hand landmark detection.';
+    } else {
+      errorMessage = null;
+    }
+    notifyListeners();
+    return isPermissionGranted;
+  }
+
+  Future<void> start() async {
+    if (isRunning || _startPending) return;
+    _startPending = true;
+    await _landmarkSubscription?.cancel();
+    _landmarkSubscription = _eventChannel.receiveBroadcastStream().listen(
+      (event) {
+        if (event is Map) {
+          _latestFrame = HandLandmarkFrame.fromJson(event);
+          final prediction = _latestFrame!.recognition;
+          if (prediction != null && prediction.mode == recognitionMode.name) {
+            _onRecognition(prediction);
+          }
+          errorMessage = null;
+          notifyListeners();
+        }
+      },
+      onError: (Object error) {
+        errorMessage = error.toString();
+        if (error is PlatformException &&
+            const {
+              'MEDIAPIPE_INIT_ERROR',
+              'CAMERA_BIND_ERROR',
+              'CAMERA_UNAVAILABLE',
+              'CAMERA_PERMISSION_DENIED',
+            }.contains(error.code)) {
+          isRunning = false;
+        }
+        notifyListeners();
+      },
+    );
+
+    final generation = ++_operationGeneration;
+    try {
+      await _methodChannel.invokeMethod<void>('start');
+      if (generation == _operationGeneration) {
+        isRunning = true;
+        errorMessage = null;
+      }
+    } on PlatformException catch (error) {
+      if (generation == _operationGeneration) {
+        errorMessage = error.message ?? error.code;
+      }
+    } finally {
+      _startPending = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> stop() async {
+    if (!isRunning && _landmarkSubscription == null && !_startPending) return;
+    ++_operationGeneration;
+    await _landmarkSubscription?.cancel();
+    _landmarkSubscription = null;
+    try {
+      await _methodChannel.invokeMethod<void>('stop');
+      isRunning = false;
+      _latestFrame = null;
+      _clearResults();
+    } on PlatformException catch (error) {
+      errorMessage = error.message ?? error.code;
+    } finally {
+      notifyListeners();
+    }
+  }
+
+  Future<void> switchCamera() async {
+    try {
+      await _methodChannel.invokeMethod<void>('switchCamera');
+      errorMessage = null;
+    } on PlatformException catch (error) {
+      errorMessage = error.message ?? error.code;
+    }
+    notifyListeners();
+  }
+
+  Future<void> setRecognitionMode(RecognitionMode mode) async {
+    if (mode == recognitionMode) return;
+    final previousMode = recognitionMode;
+    recognitionMode = mode;
+    _clearResults();
+    errorMessage = null;
+    notifyListeners();
+    try {
+      await _methodChannel.invokeMethod<void>('setRecognitionMode', {
+        'mode': mode.name,
+      });
+    } on PlatformException catch (error) {
+      recognitionMode = previousMode;
+      errorMessage = error.message ?? error.code;
+      notifyListeners();
+    }
+  }
+
+  Future<void> clearRecognition() async {
+    _clearResults();
+    errorMessage = null;
+    notifyListeners();
+    try {
+      await _methodChannel.invokeMethod<void>('clearRecognition');
+    } on PlatformException catch (error) {
+      errorMessage = error.message ?? error.code;
+      notifyListeners();
+    }
+  }
+
+  Future<void> openSettings() => openAppSettings();
+
+  @override
+  void dispose() {
+    unawaited(_landmarkSubscription?.cancel());
+    unawaited(_methodChannel.invokeMethod<void>('stop'));
+    super.dispose();
+  }
+}

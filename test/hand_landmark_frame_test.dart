@@ -53,4 +53,42 @@ void main() {
     expect(frame.recognition?.englishLabel, 'thanks');
     expect(frame.recognition?.confidence, 0.81);
   });
+
+  test('parses the v2 native payload without landmark arrays', () {
+    final frame = HandLandmarkFrame.fromJson({
+      'hands': [
+        {'handedness': 'Right', 'handednessScore': 0.93},
+      ],
+      'inferenceTimeMs': 21,
+      'imageWidth': 480,
+      'imageHeight': 640,
+      'timestampMs': 2000,
+      'mirrored': true,
+      'recognition': {
+        'mode': 'alphabet',
+        'status': 'recognized',
+        'urduLabel': 'ب',
+        'englishLabel': 'Bay',
+        'confidence': 0.91,
+        'classIndex': 2,
+        'isNew': true,
+      },
+    });
+
+    expect(frame.hands.single.handedness, 'Right');
+    expect(frame.hands.single.landmarks, isEmpty);
+    expect(frame.recognition?.isNew, isTrue);
+    expect(frame.recognition?.classIndex, 2);
+    expect(frame.recognition?.englishLabel, 'Bay');
+
+    final collecting = RecognitionPrediction.fromJson({
+      'mode': 'word',
+      'status': 'collecting',
+      'elapsedMs': 1250,
+      'collectedFrames': 30,
+    });
+    expect(collecting.isNew, isFalse);
+    expect(collecting.elapsedMs, 1250);
+    expect(collecting.urduLabel, isNull);
+  });
 }

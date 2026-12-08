@@ -1,0 +1,232 @@
+{
+  "feature_schema": "psl-hand-isotropic-v2",
+  "input_shape": [
+    42
+  ],
+  "dtype": "float32",
+  "classes": [
+    {
+      "index": 0,
+      "urdu_label": "ء",
+      "english_label": "Hamza",
+      "kind": "letter"
+    },
+    {
+      "index": 1,
+      "urdu_label": "ا",
+      "english_label": "Alif",
+      "kind": "letter"
+    },
+    {
+      "index": 2,
+      "urdu_label": "ب",
+      "english_label": "Bay",
+      "kind": "letter"
+    },
+    {
+      "index": 3,
+      "urdu_label": "ت",
+      "english_label": "Tay",
+      "kind": "letter"
+    },
+    {
+      "index": 4,
+      "urdu_label": "ث",
+      "english_label": "Say",
+      "kind": "letter"
+    },
+    {
+      "index": 5,
+      "urdu_label": "ج",
+      "english_label": "Jeem",
+      "kind": "letter"
+    },
+    {
+      "index": 6,
+      "urdu_label": "ح",
+      "english_label": "Bari Hay",
+      "kind": "letter"
+    },
+    {
+      "index": 7,
+      "urdu_label": "خ",
+      "english_label": "Khay",
+      "kind": "letter"
+    },
+    {
+      "index": 8,
+      "urdu_label": "د",
+      "english_label": "Daal",
+      "kind": "letter"
+    },
+    {
+      "index": 9,
+      "urdu_label": "ذ",
+      "english_label": "Zaal",
+      "kind": "letter"
+    },
+    {
+      "index": 10,
+      "urdu_label": "ر",
+      "english_label": "Ray",
+      "kind": "letter"
+    },
+    {
+      "index": 11,
+      "urdu_label": "ز",
+      "english_label": "Zay",
+      "kind": "letter"
+    },
+    {
+      "index": 12,
+      "urdu_label": "س",
+      "english_label": "Seen",
+      "kind": "letter"
+    },
+    {
+      "index": 13,
+      "urdu_label": "ش",
+      "english_label": "Sheen",
+      "kind": "letter"
+    },
+    {
+      "index": 14,
+      "urdu_label": "ص",
+      "english_label": "Suad",
+      "kind": "letter"
+    },
+    {
+      "index": 15,
+      "urdu_label": "ض",
+      "english_label": "Zuad",
+      "kind": "letter"
+    },
+    {
+      "index": 16,
+      "urdu_label": "ط",
+      "english_label": "Toay",
+      "kind": "letter"
+    },
+    {
+      "index": 17,
+      "urdu_label": "ظ",
+      "english_label": "Zoay",
+      "kind": "letter"
+    },
+    {
+      "index": 18,
+      "urdu_label": "ع",
+      "english_label": "Ain",
+      "kind": "letter"
+    },
+    {
+      "index": 19,
+      "urdu_label": "غ",
+      "english_label": "Ghain",
+      "kind": "letter"
+    },
+    {
+      "index": 20,
+      "urdu_label": "ف",
+      "english_label": "Fay",
+      "kind": "letter"
+    },
+    {
+      "index": 21,
+      "urdu_label": "ق",
+      "english_label": "Qaaf",
+      "kind": "letter"
+    },
+    {
+      "index": 22,
+      "urdu_label": "ل",
+      "english_label": "Laam",
+      "kind": "letter"
+    },
+    {
+      "index": 23,
+      "urdu_label": "م",
+      "english_label": "Meem",
+      "kind": "letter"
+    },
+    {
+      "index": 24,
+      "urdu_label": "ن",
+      "english_label": "Noon",
+      "kind": "letter"
+    },
+    {
+      "index": 25,
+      "urdu_label": "و",
+      "english_label": "Wao",
+      "kind": "letter"
+    },
+    {
+      "index": 26,
+      "urdu_label": "ٹ",
+      "english_label": "Ttay",
+      "kind": "letter"
+    },
+    {
+      "index": 27,
+      "urdu_label": "پ",
+      "english_label": "Pay",
+      "kind": "letter"
+    },
+    {
+      "index": 28,
+      "urdu_label": "چ",
+      "english_label": "Chay",
+      "kind": "letter"
+    },
+    {
+      "index": 29,
+      "urdu_label": "ڈ",
+      "english_label": "Ddaal",
+      "kind": "letter"
+    },
+    {
+      "index": 30,
+      "urdu_label": "ڑ",
+      "english_label": "Rray",
+      "kind": "letter"
+    },
+    {
+      "index": 31,
+      "urdu_label": "ژ",
+      "english_label": "Zhay",
+      "kind": "letter"
+    },
+    {
+      "index": 32,
+      "urdu_label": "ک",
+      "english_label": "Kaaf",
+      "kind": "letter"
+    },
+    {
+      "index": 33,
+      "urdu_label": "گ",
+      "english_label": "Gaaf",
+      "kind": "letter"
+    },
+    {
+      "index": 34,
+      "urdu_label": "ہ",
+      "english_label": "Choti Hay",
+      "kind": "letter"
+    },
+    {
+      "index": 35,
+      "urdu_label": "ی",
+      "english_label": "Choti Yay",
+      "kind": "letter"
+    },
+    {
+      "index": 36,
+      "urdu_label": "ے",
+      "english_label": "Bari Yay",
+      "kind": "letter"
+    }
+  ],
+  "english_label_note": "Romanized Urdu letter names; see labels/alphabet_english_names.json."
+}

@@ -1,7 +1,13 @@
 {
-  "confidence_threshold": 0.65,
+  "feature_schema": "psl-hand-isotropic-v2",
+  "alphabet_confidence_threshold": 0.7,
+  "word_confidence_threshold": 0.9,
   "alphabet_smoothing_predictions": 3,
-  "inference_interval_ms": 200,
-  "word_minimum_frames": 32,
-  "word_inference_stride": 8
+  "alphabet_unrecognized_after_predictions": 6,
+  "inference_interval_ms": 150,
+  "word_min_segment_ms": 400,
+  "word_max_segment_ms": 6000,
+  "word_end_after_no_hand_ms": 450,
+  "word_min_hand_frames": 6,
+  "result_hold_ms": 2500
 }

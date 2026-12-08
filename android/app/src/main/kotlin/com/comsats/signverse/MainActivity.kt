@@ -32,8 +32,9 @@ class MainActivity : FlutterActivity() {
                         )
                         return@setMethodCallHandler
                     }
-                    view.start()
-                    result.success(null)
+                    view.start { error ->
+                        if (error == null) result.success(null) else result.error(error.code, error.message, null)
+                    }
                 }
                 "stop" -> {
                     view?.stop()
@@ -48,8 +49,9 @@ class MainActivity : FlutterActivity() {
                         )
                         return@setMethodCallHandler
                     }
-                    view.switchCamera()
-                    result.success(null)
+                    view.switchCamera { error ->
+                        if (error == null) result.success(null) else result.error(error.code, error.message, null)
+                    }
                 }
                 "setRecognitionMode" -> {
                     if (view == null) {
@@ -70,7 +72,7 @@ class MainActivity : FlutterActivity() {
                         return@setMethodCallHandler
                     }
                     try {
-                        view.setRecognitionMode(mode)
+                        view.setRecognitionMode(mode, call.argument<Boolean>("sentence") ?: false)
                         result.success(null)
                     } catch (error: IllegalArgumentException) {
                         result.error("INVALID_RECOGNITION_MODE", error.message, null)
@@ -78,6 +80,56 @@ class MainActivity : FlutterActivity() {
                 }
                 "clearRecognition" -> {
                     view?.clearRecognition()
+                    result.success(null)
+                }
+                "startRecording" -> {
+                    if (view == null) {
+                        result.error("CAMERA_VIEW_UNAVAILABLE", "The native camera view has not been created.", null)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        val label = LandmarkRecorder.Label(
+                            kind = call.argument<String>("kind") ?: "",
+                            classIndex = call.argument<Int>("classIndex") ?: -1,
+                            urdu = call.argument<String>("urduLabel") ?: "",
+                            english = call.argument<String>("englishLabel") ?: "",
+                        )
+                        view.startRecording(label)
+                        result.success(view.recordingRoot.absolutePath)
+                    } catch (error: IllegalArgumentException) {
+                        result.error("INVALID_RECORDING_LABEL", error.message, null)
+                    } catch (error: IllegalStateException) {
+                        result.error("RECORDING_UNAVAILABLE", error.message, null)
+                    }
+                }
+                "stopRecording" -> {
+                    if (view == null) {
+                        result.success(null)
+                        return@setMethodCallHandler
+                    }
+                    view.stopRecording { outcome ->
+                        outcome.fold(
+                            onSuccess = { saved ->
+                                result.success(
+                                    saved?.let {
+                                        mapOf(
+                                            "path" to it.file.absolutePath,
+                                            "frames" to it.frames,
+                                            "handFrames" to it.handFrames,
+                                            "durationMs" to it.durationMs,
+                                            "truncated" to it.truncated,
+                                        )
+                                    },
+                                )
+                            },
+                            onFailure = { error ->
+                                result.error("RECORDING_SAVE_ERROR", error.message ?: "Could not save the recording.", null)
+                            },
+                        )
+                    }
+                }
+                "cancelRecording" -> {
+                    view?.cancelRecording()
                     result.success(null)
                 }
                 else -> result.notImplemented()

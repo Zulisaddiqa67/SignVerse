@@ -51,6 +51,7 @@ class HandLandmarkFrame {
     required this.timestampMs,
     required this.mirrored,
     this.recognition,
+    this.recordingFrames,
   });
 
   final List<DetectedHand> hands;
@@ -60,6 +61,9 @@ class HandLandmarkFrame {
   final int timestampMs;
   final bool mirrored;
   final RecognitionPrediction? recognition;
+
+  /// Frames captured so far while a data-collection take is running.
+  final int? recordingFrames;
 
   factory HandLandmarkFrame.fromJson(Map<Object?, Object?> json) {
     final normalized = json.map(
@@ -87,6 +91,7 @@ class HandLandmarkFrame {
               ),
             )
           : null,
+      recordingFrames: (normalized['recordingFrames'] as num?)?.toInt(),
     );
   }
 }
@@ -101,6 +106,13 @@ class RecognitionPrediction {
     this.collectedFrames,
     this.requiredFrames,
     this.message,
+    this.classIndex,
+    this.isNew = false,
+    this.elapsedMs,
+    this.sessionId,
+    this.eventId,
+    this.sentence = false,
+    this.segmentEnd,
   });
 
   final String mode;
@@ -111,6 +123,23 @@ class RecognitionPrediction {
   final int? collectedFrames;
   final int? requiredFrames;
   final String? message;
+  final int? classIndex;
+
+  /// True the first time a stable sign is reported (duplicate suppression is native).
+  final bool isNew;
+
+  /// Word mode: how long the current sign segment has been recorded.
+  final int? elapsedMs;
+
+  /// Native classifier instance; with [eventId] it identifies one recognized sign.
+  final String? sessionId;
+  final int? eventId;
+
+  /// True when produced with sentence-mode timing.
+  final bool sentence;
+
+  /// Word segments: why the segment ended (hands_lowered, held_still, max_length).
+  final String? segmentEnd;
 
   factory RecognitionPrediction.fromJson(Map<String, dynamic> json) {
     return RecognitionPrediction(
@@ -122,6 +151,13 @@ class RecognitionPrediction {
       collectedFrames: (json['collectedFrames'] as num?)?.toInt(),
       requiredFrames: (json['requiredFrames'] as num?)?.toInt(),
       message: json['message'] as String?,
+      classIndex: (json['classIndex'] as num?)?.toInt(),
+      isNew: json['isNew'] as bool? ?? false,
+      elapsedMs: (json['elapsedMs'] as num?)?.toInt(),
+      sessionId: json['sessionId'] as String?,
+      eventId: (json['eventId'] as num?)?.toInt(),
+      sentence: json['sentence'] as bool? ?? false,
+      segmentEnd: json['segmentEnd'] as String?,
     );
   }
 }

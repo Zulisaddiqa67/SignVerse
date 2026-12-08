@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "review_notice": "All templates are draft Urdu/English renderings written for the SignVerse prototype. None has been verified by a PSL expert. They do not claim to follow correct PSL grammar; they only map an ordered sequence of recognized signs to a plausible Urdu and English sentence.",
+  "slot_syntax": {
+    "word:<english_label>": "A recognized word sign, matched by its english_label in word_labels.json.",
+    "spelled": "One fingerspelled word (consecutive alphabet signs). Use {spelled} in the output text."
+  },
+  "templates": [
+    {
+      "id": "my_name_is",
+      "pattern": ["word:my", "word:name", "spelled"],
+      "urdu": "میرا نام {spelled} ہے۔",
+      "english": "My name is {spelled}.",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Copula ہے / 'is' is added; PSL usually has no copula sign."
+    },
+    {
+      "id": "what_is_your_name",
+      "pattern": ["word:your", "word:name", "word:what"],
+      "urdu": "آپ کا نام کیا ہے؟",
+      "english": "What is your name?",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Question word at the end follows Urdu order; confirm the usual PSL order."
+    },
+    {
+      "id": "what_is_your_name_question_first",
+      "pattern": ["word:what", "word:your", "word:name"],
+      "urdu": "آپ کا نام کیا ہے؟",
+      "english": "What is your name?",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Alternative order with the question sign first."
+    },
+    {
+      "id": "i_know",
+      "pattern": ["word:me", "word:know"],
+      "urdu": "میں جانتا ہوں۔",
+      "english": "I know.",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Masculine verb form جانتا comes from the dataset label; a female signer would say جانتی ہوں."
+    },
+    {
+      "id": "do_you_know",
+      "pattern": ["word:you", "word:know", "word:what"],
+      "urdu": "کیا آپ جانتے ہیں؟",
+      "english": "Do you know?",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Interpretation of a trailing question sign as a yes/no question is an assumption."
+    },
+    {
+      "id": "thank_you",
+      "pattern": ["word:thanks"],
+      "urdu": "شکریہ۔",
+      "english": "Thank you.",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Single-sign phrase."
+    },
+    {
+      "id": "my_phone",
+      "pattern": ["word:my", "word:phone"],
+      "urdu": "میرا فون",
+      "english": "My phone",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Noun phrase, not a full sentence."
+    },
+    {
+      "id": "your_phone",
+      "pattern": ["word:your", "word:phone"],
+      "urdu": "آپ کا فون",
+      "english": "Your phone",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Noun phrase, not a full sentence."
+    },
+    {
+      "id": "good",
+      "pattern": ["word:good"],
+      "urdu": "اچھا۔",
+      "english": "Good / OK.",
+      "review_status": "needs_psl_expert_review",
+      "notes": "اچھا can mean 'good' or 'okay' depending on context."
+    },
+    {
+      "id": "you_are_good",
+      "pattern": ["word:you", "word:good"],
+      "urdu": "آپ اچھے ہیں۔",
+      "english": "You are good.",
+      "review_status": "needs_psl_expert_review",
+      "notes": "Could also be a question ('Are you well?') depending on facial expression, which the app does not detect."
+    }
+  ]
+}

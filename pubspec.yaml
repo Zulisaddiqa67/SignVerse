@@ -19,6 +19,7 @@ dependencies:
   firebase_core: ^5.2.0
   firebase_auth: ^7.1.0
   permission_handler: 12.0.1
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
@@ -29,3 +30,7 @@ flutter:
   uses-material-design: true
   assets:
     - ai_model/models/word_labels.json
+    - assets/psl/sentence_templates.json
+    # Same label files the native classifier reads (used by data collection).
+    - android/app/src/main/assets/alphabet_labels.json
+    - android/app/src/main/assets/word_labels.json

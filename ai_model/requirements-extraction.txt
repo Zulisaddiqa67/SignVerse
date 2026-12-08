@@ -1,0 +1,16 @@
+# Dataset inspection + MediaPipe landmark extraction, installed alongside
+# requirements.txt (TensorFlow 2.15.1) in one environment: ai_model\.venv, Python 3.11.
+# Versions match the verified ai_model\.venv (`pip check` clean).
+-r requirements.txt
+pillow==10.4.0
+mediapipe==0.10.14
+
+# mediapipe 0.10.14 leaves these unpinned; their newest releases require
+# NumPy 2, which makes pip backtrack for a very long time.
+jax==0.4.34
+jaxlib==0.4.34
+opencv-contrib-python==4.11.0.86
+scipy==1.17.1
+protobuf==4.25.9
+# TensorFlow 2.15.1 requires ml-dtypes~=0.3.1.
+ml-dtypes==0.3.2

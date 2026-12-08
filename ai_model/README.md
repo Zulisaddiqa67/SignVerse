@@ -1,5 +1,60 @@
 # SignVerse PSL recognition
 
+## Version 2 (current Android models)
+
+The app ships the v2 models from `models/v2/`. The v1 pipeline below is kept unchanged for reference; the previous Android assets are backed up in `models/backup_android_assets_v1/`.
+
+### Reproduce (PowerShell, repository root, `ai_model\.venv`)
+
+```powershell
+$py = "ai_model\.venv\Scripts\python.exe"
+& $py -m ai_model.preprocessing.prepare_dataset_v2        # processed\psl_landmarks_v2.npz
+& $py -m ai_model.training.train_models_v2                # models\v2, evaluation\v2 (~30 min)
+& $py -m ai_model.preprocessing.export_feature_fixtures   # Kotlin test fixtures
+$tests = Get-ChildItem ai_model\tests\test_*.py | ForEach-Object { "ai_model.tests." + $_.BaseName }
+& $py -m unittest @tests
+```
+
+Copy `psl_alphabet_model.tflite`, `psl_word_model.tflite`, `alphabet_labels.json`, `word_labels.json` and `recognition_config.json` from `models\v2` to `android\app\src\main\assets` after retraining. The app refuses assets whose `feature_schema` does not match `PslFeatures.SCHEMA`.
+
+### Feature contract (`preprocessing/psl_features_v2.py`, Kotlin port `PslFeatures.kt`)
+
+- MediaPipe normalized x/y are multiplied by the image width/height (front-camera mirroring undone), giving the same pixel geometry as the OpenPose data.
+- Hand shape: wrist-centred, divided by the largest wrist-to-landmark distance (one scale for both axes); 21 x/y pairs in MediaPipe/OpenPose point order.
+- Alphabet input `[1, 42]`: the right hand, or the mirrored left hand when no right hand is visible.
+- Word input `[1, 32, 92]`: one sign segment (hands up → hands down), resampled over real time (frame index / timestamp) to 32 steps; per step right and left presence + shape + wrist displacement, and the right-minus-left wrist offset. A sign made only with the left hand is mirrored.
+- `PslFeaturesTest.kt` checks the Kotlin code against Python output on real dataset hands.
+
+### Results (held-out recordings only; `evaluation/v2/evaluation_report.json`)
+
+Round-robin cross-validation grouped by recording (no recording is ever in both training and evaluation data).
+
+| Alphabet (19 classes with ≥2 recordings; 49 recordings, 1,123 frames) | Frame acc. | Macro P / R / F1 | Recording acc. |
+|---|---|---|---|
+| v1 features, MLP | 0.845 | 0.799 / 0.835 / 0.810 | 0.898 |
+| **v2 features + augmentation, MLP (deployed)** | **0.866** | **0.864 / 0.865 / 0.831** | **0.898** |
+| v2 + augmentation, SVM (RBF) | 0.865 | 0.821 / 0.870 / 0.837 | 0.918 |
+| v2 + augmentation, random forest | 0.745 | 0.758 / 0.718 / 0.720 | 0.816 |
+
+On the v1 fixed split (same 19 test recordings) the deployed configuration scores 0.930 frame / 0.895 recording accuracy, versus 0.632 recording accuracy for v1. v2 trained on the v1 train + validation recordings (v1 used validation only for monitoring), so part of the gain comes from 8 more training recordings. ش and ی are not recognized on held-out data (F1 0.00 and 0.08).
+
+| Words (5 classes with ≥2 recordings; 11 recordings) | Recording acc. |
+|---|---|
+| v1 model and features | 0.727 (8/11) |
+| **v2 temporal CNN + augmentation (deployed)** | **0.909 (10/11)** |
+| v2 static mean hand shape, logistic regression | 1.000 (11/11) |
+
+The static baseline matching the temporal model means the dataset does not show that motion improves accuracy for these 5 words. Confusion matrices: `evaluation/v2/*_confusion_matrix.{csv,png}`.
+
+Thresholds (`recognition_config.json`): alphabet 0.70 (held-out frames: 92.7% accuracy on accepted predictions, 91.6% coverage); word 0.90, fixed and uncalibrated, because the word model gave its one held-out error with 0.99 confidence.
+
+### v2 limitations
+
+- 18 of 37 letters and 7 of 12 words have a single recording and cannot be evaluated at all.
+- All training data is OpenPose from one dataset; accuracy with live MediaPipe on a phone has not been measured.
+- The word model is overconfident; a gesture outside the 12 words can still produce a confident wrong word.
+- Word mode recognizes one isolated sign per segment, not continuous signing.
+
 This pipeline trains separate PSL alphabet and isolated-word classifiers from the verified OpenPose landmark recordings. It does not recognize continuous sentences.
 
 ## Dataset and label verification

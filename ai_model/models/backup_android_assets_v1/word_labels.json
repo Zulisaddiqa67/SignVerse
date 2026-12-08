@@ -1,0 +1,59 @@
+{
+  "classes": [
+    {
+      "urdu_label": "آپ",
+      "english_label": "you"
+    },
+    {
+      "urdu_label": "آپ کا",
+      "english_label": "your"
+    },
+    {
+      "urdu_label": "اچھا",
+      "english_label": "good"
+    },
+    {
+      "urdu_label": "جانتا",
+      "english_label": "know"
+    },
+    {
+      "urdu_label": "شکریہ",
+      "english_label": "thanks"
+    },
+    {
+      "urdu_label": "فون",
+      "english_label": "phone"
+    },
+    {
+      "urdu_label": "میرا",
+      "english_label": "my"
+    },
+    {
+      "urdu_label": "میں",
+      "english_label": "me"
+    },
+    {
+      "urdu_label": "نام",
+      "english_label": "name"
+    },
+    {
+      "urdu_label": "کم",
+      "english_label": "little"
+    },
+    {
+      "urdu_label": "کيا",
+      "english_label": "what"
+    },
+    {
+      "urdu_label": "کھانا",
+      "english_label": "eat"
+    }
+  ],
+  "input_shape": [
+    32,
+    92
+  ],
+  "dtype": "float32",
+  "feature_schema": "preprocessing/feature_schema.json",
+  "task": "isolated word classification; not continuous sentence recognition"
+}
