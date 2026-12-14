@@ -3,8 +3,10 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  firebase_auth
   firebase_core
+  cloud_firestore
+  firebase_auth
+  flutter_tts
   speech_to_text_windows
 )
 

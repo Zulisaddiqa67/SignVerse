@@ -12,6 +12,7 @@ class PreferencesService {
   static const _userName = 'user_name';
   static const _rememberedEmail = 'remembered_email';
   static const _verificationEmailSentAt = 'verification_email_sent_at';
+  static const _featurePreferences = 'feature_preferences';
 
   Future<bool> isOnboardingComplete() async {
     final prefs = await SharedPreferences.getInstance();
@@ -41,6 +42,19 @@ class PreferencesService {
   Future<void> setProfileKey(String key) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_profile, key);
+  }
+
+  Future<Map<String, dynamic>?> getFeaturePreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_featurePreferences);
+    if (raw == null) return null;
+    final decoded = jsonDecode(raw);
+    return decoded is Map ? Map<String, dynamic>.from(decoded) : null;
+  }
+
+  Future<void> setFeaturePreferences(Map<String, dynamic> preferences) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_featurePreferences, jsonEncode(preferences));
   }
 
   Future<Set<String>> getFavoritePhraseIds() async {

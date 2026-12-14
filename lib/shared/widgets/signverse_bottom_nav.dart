@@ -5,36 +5,165 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants/route_names.dart';
 import '../../core/theme/app_colors.dart';
+import '../../models/communication_profile.dart';
+
+import 'package:provider/provider.dart';
+
+import '../../services/app_state.dart';
 
 class SignVerseBottomNav extends StatelessWidget {
   const SignVerseBottomNav({super.key, required this.currentIndex});
 
   final int currentIndex;
 
-  static const _items = [
-    (Icons.home_outlined, Icons.home_rounded, 'Home', RouteNames.home),
-    (
-      Icons.chat_bubble_outline,
-      Icons.chat_bubble_rounded,
-      'Chat',
-      RouteNames.chat,
-    ),
-    (
-      Icons.format_quote_outlined,
-      Icons.format_quote_rounded,
-      'Phrases',
-      RouteNames.phrases,
-    ),
-    (
-      Icons.notifications_outlined,
-      Icons.notifications_rounded,
-      'Alerts',
-      RouteNames.alerts,
-    ),
-  ];
+  static List<BottomNavItem> itemsFor(
+    CommunicationProfile profile,
+    UserFeatureConfig config,
+  ) {
+    final items = <BottomNavItem>[
+      const BottomNavItem(
+        Icons.home_outlined,
+        Icons.home_rounded,
+        'Home',
+        RouteNames.home,
+      ),
+    ];
+
+    switch (profile) {
+      case CommunicationProfile.deaf:
+        if (config.signRecognition) {
+          items.add(
+            const BottomNavItem(
+              Icons.sign_language_rounded,
+              Icons.sign_language_rounded,
+              'Sign',
+              RouteNames.signRecognitionCamera,
+            ),
+          );
+        }
+        if (config.chat) {
+          items.add(
+            const BottomNavItem(
+              Icons.chat_bubble_outline,
+              Icons.chat_bubble_rounded,
+              'Chat',
+              RouteNames.chat,
+            ),
+          );
+        }
+        break;
+      case CommunicationProfile.nonSpeaking:
+        if (config.textToSpeech) {
+          items.add(
+            const BottomNavItem(
+              Icons.keyboard_rounded,
+              Icons.keyboard_rounded,
+              'Communicate',
+              RouteNames.typeToSpeech,
+            ),
+          );
+        }
+        if (config.quickPhrases) {
+          items.add(
+            const BottomNavItem(
+              Icons.format_quote_outlined,
+              Icons.format_quote_rounded,
+              'Phrases',
+              RouteNames.phrases,
+            ),
+          );
+        }
+        break;
+      case CommunicationProfile.deafNonSpeaking:
+        if (config.chat) {
+          items.add(
+            const BottomNavItem(
+              Icons.chat_bubble_outline,
+              Icons.chat_bubble_rounded,
+              'Chat',
+              RouteNames.chat,
+            ),
+          );
+        }
+        if (config.quickPhrases) {
+          items.add(
+            const BottomNavItem(
+              Icons.format_quote_outlined,
+              Icons.format_quote_rounded,
+              'Phrases',
+              RouteNames.phrases,
+            ),
+          );
+        }
+        break;
+      case CommunicationProfile.hearing:
+        if (config.speechToText) {
+          items.add(
+            const BottomNavItem(
+              Icons.mic_rounded,
+              Icons.mic_rounded,
+              'Speech',
+              RouteNames.speechToText,
+            ),
+          );
+        } else {
+          items.add(
+            const BottomNavItem(
+              Icons.podcasts_rounded,
+              Icons.podcasts_rounded,
+              'Two-Way',
+              RouteNames.communicationSession,
+            ),
+          );
+        }
+        if (config.signRecognition) {
+          items.add(
+            const BottomNavItem(
+              Icons.sign_language_rounded,
+              Icons.sign_language_rounded,
+              'Sign',
+              RouteNames.signRecognitionCamera,
+            ),
+          );
+        }
+        break;
+    }
+
+    if (items.length < 3) {
+      items.add(
+        const BottomNavItem(
+          Icons.podcasts_rounded,
+          Icons.podcasts_rounded,
+          'Two-Way',
+          RouteNames.communicationSession,
+        ),
+      );
+    }
+    items.add(
+      const BottomNavItem(
+        Icons.notifications_outlined,
+        Icons.notifications_rounded,
+        'Alerts',
+        RouteNames.alerts,
+      ),
+    );
+    return items;
+  }
 
   @override
   Widget build(BuildContext context) {
+    CommunicationProfile profile = CommunicationProfile.deafNonSpeaking;
+    UserFeatureConfig config = UserFeatureConfig.forProfile(
+      CommunicationProfile.deafNonSpeaking,
+    );
+    try {
+      final appState = context.watch<AppState>();
+      profile = appState.profile;
+      config = appState.featureConfig;
+    } catch (_) {
+      // Standalone navigation remains available in tests and isolated widgets.
+    }
+    final items = itemsFor(profile, config);
     return SafeArea(
       minimum: const EdgeInsets.fromLTRB(16, 12, 16, 10),
       child: SizedBox(
@@ -76,11 +205,11 @@ class SignVerseBottomNav extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      _buildItem(context, 0),
-                      _buildItem(context, 1),
+                      _buildItem(context, items, 0),
+                      _buildItem(context, items, 1),
                       const Expanded(child: SizedBox()),
-                      _buildItem(context, 2),
-                      _buildItem(context, 3),
+                      _buildItem(context, items, 2),
+                      _buildItem(context, items, 3),
                     ],
                   ),
                 ),
@@ -98,19 +227,20 @@ class SignVerseBottomNav extends StatelessWidget {
     );
   }
 
-  Widget _buildItem(BuildContext context, int itemIndex) {
-    final item = _items[itemIndex];
-    final selected =
-        currentIndex == itemIndex ||
-        (itemIndex == 2 && currentIndex == 3) ||
-        (itemIndex == 3 && currentIndex == 4);
+  Widget _buildItem(
+    BuildContext context,
+    List<BottomNavItem> items,
+    int itemIndex,
+  ) {
+    final item = items[itemIndex];
+    final selected = currentIndex == itemIndex;
     return Expanded(
       child: Semantics(
         button: true,
         selected: selected,
-        label: item.$3,
+        label: item.label,
         child: InkWell(
-          onTap: () => context.go(item.$4),
+          onTap: () => context.go(item.route),
           borderRadius: BorderRadius.circular(20),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
@@ -140,7 +270,7 @@ class SignVerseBottomNav extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  selected ? item.$2 : item.$1,
+                  selected ? item.activeIcon : item.icon,
                   color: selected
                       ? AppColors.deepPurple
                       : AppColors.secondaryText,
@@ -148,7 +278,7 @@ class SignVerseBottomNav extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  item.$3,
+                  item.label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
@@ -166,6 +296,15 @@ class SignVerseBottomNav extends StatelessWidget {
       ),
     );
   }
+}
+
+class BottomNavItem {
+  const BottomNavItem(this.icon, this.activeIcon, this.label, this.route);
+
+  final IconData icon;
+  final IconData activeIcon;
+  final String label;
+  final String route;
 }
 
 class _SosNavButton extends StatelessWidget {

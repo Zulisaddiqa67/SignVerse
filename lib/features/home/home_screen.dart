@@ -4,13 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:speech_to_text/speech_recognition_error.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../core/constants/route_names.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/communication_profile.dart';
 import '../../services/app_state.dart';
+import '../../services/speech_recognition_service.dart';
 import '../../shared/widgets/glass_card.dart';
 import '../../shared/widgets/glass_icon_button.dart';
 import '../../shared/widgets/robot_mascot.dart';
@@ -71,11 +70,17 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 22),
                   _WelcomeBanner(userName: appState.userName, profile: profile),
                   const SizedBox(height: 16),
-                  const _VoiceCaptureCard(),
+                  _PersonalizedShortcuts(appState: appState),
+                  if (appState.featureConfig.speechToText)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 14),
+                      child: _VoiceCaptureCard(),
+                    ),
                   const SizedBox(height: 14),
-                  _WearableSafetyCard(
-                    onTap: () => context.push(RouteNames.smartwatchDashboard),
-                  ),
+                  if (appState.featureConfig.smartwatch)
+                    _WearableSafetyCard(
+                      onTap: () => context.push(RouteNames.smartwatchDashboard),
+                    ),
                 ],
               ),
             ),
@@ -85,6 +90,137 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PersonalizedShortcuts extends StatelessWidget {
+  const _PersonalizedShortcuts({required this.appState});
+
+  final AppState appState;
+
+  @override
+  Widget build(BuildContext context) {
+    final config = appState.featureConfig;
+    final shortcuts = <_HomeShortcut>[
+      if (config.signRecognition)
+        _HomeShortcut(
+          'Sign Recognition',
+          Icons.sign_language_rounded,
+          RouteNames.signRecognitionCamera,
+        ),
+      if (config.textToSign)
+        _HomeShortcut(
+          'Text-to-Sign Avatar',
+          Icons.accessibility_new_rounded,
+          RouteNames.avatar,
+        ),
+      if (config.textToSpeech)
+        _HomeShortcut(
+          'Text to Speak',
+          Icons.volume_up_rounded,
+          RouteNames.typeToSpeech,
+        ),
+      if (config.speechToText)
+        _HomeShortcut(
+          'Speech to Text',
+          Icons.mic_rounded,
+          RouteNames.speechToText,
+        ),
+      if (config.quickPhrases)
+        _HomeShortcut(
+          'Quick Phrases',
+          Icons.format_quote_rounded,
+          RouteNames.phrases,
+        ),
+      if (config.twoWayCommunication)
+        _HomeShortcut(
+          'Two-way Communication',
+          Icons.podcasts_rounded,
+          RouteNames.communicationSession,
+        ),
+      _HomeShortcut(
+        'Translation',
+        Icons.translate_rounded,
+        RouteNames.translationHome,
+        subtitle: 'English ↔ Urdu',
+      ),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final twoColumns = constraints.maxWidth >= 360;
+        return Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: shortcuts
+              .map(
+                (shortcut) => SizedBox(
+                  width: twoColumns
+                      ? (constraints.maxWidth - 12) / 2
+                      : constraints.maxWidth,
+                  child: GlassCard(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 13,
+                    ),
+                    borderRadius: 20,
+                    accentColor: AppColors.primaryLavender,
+                    onTap: () => context.push(shortcut.route),
+                    child: Row(
+                      children: [
+                        Icon(
+                          shortcut.icon,
+                          color: AppColors.deepPurple,
+                          size: 22,
+                        ),
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                shortcut.title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(
+                                      color: AppColors.darkText,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 13,
+                                    ),
+                              ),
+                              if (shortcut.subtitle != null)
+                                Text(
+                                  shortcut.subtitle!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.labelSmall
+                                      ?.copyWith(
+                                        color: AppColors.secondaryText,
+                                      ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+              .toList(),
+        );
+      },
+    );
+  }
+}
+
+class _HomeShortcut {
+  const _HomeShortcut(this.title, this.icon, this.route, {this.subtitle});
+
+  final String title;
+  final IconData icon;
+  final String route;
+  final String? subtitle;
 }
 
 class _WelcomeBanner extends StatelessWidget {
@@ -356,14 +492,15 @@ class _VoiceCaptureCard extends StatefulWidget {
 
 class _VoiceCaptureCardState extends State<_VoiceCaptureCard>
     with SingleTickerProviderStateMixin {
-  final stt.SpeechToText _speech = stt.SpeechToText();
+  final SpeechRecognitionService _speech = SpeechRecognitionService();
   late final AnimationController _waveController;
-  bool _speechInitialized = false;
-  bool _isListening = false;
-  bool _isStarting = false;
-  String _transcript = '';
+  SpeechInputState _lastSpeechState = SpeechInputState.idle;
   String _statusText = 'Tap the microphone and start speaking';
-  double _soundLevel = 0;
+
+  bool get _isListening => _speech.isListening;
+  bool get _isStarting => _speech.isBusy;
+  String get _transcript => _speech.transcript;
+  double get _soundLevel => _speech.soundLevel;
 
   @override
   void initState() {
@@ -372,120 +509,37 @@ class _VoiceCaptureCardState extends State<_VoiceCaptureCard>
       vsync: this,
       duration: const Duration(milliseconds: 1400),
     )..repeat();
+    _speech.addListener(_onSpeechChanged);
   }
 
   @override
   void dispose() {
     _waveController.dispose();
-    if (_speech.isListening) {
-      _speech.cancel();
-    }
+    _speech.removeListener(_onSpeechChanged);
+    _speech.dispose();
     super.dispose();
   }
 
-  Future<void> _toggleListening() async {
-    if (_isStarting) return;
-    if (_speech.isListening) {
-      await _speech.stop();
-      if (mounted) {
-        setState(() {
-          _isListening = false;
-          _statusText = _transcript.isEmpty
+  void _onSpeechChanged() {
+    if (!mounted) return;
+    final state = _speech.state;
+    final changed = state != _lastSpeechState;
+    _lastSpeechState = state;
+    setState(() {
+      _statusText = switch (state) {
+        SpeechInputState.starting => 'Getting the microphone ready…',
+        SpeechInputState.listening => 'Listening now — speak naturally',
+        SpeechInputState.processing => 'Processing speech…',
+        SpeechInputState.error => 'Speech recognition stopped',
+        _ =>
+          _transcript.isEmpty
               ? 'Tap the microphone and start speaking'
-              : 'Tap to speak another message';
-        });
-      }
-      return;
-    }
-
-    setState(() {
-      _isStarting = true;
-      _transcript = '';
-      _statusText = 'Getting the microphone ready…';
+              : 'Tap to speak another message',
+      };
     });
-
-    try {
-      if (!_speechInitialized) {
-        final available = await _speech.initialize(
-          onStatus: _onSpeechStatus,
-          onError: _onSpeechError,
-        );
-        if (!mounted) return;
-        if (!available) {
-          setState(() {
-            _isStarting = false;
-            _statusText = 'Speech recognition is unavailable on this device';
-          });
-          _showMessage(
-            'Speech recognition is unavailable. Check your device speech services and microphone permission.',
-          );
-          return;
-        }
-        _speechInitialized = true;
-      }
-
-      await _speech.listen(
-        onResult: (result) {
-          if (!mounted) return;
-          setState(() => _transcript = result.recognizedWords);
-        },
-        onSoundLevelChange: (level) {
-          if (!mounted) return;
-          setState(() => _soundLevel = level);
-        },
-        listenOptions: stt.SpeechListenOptions(
-          partialResults: true,
-          cancelOnError: true,
-          listenMode: stt.ListenMode.dictation,
-        ),
-      );
-      if (mounted) {
-        setState(() {
-          _isStarting = false;
-          _isListening = _speech.isListening;
-          _statusText = _isListening
-              ? 'Listening now — speak naturally'
-              : 'Tap the microphone and start speaking';
-        });
-      }
-    } on Exception catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _isStarting = false;
-        _isListening = false;
-        _statusText = 'Could not start speech recognition';
-      });
-      _showMessage('Could not start speech recognition: $error');
+    if (changed && state == SpeechInputState.error) {
+      _showMessage(_speech.errorMessage ?? 'Speech recognition failed.');
     }
-  }
-
-  void _onSpeechStatus(String status) {
-    if (!mounted) return;
-    if (status == 'listening') {
-      setState(() {
-        _isListening = true;
-        _isStarting = false;
-        _statusText = 'Listening now — speak naturally';
-      });
-    } else if (status == 'done' || status == 'notListening') {
-      setState(() {
-        _isListening = false;
-        _isStarting = false;
-        _statusText = _transcript.isEmpty
-            ? 'Tap the microphone and start speaking'
-            : 'Tap to speak another message';
-      });
-    }
-  }
-
-  void _onSpeechError(SpeechRecognitionError error) {
-    if (!mounted) return;
-    setState(() {
-      _isListening = false;
-      _isStarting = false;
-      _statusText = 'Speech recognition stopped';
-    });
-    _showMessage('Speech recognition error: ${error.errorMsg}');
   }
 
   void _showMessage(String message) {
@@ -640,7 +694,7 @@ class _VoiceCaptureCardState extends State<_VoiceCaptureCard>
             child: _SpeakButton(
               isListening: _isListening,
               isStarting: _isStarting,
-              onPressed: _toggleListening,
+              onPressed: _speech.toggle,
             ),
           ),
           const SizedBox(height: 3),

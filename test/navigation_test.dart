@@ -8,6 +8,8 @@ import 'package:signverse/features/home/home_screen.dart';
 import 'package:signverse/features/alerts/alerts_screen.dart';
 import 'package:signverse/features/chat/chat_screen.dart';
 import 'package:signverse/features/quick_phrases/quick_phrases_screen.dart';
+import 'package:signverse/features/translation/translation_screens.dart';
+import 'package:signverse/models/communication_profile.dart';
 import 'package:signverse/services/app_state.dart';
 import 'package:signverse/services/preferences_service.dart';
 import 'package:signverse/shared/widgets/signverse_bottom_nav.dart';
@@ -31,13 +33,70 @@ void main() {
 
       expect(find.text('Speak with SIGNVERSE'), findsOneWidget);
       expect(find.text('Wearable Safety'), findsOneWidget);
-      expect(find.text('Two-way Communication'), findsNothing);
-      expect(find.text('Sign Recognition'), findsNothing);
+      expect(find.text('Two-way Communication'), findsOneWidget);
       final homeLayoutException = tester.takeException();
       expect(homeLayoutException, isNull, reason: 'Compact Home layout');
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 2));
+    },
+  );
+
+  testWidgets(
+    'Translation shortcut is visible and opens the module for every profile',
+    (tester) async {
+      for (final profile in CommunicationProfile.values) {
+        final appState = AppState(PreferencesService())
+          ..profile = profile
+          ..featureConfig = UserFeatureConfig.forProfile(profile);
+        final router = GoRouter(
+          initialLocation: RouteNames.home,
+          routes: [
+            GoRoute(
+              path: RouteNames.home,
+              builder: (_, _) => const Scaffold(body: HomeScreen()),
+            ),
+            GoRoute(
+              path: RouteNames.translationHome,
+              builder: (_, _) => const Scaffold(body: TranslationHomeScreen()),
+            ),
+          ],
+        );
+
+        await tester.pumpWidget(
+          ChangeNotifierProvider.value(
+            value: appState,
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 700));
+
+        expect(find.text('Translation'), findsOneWidget, reason: profile.name);
+        expect(
+          find.text('English ↔ Urdu'),
+          findsOneWidget,
+          reason: profile.name,
+        );
+
+        await tester.ensureVisible(find.byIcon(Icons.translate_rounded));
+        await tester.pump(const Duration(milliseconds: 700));
+        final translationCard = find.ancestor(
+          of: find.byIcon(Icons.translate_rounded),
+          matching: find.byType(InkWell),
+        );
+        await tester.tap(translationCard);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 700));
+        expect(
+          find.text('Translate between English and Urdu.'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(seconds: 2));
+        router.dispose();
+      }
     },
   );
 
@@ -54,13 +113,14 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 700));
     expect(find.text('Two-way Communication'), findsOneWidget);
-    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.scrollUntilVisible(
+      find.text('Type to Speak'),
+      300,
+      scrollable: find.byType(Scrollable),
+    );
     await tester.pump(const Duration(milliseconds: 700));
     expect(find.text('Type to Speak'), findsOneWidget);
-    await tester.drag(find.byType(ListView), const Offset(0, -300));
     await tester.pump(const Duration(milliseconds: 700));
-    expect(find.text('Sign Recognition'), findsOneWidget);
-    expect(find.text('3D Sign Avatar'), findsOneWidget);
     expect(tester.takeException(), isNull, reason: 'Chat compact layout');
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 2));

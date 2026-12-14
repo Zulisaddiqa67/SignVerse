@@ -15,6 +15,7 @@ import '../../shared/widgets/phrase_card.dart';
 import '../../shared/widgets/settings_widgets.dart';
 import '../../shared/widgets/signverse_logo.dart';
 import '../../shared/widgets/signverse_search_field.dart';
+import '../../shared/widgets/speech_playback.dart';
 
 class QuickPhrasesScreen extends StatefulWidget {
   const QuickPhrasesScreen({super.key});
@@ -23,7 +24,8 @@ class QuickPhrasesScreen extends StatefulWidget {
   State<QuickPhrasesScreen> createState() => _QuickPhrasesScreenState();
 }
 
-class _QuickPhrasesScreenState extends State<QuickPhrasesScreen> {
+class _QuickPhrasesScreenState extends State<QuickPhrasesScreen>
+    with SpeechPlayback {
   final _searchController = TextEditingController();
   PhraseCategory _selectedCategory = PhraseCategory.greetings;
   String? _expandedPhraseId = 'thank_you';
@@ -46,20 +48,16 @@ class _QuickPhrasesScreenState extends State<QuickPhrasesScreen> {
     }).toList();
   }
 
-  void _showSpeakNotice(String phrase) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Row(
-          children: [
-            const Icon(Icons.info_outline, color: Colors.white),
-            const SizedBox(width: 10),
-            Expanded(child: Text('TTS not connected. Would speak: "$phrase"')),
-          ],
-        ),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
-    );
+  String? _spokenPhraseId;
+
+  /// Speaks the phrase, or stops it if it is the one being spoken.
+  void _speakPhrase(Phrase phrase) {
+    if (isSpeaking && _spokenPhraseId == phrase.id) {
+      stopSpeaking();
+      return;
+    }
+    _spokenPhraseId = phrase.id;
+    speakText(phrase.title);
   }
 
   @override
@@ -160,7 +158,7 @@ class _QuickPhrasesScreenState extends State<QuickPhrasesScreen> {
                       _expandedPhraseId = expanded ? null : phrase.id;
                     }),
                     onFavoriteToggle: () => appState.toggleFavorite(phrase.id),
-                    onSpeak: () => _showSpeakNotice(phrase.title),
+                    onSpeak: () => _speakPhrase(phrase),
                     onShowAvatar: () => context.push(
                       RouteNames.avatarPlayback,
                       extra: phrase.title,

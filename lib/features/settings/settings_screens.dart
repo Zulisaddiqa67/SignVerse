@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/route_names.dart';
+import '../../models/communication_profile.dart';
 import '../../services/app_state.dart';
 import '../../shared/widgets/secondary_page.dart';
 import '../../shared/widgets/settings_widgets.dart';
@@ -122,9 +125,81 @@ class CommunicationPreferencesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appState = context.watch<AppState>();
+    final config = appState.featureConfig;
     return SecondaryPage(
-      title: 'Communication Preferences',
+      title: 'Personalize My Experience',
       children: [
+        Text('Profile', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        ...CommunicationProfile.values.map(
+          (profile) => RadioListTile<CommunicationProfile>(
+            value: profile,
+            groupValue: appState.profile,
+            title: Text(profile.label),
+            subtitle: Text(profile.description),
+            onChanged: appState.profileSaving
+                ? null
+                : (value) {
+                    if (value != null) {
+                      unawaited(
+                        _saveCommunicationProfile(context, appState, value),
+                      );
+                    }
+                  },
+          ),
+        ),
+        const SizedBox(height: 12),
+        _modulePreference(
+          context,
+          appState,
+          'Sign Recognition',
+          'signRecognition',
+          config.signRecognition,
+        ),
+        _modulePreference(
+          context,
+          appState,
+          'Text-to-Sign Avatar',
+          'textToSign',
+          config.textToSign,
+        ),
+        _modulePreference(
+          context,
+          appState,
+          'Text-to-Speech',
+          'textToSpeech',
+          config.textToSpeech,
+        ),
+        _modulePreference(
+          context,
+          appState,
+          'Speech-to-Text',
+          'speechToText',
+          config.speechToText,
+        ),
+        _modulePreference(
+          context,
+          appState,
+          'Quick Phrases',
+          'quickPhrases',
+          config.quickPhrases,
+        ),
+        _modulePreference(
+          context,
+          appState,
+          'Two-Way Communication',
+          'twoWayCommunication',
+          config.twoWayCommunication,
+        ),
+        _modulePreference(
+          context,
+          appState,
+          'Smartwatch',
+          'smartwatch',
+          config.smartwatch,
+        ),
+        const SizedBox(height: 12),
         ElevatedButton(
           onPressed: () => context.push(RouteNames.profileSelection),
           child: const Text('Change communication profile'),
@@ -140,6 +215,64 @@ class CommunicationPreferencesScreen extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+Widget _modulePreference(
+  BuildContext context,
+  AppState appState,
+  String label,
+  String module,
+  bool value,
+) {
+  final canChange =
+      !appState.profileSaving &&
+      UserFeatureConfig.isOptionalModule(appState.profile, module);
+  return SwitchListTile(
+    title: Text(label),
+    value: value,
+    onChanged: canChange
+        ? (selected) => unawaited(
+            _saveModulePreference(context, appState, module, selected),
+          )
+        : null,
+  );
+}
+
+Future<void> _saveModulePreference(
+  BuildContext context,
+  AppState appState,
+  String module,
+  bool value,
+) async {
+  try {
+    await appState.setFeaturePreference(module, value);
+  } catch (error) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('Could not save $module: $error')),
+        );
+    }
+  }
+}
+
+Future<void> _saveCommunicationProfile(
+  BuildContext context,
+  AppState appState,
+  CommunicationProfile profile,
+) async {
+  try {
+    await appState.updateProfile(profile);
+  } catch (error) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('Could not save profile: $error')),
+        );
+    }
   }
 }
 

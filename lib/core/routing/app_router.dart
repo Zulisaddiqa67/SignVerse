@@ -20,6 +20,8 @@ import '../../features/sign_recognition/sign_screens.dart';
 import '../../features/smartwatch/smartwatch_screens.dart';
 import '../../features/translation/translation_screens.dart';
 import '../../services/app_state.dart';
+import '../../services/speech_recognition_service.dart';
+import '../../services/translation_history_service.dart';
 import '../constants/route_names.dart';
 
 GoRouter createAppRouter(AppState appState) {
@@ -123,6 +125,10 @@ GoRouter createAppRouter(AppState appState) {
           GoRoute(path: RouteNames.home, builder: (_, _) => const HomeScreen()),
           GoRoute(path: RouteNames.chat, builder: (_, _) => const ChatScreen()),
           GoRoute(
+            path: RouteNames.communicationSession,
+            builder: (_, _) => const CommunicationSessionScreen(),
+          ),
+          GoRoute(
             path: RouteNames.phrases,
             builder: (_, _) => const QuickPhrasesScreen(),
           ),
@@ -146,17 +152,21 @@ GoRouter createAppRouter(AppState appState) {
       _simple(RouteNames.help, const HelpScreen()),
 
       _simple(RouteNames.speechToText, const SpeechToTextScreen()),
-      _simple(RouteNames.speechToTextLive, const SpeechToTextLiveScreen()),
+      GoRoute(
+        path: RouteNames.speechToTextLive,
+        builder: (_, state) {
+          final extra = state.extra;
+          return SpeechToTextLiveScreen(
+            speech: extra is SpeechRecognitionService ? extra : null,
+          );
+        },
+      ),
       _simple(RouteNames.speechToAvatar, const SpeechToAvatarScreen()),
       _simple(RouteNames.typeToSpeech, const TypeToSpeechScreen()),
       GoRoute(
         path: RouteNames.typeToSpeechResult,
         builder: (_, state) =>
             TypeToSpeechResultScreen(message: state.extra as String? ?? ''),
-      ),
-      _simple(
-        RouteNames.communicationSession,
-        const CommunicationSessionScreen(),
       ),
       _simple(
         RouteNames.communicationHistory,
@@ -206,11 +216,19 @@ GoRouter createAppRouter(AppState appState) {
       _simple(RouteNames.phraseCategories, const PhraseCategoriesScreen()),
 
       _simple(RouteNames.translationHome, const TranslationHomeScreen()),
-      _simple(RouteNames.languageSelection, const LanguageSelectionScreen()),
+      GoRoute(
+        path: RouteNames.languageSelection,
+        builder: (_, state) => LanguageSelectionScreen(
+          languages: state.extra is List<String>
+              ? state.extra! as List<String>
+              : const ['English', 'Urdu', 'Arabic', 'Spanish', 'French'],
+        ),
+      ),
       GoRoute(
         path: RouteNames.translationResults,
-        builder: (_, state) =>
-            TranslationResultsScreen(sourceText: state.extra as String? ?? ''),
+        builder: (_, state) => TranslationResultsScreen(
+          entry: state.extra as TranslationHistoryEntry,
+        ),
       ),
       _simple(RouteNames.translationHistory, const TranslationHistoryScreen()),
 

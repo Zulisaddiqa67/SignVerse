@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
@@ -94,6 +97,7 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future<void>.delayed(const Duration(milliseconds: 1800));
     await appState.ready;
     if (!mounted) return;
+    final startupMessage = appState.startupError ?? appState.profileLoadError;
     if (appState.loggedIn && !appState.canAccessApp) {
       context.go(RouteNames.emailVerification);
     } else if (appState.loggedIn) {
@@ -107,6 +111,10 @@ class _SplashScreenState extends State<SplashScreen> {
     } else {
       context.go(RouteNames.welcome);
     }
+    if (startupMessage != null && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(startupMessage)));
+    }
   }
 
   @override
@@ -114,27 +122,44 @@ class _SplashScreenState extends State<SplashScreen> {
     return AnimatedBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const SignVerseLogo(compact: false, animate: false),
-              const SizedBox(height: 24),
-              Text(
-                'Assistive communication for everyone',
-                style: Theme.of(context).textTheme.bodyLarge
-                    ?.copyWith(color: AppColors.secondaryText),
-              ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.1, end: 0),
-              const SizedBox(height: 32),
-              const SizedBox(
-                width: 36,
-                height: 36,
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
-                  color: AppColors.primaryLavender,
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SignVerseLogo(
+                        compact: constraints.maxWidth < 420,
+                        animate: false,
+                      ),
+                      const SizedBox(height: 24),
+                      Text(
+                            'Assistive communication for everyone',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(color: AppColors.secondaryText),
+                          )
+                          .animate()
+                          .fadeIn(delay: 300.ms)
+                          .slideY(begin: 0.1, end: 0),
+                      const SizedBox(height: 32),
+                      const SizedBox(
+                        width: 36,
+                        height: 36,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 3,
+                          color: AppColors.primaryLavender,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -244,7 +269,84 @@ class ProfileSelectionScreen extends StatefulWidget {
 }
 
 class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
-  CommunicationProfile _selected = CommunicationProfile.deafNonSpeaking;
+  late CommunicationProfile _selected;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final appState = context.read<AppState>();
+    _selected = appState.onboardingComplete
+        ? appState.profile
+        : CommunicationProfile.deafNonSpeaking;
+  }
+
+  Future<void> _continue() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      final appState = context.read<AppState>();
+      final updatingExistingProfile = appState.onboardingComplete;
+      try {
+        if (updatingExistingProfile) {
+          await appState.updateProfile(_selected);
+        } else {
+          await appState.completeOnboarding(_selected);
+        }
+      } on TimeoutException {
+        _showMessage(
+          'Saving your profile timed out. Check your connection and try again.',
+        );
+        return;
+      } on FirebaseException catch (error, stackTrace) {
+        debugPrint(
+          'Profile selection save failed '
+          '(code: ${error.code}, plugin: ${error.plugin}, '
+          'message: ${error.message})\n$stackTrace',
+        );
+        final message = switch (error.code) {
+          'unavailable' => 'Could not reach SignVerse. Check your internet connection and try again.',
+          'permission-denied' => 'Your profile could not be saved. Please contact support or try again later.',
+          'unauthenticated' =>
+            'Your session has expired. Please sign in again and retry.',
+          _ => 'Your profile could not be saved. Please try again.',
+        };
+        _showMessage(message);
+        return;
+      } catch (error, stackTrace) {
+        debugPrint('Profile selection save failed: $error\n$stackTrace');
+        _showMessage('Your profile could not be saved. Please try again.');
+        return;
+      }
+
+      if (!mounted) return;
+      try {
+        if (updatingExistingProfile) {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.go(RouteNames.home);
+          }
+        } else {
+          context.go(RouteNames.permissionsIntro);
+        }
+      } catch (error, stackTrace) {
+        debugPrint('Profile saved, but navigation failed: $error\n$stackTrace');
+        _showMessage(
+          'Profile saved, but navigation failed. Please return to Home.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -253,181 +355,200 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-              child: Column(
-                children: [
-                  const SignVerseLogo(compact: true),
-                  const SizedBox(height: 12),
-                  const RobotMascot(
-                    size: 160,
-                    mood: RobotMood.waving,
-                    accentColor: AppColors.primaryLavender,
-                  ),
-                  const SizedBox(height: 18),
-                  Text(
-                    'How do you prefer to communicate?',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.darkText,
-                      height: 1.1,
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 620),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const SignVerseLogo(compact: true),
+                          const SizedBox(height: 12),
+                          const RobotMascot(
+                            size: 160,
+                            mood: RobotMood.waving,
+                            accentColor: AppColors.primaryLavender,
+                          ),
+                          const SizedBox(height: 18),
+                          Text(
+                            'How do you prefer to communicate?',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.headlineMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.darkText,
+                                  height: 1.1,
+                                ),
+                          ),
+                          const SizedBox(height: 24),
+                          ...CommunicationProfile.values.asMap().entries.map((
+                            entry,
+                          ) {
+                            final profile = entry.value;
+                            final selected = _selected == profile;
+                            final icon = switch (profile) {
+                              CommunicationProfile.deaf =>
+                                Icons.visibility_rounded,
+                              CommunicationProfile.nonSpeaking =>
+                                Icons.chat_bubble_outline_rounded,
+                              CommunicationProfile.deafNonSpeaking =>
+                                Icons.front_hand_rounded,
+                              CommunicationProfile.hearing =>
+                                Icons.hearing_rounded,
+                            };
+
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 14),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 220),
+                                decoration: BoxDecoration(
+                                  color: selected
+                                      ? AppColors.softPurple.withValues(
+                                          alpha: 0.18,
+                                        )
+                                      : Colors.white.withValues(alpha: 0.58),
+                                  borderRadius: BorderRadius.circular(24),
+                                  border: Border.all(
+                                    color: selected
+                                        ? AppColors.primaryLavender
+                                        : AppColors.cardBorder,
+                                    width: selected ? 2 : 1,
+                                  ),
+                                  boxShadow: selected
+                                      ? [
+                                          BoxShadow(
+                                            color: AppColors.primaryLavender
+                                                .withValues(alpha: 0.18),
+                                            blurRadius: 24,
+                                            offset: const Offset(0, 10),
+                                          ),
+                                        ]
+                                      : null,
+                                ),
+                                child: Material(
+                                  color: Colors.transparent,
+                                  child: InkWell(
+                                    onTap: _saving
+                                        ? null
+                                        : () => setState(
+                                            () => _selected = profile,
+                                          ),
+                                    borderRadius: BorderRadius.circular(24),
+                                    splashColor: AppColors.primaryLavender
+                                        .withValues(alpha: 0.08),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 18,
+                                        vertical: 18,
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            width: 58,
+                                            height: 58,
+                                            decoration: BoxDecoration(
+                                              gradient: LinearGradient(
+                                                begin: Alignment.topLeft,
+                                                end: Alignment.bottomRight,
+                                                colors: selected
+                                                    ? [
+                                                        AppColors.softPurple,
+                                                        AppColors
+                                                            .primaryLavender,
+                                                      ]
+                                                    : [
+                                                        AppColors.softPurple
+                                                            .withValues(
+                                                              alpha: 0.22,
+                                                            ),
+                                                        AppColors.lightLavender,
+                                                      ],
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(18),
+                                            ),
+                                            child: Icon(
+                                              icon,
+                                              size: 30,
+                                              color: selected
+                                                  ? AppColors.white
+                                                  : AppColors.deepPurple,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 18),
+                                          Expanded(
+                                            child: Text(
+                                              switch (profile) {
+                                                CommunicationProfile.deaf =>
+                                                  'Deaf',
+                                                CommunicationProfile
+                                                    .nonSpeaking =>
+                                                  'Non-speaking',
+                                                CommunicationProfile
+                                                    .deafNonSpeaking =>
+                                                  'Deaf & non-Speaking',
+                                                CommunicationProfile.hearing =>
+                                                  'Hearing / Normal',
+                                              },
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleLarge
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w600,
+                                                    color: AppColors.darkText,
+                                                  ),
+                                            ),
+                                          ),
+                                          if (selected)
+                                            Container(
+                                              width: 34,
+                                              height: 34,
+                                              decoration: const BoxDecoration(
+                                                gradient: LinearGradient(
+                                                  colors: [
+                                                    AppColors.softPurple,
+                                                    AppColors.primaryLavender,
+                                                  ],
+                                                ),
+                                                shape: BoxShape.circle,
+                                              ),
+                                              child: const Icon(
+                                                Icons.check_rounded,
+                                                color: Colors.white,
+                                                size: 20,
+                                              ),
+                                            )
+                                          else
+                                            const SizedBox(width: 34),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                          const SizedBox(height: 18),
+                          const RobotMascot(
+                            size: 120,
+                            mood: RobotMood.celebrating,
+                            accentColor: AppColors.primaryLavender,
+                          ),
+                          const SizedBox(height: 14),
+                          _gradientBtn(
+                            label: _saving ? 'Saving profile...' : 'Continue',
+                            onPressed: _saving ? null : _continue,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  ...CommunicationProfile.values.asMap().entries.map((entry) {
-                    final profile = entry.value;
-                    final selected = _selected == profile;
-                    final icon = switch (profile) {
-                      CommunicationProfile.deaf => Icons.visibility_rounded,
-                      CommunicationProfile.nonSpeaking =>
-                        Icons.chat_bubble_outline_rounded,
-                      CommunicationProfile.deafNonSpeaking =>
-                        Icons.front_hand_rounded,
-                      CommunicationProfile.hearing => Icons.hearing_rounded,
-                    };
-
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 220),
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? AppColors.softPurple.withValues(alpha: 0.18)
-                              : Colors.white.withValues(alpha: 0.58),
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(
-                            color: selected
-                                ? AppColors.primaryLavender
-                                : AppColors.cardBorder,
-                            width: selected ? 2 : 1,
-                          ),
-                          boxShadow: selected
-                              ? [
-                                  BoxShadow(
-                                    color: AppColors.primaryLavender.withValues(
-                                      alpha: 0.18,
-                                    ),
-                                    blurRadius: 24,
-                                    offset: const Offset(0, 10),
-                                  ),
-                                ]
-                              : null,
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () => setState(() => _selected = profile),
-                            borderRadius: BorderRadius.circular(24),
-                            splashColor: AppColors.primaryLavender.withValues(
-                              alpha: 0.08,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 18,
-                              ),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    width: 58,
-                                    height: 58,
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                        colors: selected
-                                            ? [
-                                                AppColors.softPurple,
-                                                AppColors.primaryLavender,
-                                              ]
-                                            : [
-                                                AppColors.softPurple.withValues(
-                                                  alpha: 0.22,
-                                                ),
-                                                AppColors.lightLavender,
-                                              ],
-                                      ),
-                                      borderRadius: BorderRadius.circular(18),
-                                    ),
-                                    child: Icon(
-                                      icon,
-                                      size: 30,
-                                      color: selected
-                                          ? AppColors.white
-                                          : AppColors.deepPurple,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 18),
-                                  Expanded(
-                                    child: Text(
-                                      switch (profile) {
-                                        CommunicationProfile.deaf => 'Deaf',
-                                        CommunicationProfile.nonSpeaking =>
-                                          'Non-speaking',
-                                        CommunicationProfile.deafNonSpeaking =>
-                                          'Deaf & non-Speaking',
-                                        CommunicationProfile.hearing =>
-                                          'Hearing / Normal',
-                                      },
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleLarge
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.darkText,
-                                          ),
-                                    ),
-                                  ),
-                                  if (selected)
-                                    Container(
-                                      width: 34,
-                                      height: 34,
-                                      decoration: const BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: [
-                                            AppColors.softPurple,
-                                            AppColors.primaryLavender,
-                                          ],
-                                        ),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: const Icon(
-                                        Icons.check_rounded,
-                                        color: Colors.white,
-                                        size: 20,
-                                      ),
-                                    )
-                                  else
-                                    const SizedBox(width: 34),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  }),
-                  const SizedBox(height: 18),
-                  const RobotMascot(
-                    size: 120,
-                    mood: RobotMood.celebrating,
-                    accentColor: AppColors.primaryLavender,
-                  ),
-                  const SizedBox(height: 14),
-                  _gradientBtn(
-                    label: 'Continue',
-                    onPressed: () async {
-                      await context.read<AppState>().completeOnboarding(
-                        _selected,
-                      );
-                      if (context.mounted) {
-                        context.go(RouteNames.permissionsIntro);
-                      }
-                    },
-                  ),
-                ],
+                ),
               ),
             ),
           ),

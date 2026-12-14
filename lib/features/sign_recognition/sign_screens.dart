@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/route_names.dart';
 import '../../shared/widgets/secondary_page.dart';
 import '../../shared/widgets/settings_widgets.dart';
+import '../../shared/widgets/speech_playback.dart';
 
 class SignRecognitionCameraScreen extends StatelessWidget {
   const SignRecognitionCameraScreen({super.key});
@@ -98,21 +99,42 @@ class RecognitionResultScreen extends StatelessWidget {
   }
 }
 
-class SignToSpeechResultScreen extends StatelessWidget {
+class SignToSpeechResultScreen extends StatefulWidget {
   const SignToSpeechResultScreen({super.key, required this.phrase});
 
   final String phrase;
+
+  @override
+  State<SignToSpeechResultScreen> createState() =>
+      _SignToSpeechResultScreenState();
+}
+
+class _SignToSpeechResultScreenState extends State<SignToSpeechResultScreen>
+    with SpeechPlayback {
+  String _status = 'Preparing playback…';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final started = await speakText(widget.phrase);
+      if (!mounted) return;
+      setState(() {
+        _status = started
+            ? 'Speech playback was requested for this phrase.'
+            : 'The phrase was not spoken.';
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return SecondaryPage(
       title: 'Sign to Speech',
       children: [
-        OutputPanel(label: 'Recognized phrase', text: phrase),
+        OutputPanel(label: 'Recognized phrase', text: widget.phrase),
         const SizedBox(height: 16),
-        const IntegrationNotice(
-          message: 'TTS engine not connected — phrase was not spoken.',
-        ),
+        IntegrationNotice(message: _status),
       ],
     );
   }

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/constants/route_names.dart';
 import '../../core/theme/app_colors.dart';
+import '../../models/communication_profile.dart';
 import '../../services/app_state.dart';
 import '../../shared/widgets/secondary_page.dart';
 import '../../shared/widgets/settings_widgets.dart';
@@ -151,17 +152,50 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   late TextEditingController _name;
+  late CommunicationProfile _profile;
+  bool _saving = false;
 
   @override
   void initState() {
     super.initState();
-    _name = TextEditingController(text: context.read<AppState>().userName);
+    final appState = context.read<AppState>();
+    _name = TextEditingController(text: appState.userName);
+    _profile = appState.profile;
   }
 
   @override
   void dispose() {
     _name.dispose();
     super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_saving) return;
+    if (_name.text.trim().isEmpty) {
+      _showMessage('Enter your name before saving.');
+      return;
+    }
+
+    setState(() => _saving = true);
+    try {
+      await context.read<AppState>().updateUserProfile(
+        name: _name.text,
+        selected: _profile,
+      );
+      if (mounted) context.pop();
+    } catch (error, stackTrace) {
+      debugPrint('Profile edit save failed: $error\n$stackTrace');
+      _showMessage(error.toString());
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -174,12 +208,31 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           decoration: const InputDecoration(labelText: 'Display name'),
         ),
         const SizedBox(height: 16),
+        DropdownButtonFormField<CommunicationProfile>(
+          initialValue: _profile,
+          decoration: const InputDecoration(
+            labelText: 'Communication category',
+          ),
+          items: CommunicationProfile.values
+              .map(
+                (profile) => DropdownMenuItem(
+                  value: profile,
+                  child: Text(profile.label),
+                ),
+              )
+              .toList(),
+          onChanged: _saving
+              ? null
+              : (profile) {
+                  if (profile != null) {
+                    setState(() => _profile = profile);
+                  }
+                },
+        ),
+        const SizedBox(height: 16),
         ElevatedButton(
-          onPressed: () async {
-            await context.read<AppState>().updateUserName(_name.text);
-            if (context.mounted) context.pop();
-          },
-          child: const Text('Save'),
+          onPressed: _saving ? null : _save,
+          child: Text(_saving ? 'Saving...' : 'Save'),
         ),
       ],
     );

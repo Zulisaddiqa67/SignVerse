@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/route_names.dart';
+import '../../services/speech_recognition_service.dart';
 import '../../shared/widgets/secondary_page.dart';
 import '../../shared/widgets/settings_widgets.dart';
+import '../../shared/widgets/speech_playback.dart';
+import 'two_way_communication_screen.dart';
 
 class SpeechToTextScreen extends StatefulWidget {
   const SpeechToTextScreen({super.key});
@@ -13,54 +16,117 @@ class SpeechToTextScreen extends StatefulWidget {
 }
 
 class _SpeechToTextScreenState extends State<SpeechToTextScreen> {
-  bool _listening = false;
+  final _speech = SpeechRecognitionService();
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  Future<void> _toggleListening() async {
+    if (_speech.isListening) {
+      await _speech.stop();
+      return;
+    }
+    await _speech.start();
+    if (!mounted) return;
+    if (_speech.isListening || _speech.isBusy) {
+      context.push(RouteNames.speechToTextLive, extra: _speech);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return SecondaryPage(
-      title: 'Speech to Text',
-      subtitle: 'Hearing person speaks → recognized text appears here.',
-      children: [
-        const IntegrationNotice(
-          message: 'Speech recognition engine not connected. Use demo controls to preview the UI flow.',
-        ),
-        const SizedBox(height: 20),
-        ElevatedButton.icon(
-          onPressed: () {
-            setState(() => _listening = !_listening);
-            if (_listening) context.push(RouteNames.speechToTextLive);
-          },
-          icon: Icon(_listening ? Icons.stop : Icons.mic),
-          label: Text(_listening ? 'Stop listening' : 'Start listening'),
-        ),
-      ],
+    return ListenableBuilder(
+      listenable: _speech,
+      builder: (context, _) => SecondaryPage(
+        title: 'Speech to Text',
+        subtitle: 'Hearing person speaks → recognized text appears here.',
+        children: [
+          IntegrationNotice(
+            message: _speech.transcript.isNotEmpty
+                ? _speech.transcript
+                : _speechStatusText(_speech),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton.icon(
+            onPressed: _speech.isBusy ? null : _toggleListening,
+            icon: Icon(_speech.isListening ? Icons.stop : Icons.mic),
+            label: Text(
+              _speech.isListening ? 'Stop listening' : 'Start listening',
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-class SpeechToTextLiveScreen extends StatelessWidget {
-  const SpeechToTextLiveScreen({super.key});
+String _speechStatusText(SpeechRecognitionService speech) =>
+    switch (speech.state) {
+      SpeechInputState.idle => 'Tap Start listening and speak.',
+      SpeechInputState.starting => 'Getting the microphone ready…',
+      SpeechInputState.listening => 'Listening. Speak now.',
+      SpeechInputState.processing => 'Processing speech…',
+      SpeechInputState.success => 'Speech recognized.',
+      SpeechInputState.error =>
+        speech.errorMessage ?? 'Speech recognition failed.',
+    };
+
+class SpeechToTextLiveScreen extends StatefulWidget {
+  const SpeechToTextLiveScreen({super.key, this.speech});
+
+  /// The session started on [SpeechToTextScreen], which also disposes it.
+  final SpeechRecognitionService? speech;
+
+  @override
+  State<SpeechToTextLiveScreen> createState() => _SpeechToTextLiveScreenState();
+}
+
+class _SpeechToTextLiveScreenState extends State<SpeechToTextLiveScreen> {
+  late final _speech = widget.speech ?? SpeechRecognitionService();
+
+  @override
+  void dispose() {
+    if (widget.speech == null) _speech.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return SecondaryPage(
-      title: 'Live Results',
-      subtitle:
-          'Partial transcripts will stream here when the engine is connected.',
-      children: const [
-        OutputPanel(label: 'Live transcript', text: ''),
-        SizedBox(height: 16),
-        IntegrationNotice(
-          message: 'No audio pipeline active. Connect speech_to_text or your preferred STT service.',
-        ),
-      ],
+    return ListenableBuilder(
+      listenable: _speech,
+      builder: (context, _) => SecondaryPage(
+        title: 'Live Results',
+        subtitle: 'Recognized words appear here as you speak.',
+        children: [
+          OutputPanel(label: 'Live transcript', text: _speech.transcript),
+          const SizedBox(height: 16),
+          IntegrationNotice(message: _speechStatusText(_speech)),
+          const SizedBox(height: 16),
+          ElevatedButton.icon(
+            onPressed: _speech.isBusy ? null : _speech.toggle,
+            icon: Icon(_speech.isListening ? Icons.stop : Icons.mic),
+            label: Text(
+              _speech.isListening ? 'Stop listening' : 'Start listening',
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-class SpeechToAvatarScreen extends StatelessWidget {
+class SpeechToAvatarScreen extends StatefulWidget {
   const SpeechToAvatarScreen({super.key});
 
+  @override
+  State<SpeechToAvatarScreen> createState() => _SpeechToAvatarScreenState();
+}
+
+class _SpeechToAvatarScreenState extends State<SpeechToAvatarScreen>
+    with SpeechPlayback {
   @override
   Widget build(BuildContext context) {
     return SecondaryPage(
@@ -76,15 +142,17 @@ class SpeechToAvatarScreen extends StatelessWidget {
         const SizedBox(height: 16),
         DemoActionBar(
           primaryLabel: 'Show avatar',
-          secondaryLabel: 'Speak text',
+          secondaryLabel: isSpeaking ? 'Stop' : 'Speak text',
           onPrimary: () => context.push(
             RouteNames.avatarPlayback,
             extra: 'Hello, nice to meet you.',
           ),
           onSecondary: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('TTS engine not connected.')),
-            );
+            if (isSpeaking) {
+              stopSpeaking();
+            } else {
+              speakText('Hello, nice to meet you.');
+            }
           },
         ),
       ],
@@ -99,13 +167,23 @@ class TypeToSpeechScreen extends StatefulWidget {
   State<TypeToSpeechScreen> createState() => _TypeToSpeechScreenState();
 }
 
-class _TypeToSpeechScreenState extends State<TypeToSpeechScreen> {
+class _TypeToSpeechScreenState extends State<TypeToSpeechScreen>
+    with SpeechPlayback {
   final _controller = TextEditingController();
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  Future<void> _speakMessage() async {
+    if (isSpeaking) return stopSpeaking();
+    final message = _controller.text;
+    final started = await speakText(message);
+    if (started && mounted) {
+      context.push(RouteNames.typeToSpeechResult, extra: message);
+    }
   }
 
   @override
@@ -121,13 +199,13 @@ class _TypeToSpeechScreenState extends State<TypeToSpeechScreen> {
         ),
         const SizedBox(height: 16),
         DemoActionBar(
-          primaryLabel: 'Speak',
+          primaryLabel: isSpeaking ? 'Stop' : 'Speak',
           secondaryLabel: 'Clear',
-          onPrimary: () => context.push(
-            RouteNames.typeToSpeechResult,
-            extra: _controller.text,
-          ),
-          onSecondary: () => _controller.clear(),
+          onPrimary: _speakMessage,
+          onSecondary: () {
+            stopSpeaking();
+            _controller.clear();
+          },
         ),
         const SizedBox(height: 12),
         OutlinedButton(
@@ -155,7 +233,7 @@ class TypeToSpeechResultScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         const IntegrationNotice(
-          message: 'Text-to-speech playback requires a TTS engine. Message was not spoken.',
+          message: 'Speech playback was requested for this message.',
         ),
         const SizedBox(height: 16),
         ElevatedButton(
@@ -172,31 +250,7 @@ class CommunicationSessionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SecondaryPage(
-      title: 'Communication Session',
-      subtitle: 'Combine speech, text, and avatar in one place.',
-      children: [
-        const OutputPanel(label: 'Incoming speech (STT)', text: ''),
-        const SizedBox(height: 12),
-        const OutputPanel(label: 'Your typed reply', text: ''),
-        const SizedBox(height: 12),
-        const AvatarPlaceholder(),
-        const SizedBox(height: 16),
-        DemoActionBar(
-          primaryLabel: 'Start session',
-          secondaryLabel: 'End',
-          onPrimary: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Session UI ready — connect STT/TTS/avatar engines to go live.',
-                ),
-              ),
-            );
-          },
-        ),
-      ],
-    );
+    return const TwoWayCommunicationScreen();
   }
 }
 
@@ -251,13 +305,19 @@ class TypeToSpeakEditorScreen extends StatefulWidget {
       _TypeToSpeakEditorScreenState();
 }
 
-class _TypeToSpeakEditorScreenState extends State<TypeToSpeakEditorScreen> {
+class _TypeToSpeakEditorScreenState extends State<TypeToSpeakEditorScreen>
+    with SpeechPlayback {
   final _controller = TextEditingController();
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  Future<void> _speakMessage() async {
+    if (isSpeaking) return stopSpeaking();
+    await speakText(_controller.text);
   }
 
   @override
@@ -282,9 +342,9 @@ class _TypeToSpeakEditorScreenState extends State<TypeToSpeakEditorScreen> {
         ),
         const SizedBox(height: 16),
         DemoActionBar(
-          primaryLabel: 'Speak',
+          primaryLabel: isSpeaking ? 'Stop' : 'Speak',
           secondaryLabel: 'Save phrase',
-          onPrimary: () {},
+          onPrimary: _speakMessage,
           onSecondary: () {},
         ),
       ],
